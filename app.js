@@ -51,34 +51,73 @@
   /* ---------- Screenshot lightbox ---------- */
 
   let lightbox = null;
+  let lightboxImgs = [];
+  let lightboxIndex = 0;
 
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
     document.body.classList.remove('lightbox-open');
   }
 
-  function openLightbox(src, alt) {
-    if (!lightbox) {
-      lightbox = document.createElement('div');
-      lightbox.className = 'lightbox';
-      lightbox.setAttribute('role', 'dialog');
-      lightbox.setAttribute('aria-modal', 'true');
-      lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button><img alt="">';
-      lightbox.addEventListener('click', closeLightbox);
-      document.body.appendChild(lightbox);
-    }
+  function showLightboxImage(i) {
+    lightboxIndex = (i + lightboxImgs.length) % lightboxImgs.length;
+    const src = lightboxImgs[lightboxIndex];
     const img = lightbox.querySelector('img');
-    img.src = src;
-    img.alt = alt;
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+  }
+
+  function buildLightbox() {
+    lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.innerHTML =
+      '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+      '<button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button>' +
+      '<img alt="">' +
+      '<button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button>';
+    lightbox.addEventListener('click', (e) => {
+      const nav = e.target.closest('.lightbox-nav');
+      if (nav) {
+        showLightboxImage(lightboxIndex + (nav.classList.contains('lightbox-next') ? 1 : -1));
+      } else {
+        closeLightbox();
+      }
+    });
+    let touchX = null;
+    lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) {
+        showLightboxImage(lightboxIndex + (dx < 0 ? 1 : -1));
+        e.preventDefault();
+      }
+    });
+    document.body.appendChild(lightbox);
+  }
+
+  function openLightbox(img) {
+    if (!lightbox) buildLightbox();
+    lightboxImgs = [...img.closest('.screenshot-stack').querySelectorAll('img')];
+    lightbox.classList.toggle('lightbox-single', lightboxImgs.length < 2);
+    showLightboxImage(lightboxImgs.indexOf(img));
     lightbox.hidden = false;
     document.body.classList.add('lightbox-open');
   }
 
   document.addEventListener('click', (e) => {
     const img = e.target.closest('.screenshot-stack img');
-    if (img) openLightbox(img.currentSrc || img.src, img.alt);
+    if (img) openLightbox(img);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
+    else if (e.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
+  });
   window.addEventListener('hashchange', closeLightbox);
 
   /* ---------- Router ---------- */
