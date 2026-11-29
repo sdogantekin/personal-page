@@ -764,3 +764,15 @@ a:hover { color: var(--accent-hover); }
 .lightbox-next { right: 4px; }
 .lightbox-single .lightbox-nav { display: none; }
 body.lightbox-open { overflow: hidden; }
+
+@media (max-width: 480px) {
+  .lightbox-nav {
+    width: 56px;
+    height: 88px;
+    font-size: 64px;
+    opacity: 1;
+    text-shadow: 0 0 8px oklch(10% 0 0 / 0.8);
+  }
+  .lightbox-prev { left: 0; }
+  .lightbox-next { right: 0; }
+}
