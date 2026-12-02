@@ -461,7 +461,8 @@
   function setPlaying(p) {
     playing = p;
     stage.classList.toggle('paused', !p);
-    toggleBtn.textContent = p ? 'Pause' : 'Play';
+    toggleBtn.classList.toggle('is-paused', !p);
+    toggleBtn.setAttribute('aria-label', p ? 'Pause' : 'Play');
   }
   function render() {
     let i = starts.length - 1;

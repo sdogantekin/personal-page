@@ -270,10 +270,14 @@
       <div class="reel" data-reel="red-rising">
         <div class="stage" tabindex="0" aria-label="Red Rising, animated introduction (silent, captioned)">
           <div class="progress"></div>
-        </div>
-        <div class="reel-controls">
-          <button type="button" class="btn btn-outline btn-sm" data-reel-toggle data-ga="book_reel_toggle">Pause</button>
-          <button type="button" class="btn btn-outline btn-sm" data-reel-replay data-ga="book_reel_replay">Replay</button>
+          <div class="reel-controls">
+            <button type="button" class="reel-btn" data-reel-toggle data-ga="book_reel_toggle" aria-label="Pause">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5v14M17 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button type="button" class="reel-btn" data-reel-replay data-ga="book_reel_replay" aria-label="Replay">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>

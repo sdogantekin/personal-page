@@ -791,7 +791,6 @@ body.lightbox-open { overflow: hidden; }
   --red: #c4382f;
   --dark: oklch(17% 0.012 75);
 }
-.reel-controls { display: flex; gap: 10px; margin-top: 14px; }
 .reel-hint { margin: 10px 0 0; font-size: 13px; color: var(--fg-muted); }
 .reel .stage {
   position: relative;
@@ -927,3 +926,16 @@ body.lightbox-open { overflow: hidden; }
 .reel .active .spin { animation: none; opacity: 1; }
 
 }
+
+.reel .reel-controls { position: absolute; z-index: 11; top: 7cqw; right: 3cqw; display: flex; gap: 2cqw; }
+.reel .reel-btn {
+  width: 9cqw; height: 9cqw; min-width: 30px; min-height: 30px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: oklch(26% 0.01 75 / .72); color: oklch(97% .008 75);
+  backdrop-filter: blur(4px);
+}
+.reel .reel-btn:hover { background: oklch(26% 0.01 75 / .9); }
+.reel .reel-btn svg { width: 52%; height: 52%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.reel .reel-btn .i-play { display: none; fill: currentColor; }
+.reel .reel-btn.is-paused .i-pause { display: none; }
+.reel .reel-btn.is-paused .i-play { display: inline; }
