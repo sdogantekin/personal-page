@@ -28,7 +28,7 @@
   /* ---------- Analytics ---------- */
 
   const PAGE_TITLES = {
-    about: 'About', experience: 'Experience', projects: 'Side Projects', writing: 'Writing', contact: 'Contact',
+    about: 'About', experience: 'Experience', projects: 'Side Projects', writing: 'Writing', books: 'Books', contact: 'Contact',
   };
 
   function gaEvent(name, params) {
@@ -122,7 +122,7 @@
 
   /* ---------- Router ---------- */
 
-  const VALID_PAGES = ['about', 'experience', 'projects', 'writing', 'contact'];
+  const VALID_PAGES = ['about', 'experience', 'projects', 'writing', 'books', 'contact'];
   let routeTrackingReady = false;
 
   function applyRoute() {

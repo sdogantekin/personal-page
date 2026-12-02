@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Serkan Dogantekin's personal website: a single-page site (About / Resume / Projects / Writing / Contact) with hash-based client-side routing and a small easter-egg game in the footer. Plain HTML/CSS/JS — no build step, no framework, no dependencies.
+Serkan Dogantekin's personal website: a single-page site (About / Experience / Side Projects / Writing / Books / Contact) with hash-based client-side routing and a small easter-egg game in the footer. Plain HTML/CSS/JS — no build step, no framework, no dependencies.
 
 ## Running locally
 
@@ -24,6 +24,7 @@ Then open `http://localhost:8934/index.html`.
   - **Router**: `applyRoute()` reads `location.hash`, shows the matching `.page`, updates the active nav link. Runs on load and on `hashchange`.
   - **Resume rendering**: `timelineData` and `skillGroups` arrays are the single source of truth for work history and skills; `renderTimeline()`/`renderSkillGroups()` build the DOM from them on load. Edit the data arrays, not the DOM structure, to update resume content.
   - **Footer game**: a small physics-based endless-runner (jump over cacti/arrows) rendered by direct DOM manipulation on a `setInterval` game loop (`step()`), gated behind a "psst, bored?" toggle. Closes itself on tab blur/hide or navigation away from the page.
+- `reel.js` — self-contained engine for the Books page's animated, silent, captioned book intros (`.reel[data-reel="red-rising"]`). `SCENES` is the single source of truth: each scene has `dur`, a `cap`/`caps` caption (`*word*` = highlighted keyword) and inline SVG (viewBox 360×640). A rAF clock advances scenes; CSS keyframes (`rr-*`, all scoped under `.reel` in `style.css`) fire when a scene gets `.active`. Plays only while on screen and tab visible (IntersectionObserver + `visibilitychange`); reduced-motion starts paused. Gotcha: an element can't carry two animation classes (they override each other) — nest `<g>`s instead.
 - `assets/` — static files served as-is (currently the downloadable résumé PDF).
 
 ## Content source
@@ -36,7 +37,7 @@ The design originates from a Claude Design canvas project ("Personal Website Des
 - **Hosting:** Vercel, project `personal-page` under the `yoshi-f34b` team (same team as `cv-butler` and `quiz-project`). DNS is managed directly at the registrar, Porkbun (nameservers `*.ns.porkbun.com`) — not Cloudflare. Apex (`serkandogantekin.com`) is an A record to Vercel; `www` is a CNAME to Vercel's per-domain target (added 2026-09-20 to fix a stale Porkbun URL-forwarding record that was 404ing and blocking Google indexing).
 - **GitHub:** `sdogantekin/personal-page` (public). Vercel is not connected to auto-deploy on push — `vercel git connect` previously failed silently; deploys are manual.
 - **To deploy:** after pushing to `main`, run `npx --yes vercel deploy --prod --yes` from the repo root (already linked via `.vercel/project.json`). Occasionally fails with a transient "Not authorized" right after the CLI auto-updates mid-command — just retry, it's not a real auth problem (confirmed via `vercel whoami` / `vercel project ls`).
-- **Analytics:** GA4 (`G-P1Z1BTKGMQ`), inline `gtag.js` snippet in `index.html`. Custom events (defined in `app.js`): `page_view` on section navigation, `resume_download`, `cv_butler_try`/`cv_butler_github`, `contact_email`/`contact_linkedin`/`contact_medium`/`contact_github`, `footer_game_open`/`footer_game_start`/`footer_game_high_score`. Wired via `data-ga` attributes + one delegated click listener, plus explicit calls at the game/router call sites.
+- **Analytics:** GA4 (`G-P1Z1BTKGMQ`), inline `gtag.js` snippet in `index.html`. Custom events (defined in `app.js`): `page_view` on section navigation, `resume_download`, `cv_butler_try`/`cv_butler_github`, `contact_email`/`contact_linkedin`/`contact_medium`/`contact_github`, `book_reel_toggle`/`book_reel_replay`, `footer_game_open`/`footer_game_start`/`footer_game_high_score`. Wired via `data-ga` attributes + one delegated click listener, plus explicit calls at the game/router call sites.
 
 ## Working notes
 

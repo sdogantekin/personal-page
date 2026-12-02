@@ -65,6 +65,7 @@
     <a href="#experience" data-nav="experience" class="nav-link">Experience</a>
     <a href="#projects" data-nav="projects" class="nav-link">Side Projects</a>
     <a href="#writing" data-nav="writing" class="nav-link">Writing</a>
+    <a href="#books" data-nav="books" class="nav-link">Books</a>
     <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
   </nav>
 </header>
@@ -253,6 +254,33 @@
     </a>
   </section>
 
+  <section id="page-books" class="page">
+    <h1 class="page-title">Books</h1>
+    <p class="page-subtitle">Favorites, introduced in under a minute. Silent, captioned.</p>
+
+    <div class="project-grid">
+      <div>
+        <div class="project-heading">
+          <h2>Red Rising</h2>
+          <span class="badge">Sci-fi</span>
+        </div>
+        <p>Pierce Brown's debut: a color-coded caste society on Mars, a miner who is told he is building a better future, and a lie that falls apart. Part dystopia, part class war, part survival story.</p>
+        <p>The animation is a 50-second introduction, with no spoilers past the first act.</p>
+      </div>
+
+      <div class="reel" data-reel="red-rising">
+        <div class="stage" tabindex="0" aria-label="Red Rising, animated introduction (silent, captioned)">
+          <div class="progress"></div>
+        </div>
+        <div class="reel-controls">
+          <button type="button" class="btn btn-outline btn-sm" data-reel-toggle data-ga="book_reel_toggle">Pause</button>
+          <button type="button" class="btn btn-outline btn-sm" data-reel-replay data-ga="book_reel_replay">Replay</button>
+        </div>
+        <p class="reel-hint">Tap the bars on top to jump between scenes.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="page-contact" class="page">
     <h1 class="page-title">Contact</h1>
     <p class="page-subtitle">Happy to hear from you.</p>
@@ -306,5 +334,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="reel.js"></script>
 </body>
 </html>

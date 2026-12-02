@@ -2,7 +2,7 @@
 
 Serkan Dogantekin's personal website — [serkandogantekin.com](https://serkandogantekin.com)
 
-About, résumé, projects, and writing, in a single-page site with a small easter-egg game in the footer.
+About, résumé, projects, writing, and book intros, in a single-page site with a small easter-egg game in the footer.
 
 ## Stack
 
