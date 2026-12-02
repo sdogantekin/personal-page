@@ -197,12 +197,17 @@
           const [x, y] = at(r, deg);
           out += `<circle class="a pop box" style="--d:${.6 + i * .1}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr}" fill="${col}"/>`;
         });
+        // Earth's Moon: a small dashed orbit with a grey moon on it
+        {
+          const [x, y] = at(56, 335);
+          out += `<circle class="a" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18.4" fill="none" stroke="var(--ink-soft)" stroke-dasharray="1.5 2.5" style="--d:.9s"/><circle class="a pop box" style="--d:1s" cx="${(x + 13).toFixed(1)}" cy="${(y - 13).toFixed(1)}" r="3" fill="#b9b4ae"/>`;
+        }
         // human settlements (accent pins with a pulse)
         const off = ([x, y], dx, dy) => [x + dx, y + dy];
         const pins = [
           off(at(24, 200), -7, 6),                 // Mercury (fan wiki)
           off(at(40, 40), 6, -6),                  // Venus (fan wiki)
-          off(at(56, 335), 7, -9),                 // Earth's moon Luna
+          off(at(56, 335), 13, -13),               // Earth's moon Luna
           off(at(56, 335), -2, 8),                 // Earth
           off(at(72, 215), -7, 7),                 // Mars
           at(92, 160),                             // Ceres, asteroid belt
