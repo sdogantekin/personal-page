@@ -1,4 +1,4 @@
-/* Animated, silent, captioned book introductions (Books page). */
+/* Animated, silent, captioned book introductions (Reading page). */
 (() => {
   'use strict';
 

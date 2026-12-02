@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Serkan Dogantekin's personal website: a single-page site (About / Experience / Side Projects / Writing / Books / Contact) with hash-based client-side routing and a small easter-egg game in the footer. Plain HTML/CSS/JS — no build step, no framework, no dependencies.
+Serkan Dogantekin's personal website: a single-page site (About / Experience / Side Projects / Writing / Reading / Contact) with hash-based client-side routing and a small easter-egg game in the footer. Plain HTML/CSS/JS — no build step, no framework, no dependencies.
 
 ## Running locally
 
@@ -24,7 +24,7 @@ Then open `http://localhost:8934/index.html`.
   - **Router**: `applyRoute()` reads `location.hash`, shows the matching `.page`, updates the active nav link. Runs on load and on `hashchange`.
   - **Resume rendering**: `timelineData` and `skillGroups` arrays are the single source of truth for work history and skills; `renderTimeline()`/`renderSkillGroups()` build the DOM from them on load. Edit the data arrays, not the DOM structure, to update resume content.
   - **Footer game**: a small physics-based endless-runner (jump over cacti/arrows) rendered by direct DOM manipulation on a `setInterval` game loop (`step()`), gated behind a "psst, bored?" toggle. Closes itself on tab blur/hide or navigation away from the page.
-- `reel.js` — self-contained engine for the Books page's animated, silent, captioned book intros (`.reel[data-reel="red-rising"]`). `SCENES` is the single source of truth: each scene has `dur`, a `cap`/`caps` caption (`*word*` = highlighted keyword) and inline SVG (viewBox 360×640). A rAF clock advances scenes; CSS keyframes (`rr-*`, all scoped under `.reel` in `style.css`) fire when a scene gets `.active`. Plays only while on screen and tab visible (IntersectionObserver + `visibilitychange`); reduced-motion starts paused. Gotcha: an element can't carry two animation classes (they override each other) — nest `<g>`s instead.
+- `reel.js` — self-contained engine for the Reading page's animated, silent, captioned book intros (`.reel[data-reel="red-rising"]`). `SCENES` is the single source of truth: each scene has `dur`, a `cap`/`caps` caption (`*word*` = highlighted keyword) and inline SVG (viewBox 360×640). A rAF clock advances scenes; CSS keyframes (`rr-*`, all scoped under `.reel` in `style.css`) fire when a scene gets `.active`. Plays only while on screen and tab visible (IntersectionObserver + `visibilitychange`); reduced-motion starts paused. Gotcha: an element can't carry two animation classes (they override each other) — nest `<g>`s instead.
 - `assets/` — static files served as-is (currently the downloadable résumé PDF).
 
 ## Content source

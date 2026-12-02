@@ -778,7 +778,7 @@ body.lightbox-open { overflow: hidden; }
 }
 
 
-/* ===== Books page: animated book intro reels ===== */
+/* ===== Reading page: animated book intro reels ===== */
 
 .reel {
   --stage-bg: oklch(87% 0.008 75);
