@@ -182,7 +182,7 @@
         const C = [180, 262];
         const at = (r, deg) => [C[0] + r * Math.cos(deg * Math.PI / 180), C[1] - r * Math.sin(deg * Math.PI / 180)];
         const orbits = [24, 40, 56, 72, 112, 134, 152, 168];
-        const planets = [[24, 200, 2.6, '#8f8a86'], [40, 40, 3.4, '#cdb98a'], [56, 335, 5.6, '#4f86b8'], [72, 215, 3.6, '#b8573a'], [112, 70, 8, '#c9a27a'], [134, 250, 7, '#d8c08a'], [152, 130, 5, '#8cc5c9'], [168, 300, 5, '#4a68c2']];
+        const planets = [[24, 200, 2.6, '#8f8a86'], [40, 40, 4.4, '#cdb98a'], [56, 335, 5.6, '#4f86b8'], [72, 215, 4.8, '#b8573a'], [112, 70, 8, '#c9a27a'], [134, 250, 7, '#d8c08a'], [152, 130, 5, '#8cc5c9'], [168, 300, 5, '#4a68c2']];
         let out = `<circle class="a" cx="${C[0]}" cy="${C[1]}" r="8" fill="#3a3430" style="--d:.1s"/><circle class="a" cx="${C[0]}" cy="${C[1]}" r="12" fill="none" stroke="var(--accent)" stroke-width="1.2" style="--d:.15s"/>`;
         orbits.forEach((r, i) => {
           const len = Math.round(2 * Math.PI * r);
@@ -197,25 +197,18 @@
           const [x, y] = at(r, deg);
           out += `<circle class="a pop box" style="--d:${.6 + i * .1}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr}" fill="${col}"/>`;
         });
-        // Earth's Moon: a small dashed orbit with a grey moon on it
-        {
-          const [x, y] = at(56, 335);
-          out += `<circle class="a" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15.6" fill="none" stroke="var(--ink-soft)" stroke-dasharray="1.5 2.5" style="--d:.9s"/><circle class="a pop box" style="--d:1s" cx="${(x + 11).toFixed(1)}" cy="${(y - 11).toFixed(1)}" r="4.4" fill="#b9b4ae"/>`;
-        }
-        // human settlements (accent pins with a pulse)
-        const off = ([x, y], dx, dy) => [x + dx, y + dy];
-        const pins = [
-          off(at(24, 200), -7, 6),                 // Mercury (fan wiki)
-          off(at(40, 40), 6, -6),                  // Venus (fan wiki)
-          off(at(56, 335), 11, -11),               // Earth's moon Luna
-          at(56, 335),                             // Earth
-          off(at(72, 215), -7, 7),                 // Mars
-          at(92, 160),                             // Ceres, asteroid belt
-          off(at(112, 70), -11, 6), off(at(112, 70), 12, -2),   // Jovian moons
-          off(at(134, 250), 10, 8),                // Saturn's moon (Titan)
-          off(at(152, 130), 8, -8),                // Uranian moon
-          off(at(168, 300), 9, 8),                 // Neptune's moon (Triton)
-        ];
+        // Moons that host settlements: dashed orbit + grey moon, with the pin sitting on the moon.
+        // [planet orbit radius, planet angle, moon orbit radius, moon angle]
+        const MOONS = [[56, 335, 15.6, 45], [112, 70, 14, 200], [112, 70, 20, 30], [134, 250, 13, 300], [152, 130, 10.5, 45], [168, 300, 10.5, 320]];
+        const pins = [];
+        MOONS.forEach(([r, deg, mr, ma], i) => {
+          const [px, py] = at(r, deg);
+          const [mx2, my2] = [px + mr * Math.cos(ma * Math.PI / 180), py - mr * Math.sin(ma * Math.PI / 180)];
+          out += `<circle class="a" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${mr}" fill="none" stroke="var(--ink-soft)" stroke-dasharray="1.5 2.5" style="--d:${.9 + i * .05}s"/><circle class="a pop box" style="--d:${1 + i * .05}s" cx="${mx2.toFixed(1)}" cy="${my2.toFixed(1)}" r="4.4" fill="#b9b4ae"/>`;
+          pins.push([mx2, my2]);
+        });
+        // settlements directly on planets / belt (Mercury is left out: sources disagree)
+        pins.push(at(40, 40), at(56, 335), at(72, 215), at(92, 160));   // Venus, Earth, Mars, Ceres
         pins.forEach(([x, y], i) => {
           out += `<g class="a" style="--d:${2.2 + i * .24}s"><circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="var(--accent)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="var(--accent)" stroke="#fff" stroke-width="1.4"/></g>`;
         });
