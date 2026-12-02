@@ -412,7 +412,6 @@
   const replayBtn = root.querySelector('[data-reel-replay]');
   const els = [];
   const bars = [];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   SCENES.forEach((s, i) => {
     const el = document.createElement('div');
@@ -487,7 +486,7 @@
   function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
   // Play only while the reel is on screen and the tab is visible.
-  let wantPlay = !reduceMotion;
+  let wantPlay = true;
   function sync() {
     const on = visible && !document.hidden;
     if (on) startLoop(); else stopLoop();
@@ -496,7 +495,7 @@
   new IntersectionObserver((entries) => {
     visible = entries[entries.length - 1].isIntersecting;
     sync();
-  }, { threshold: 0.35 }).observe(stage);
+  }, { threshold: 0 }).observe(stage);
   document.addEventListener('visibilitychange', sync);
 
   const userToggle = () => { wantPlay = !playing; sync(); };
