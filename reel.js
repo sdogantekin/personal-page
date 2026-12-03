@@ -412,10 +412,10 @@
         ${T(180, 214, 46, 'RED', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
         ${T(180, 262, 46, 'RISING', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.35s' })}
         ${T(180, 296, 12, 'PIERCE BROWN · 2014', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${T(180, 352, 14, 'BECOME YOUR ENEMY?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.9s' })}
-        <g class="a pop box" style="--d:1.6s">${T(180, 400, 34, 'DARROW DID.', { f: 'var(--red)', w: 800, ls: 3 })}</g>
-        ${T(180, 456, 12, 'DYSTOPIA · CLASS WAR · SURVIVAL', { f: 'var(--ink-soft)', ls: 2.5, w: 700, c: 'a', st: '--d:2.6s' })}
-        <circle class="a" cx="180" cy="500" r="10" fill="var(--gold)" style="--d:3s"/>`,
+        ${T(180, 372, 20, 'CAN YOU TEAR DOWN A', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:1.20s' })}
+        ${T(180, 402, 20, 'PYRAMID FROM WITHIN', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:1.55s' })}
+        ${T(180, 432, 20, 'WITHOUT BECOMING', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:1.90s' })}
+        ${T(180, 462, 20, 'A TYRANT?', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.25s' })}`,
     },
   ];
   /* ================= The Status Civilization (Robert Sheckley, 1960) ================= */
@@ -512,7 +512,7 @@
     },
     // 5 — the religion of Evil (dark)
     {
-      dur: 3.8, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
+      dur: 3.4, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
       svg: `
         <g class="spin" style="transform-box:view-box;transform-origin:180px 250px">${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8; return `<path d="M${(180 + 92 * Math.cos(a)).toFixed(1)} ${(250 + 92 * Math.sin(a)).toFixed(1)} L${(180 + 132 * Math.cos(a)).toFixed(1)} ${(250 + 132 * Math.sin(a)).toFixed(1)}" stroke="oklch(58% .13 35 / .7)" stroke-width="2.4" stroke-linecap="round"/>`; }).join('')}</g>
         <circle class="a" cx="180" cy="250" r="72" fill="#000" stroke="var(--accent)" stroke-width="3" style="--d:.2s"/>
@@ -656,15 +656,15 @@
     },
     // 10 — wrap-up
     {
-      dur: 3.8, cap: 'Sharp satire wrapped in *pulp action.*',
+      dur: 4.2, cap: 'Sharp satire wrapped in *pulp action.*',
       svg: `
         ${T(180, 148, 13, 'A SATIRE OF STATUS', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 206, 40, 'THE STATUS', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 250, 30, 'CIVILIZATION', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.35s' })}
         ${T(180, 284, 12, 'ROBERT SHECKLEY · 1960', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${T(180, 346, 14, 'RANK BY MURDER?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.8s' })}
-        <g class="a pop box" style="--d:1.4s">${T(180, 390, 22, 'A MIRROR HELD UP', { f: 'var(--accent)', w: 800, ls: 2 })}${T(180, 420, 22, 'TO OUR OWN LADDERS.', { f: 'var(--accent)', w: 800, ls: 2 })}</g>
-        ${T(180, 494, 34, 'Ω', { f: ORANGE, w: 800, c: 'a', st: '--d:2.4s' })}`,
+        ${T(180, 382, 20, 'BEAT AN ORDER BUILT', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.20s' })}
+        ${T(180, 412, 20, 'ON VIOLENCE. ARE YOU', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.55s' })}
+        ${T(180, 442, 20, 'REALLY FREE?', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.90s' })}`,
     },
   ];
 
@@ -871,9 +871,9 @@
         ${T(180, 200, 28, 'THE DEMOLISHED', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 252, 44, 'MAN', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.35s' })}
         ${T(180, 286, 12, 'ALFRED BESTER · 1953', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${T(180, 350, 14, 'THE PERFECT MURDER?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.9s' })}
-        <g class="a pop box" style="--d:1.6s">${T(180, 394, 21, 'NOT WITH A TELEPATH', { f: VIO, w: 800, ls: 2 })}${T(180, 424, 21, 'ON YOUR TRAIL.', { f: VIO, w: 800, ls: 2 })}</g>
-        ${T(180, 490, 12, 'INVERTED MYSTERY · HUGO WINNER', { f: 'var(--ink-soft)', ls: 2.5, w: 700, c: 'a', st: '--d:2.6s' })}`,
+        ${T(180, 382, 20, 'CAN YOU HIDE A SECRET', { f: VIO, w: 800, ls: 1.5, c: 'a', st: '--d:1.20s' })}
+        ${T(180, 412, 20, 'FROM OTHERS, AND FROM', { f: VIO, w: 800, ls: 1.5, c: 'a', st: '--d:1.55s' })}
+        ${T(180, 442, 20, 'YOUR OWN CONSCIENCE?', { f: VIO, w: 800, ls: 1.5, c: 'a', st: '--d:1.90s' })}`,
     },
   ];
 
@@ -883,13 +883,13 @@
   const TIGER = [
     // 0 — hook: a question the whole reel answers
     {
-      dur: 4.6, dark: true, caps: [{ at: 0, text: 'What does a man become' }, { at: 2.4, text: 'when the world *leaves him to die?*' }],
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'A nobody, stranded in space,' }, { at: 1.6, text: 'swears to *burn it all down.*' }],
       svg: `
         ${[[50, 150], [300, 120], [320, 330], [60, 450], [250, 470], [180, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
-        ${T(180, 214, 34, 'WHAT DOES', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
-        ${T(180, 258, 34, 'A MAN', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.7s' })}
-        ${T(180, 302, 34, 'BECOME?', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:1.2s' })}
-        <g class="a pop box" style="--d:2.6s">${T(180, 392, 38, 'LEFT TO DIE.', { f: TG, w: 800, ls: 2 })}</g>`,
+        ${T(180, 176, 38, 'A NOBODY,', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 214, 26, 'STRANDED IN SPACE,', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:1.5s">${T(180, 290, 30, 'SWEARS TO BURN', { f: TG, w: 800, ls: 2 })}${T(180, 328, 30, 'IT ALL DOWN.', { f: TG, w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:2.9s">${T(180, 430, 34, 'WHAT HAPPENS?', { f: '#fff', w: 800, ls: 2 })}</g>`,
     },
     // 1 — title card
     {
@@ -1034,12 +1034,13 @@
     {
       dur: 5.2, caps: [{ at: 0, text: 'A space-age *Count of Monte Cristo,*' }, { at: 2.7, text: 'and a *proto-cyberpunk* classic.' }],
       svg: `
-        ${T(180, 150, 13, 'SO WHAT DOES HE BECOME?', { f: 'var(--accent)', ls: 3, w: 700, c: 'a' })}
-        ${T(180, 210, 40, 'A TIGER.', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.5s' })}
-        ${T(180, 270, 36, 'TIGER!', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:1.4s' })}
-        ${T(180, 312, 36, 'TIGER!', { f: 'var(--accent)', w: 800, ls: 4, c: 'a', st: '--d:1.6s' })}
-        ${T(180, 346, 12, 'ALFRED BESTER · 1956', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:1.8s' })}
-        ${T(180, 420, 14, 'REVENGE · JAUNTING · CYBERPUNK', { f: 'var(--ink-soft)', ls: 2.5, w: 700, c: 'a', st: '--d:2.8s' })}`,
+        ${T(180, 150, 13, 'A REVENGE ODYSSEY', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 206, 36, 'TIGER!', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        ${T(180, 252, 36, 'TIGER!', { f: 'var(--accent)', w: 800, ls: 4, c: 'a', st: '--d:.35s' })}
+        ${T(180, 286, 12, 'ALFRED BESTER · 1956', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 382, 20, 'WHERE DOES A JOURNEY', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.20s' })}
+        ${T(180, 412, 20, 'THAT STARTS AS PURE', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.55s' })}
+        ${T(180, 442, 20, 'REVENGE END?', { f: 'var(--accent)', w: 800, ls: 1.5, c: 'a', st: '--d:1.90s' })}`,
     },
   ];
 
