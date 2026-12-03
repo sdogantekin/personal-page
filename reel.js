@@ -168,7 +168,17 @@
   }
 
   const RED_RISING = [
-    // 0 — title card
+    // 0 — hook: a question the whole reel answers
+    {
+      dur: 3.6, dark: true, caps: [{ at: 0, text: 'Would you *become your enemy*' }, { at: 1.8, text: 'to *destroy them?*' }],
+      svg: `
+        ${[[50, 150], [300, 120], [320, 340], [60, 450], [250, 470], [180, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 200, 34, 'WOULD YOU', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 246, 34, 'BECOME YOUR', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.5s' })}
+        ${T(180, 292, 34, 'ENEMY', { f: 'var(--gold)', w: 800, ls: 2, c: 'a', st: '--d:.8s' })}
+        <g class="a pop box" style="--d:1.9s">${T(180, 384, 30, 'TO DESTROY THEM?', { f: 'var(--red)', w: 800, ls: 1 })}</g>`,
+    },
+    // 1 — title card
     {
       dur: 2.2, cap: 'Pierce Brown’s *Red Rising.*',
       svg: `
@@ -240,14 +250,14 @@
         <path class="draw" style="--len:80;--d:1.3s;--t:.8s" d="M140 218 H220" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
         ${[0, .7].map((d) => `<circle class="miner" style="--d:${d + 1.1}s;--dy:46px" cx="180" cy="172" r="4.5" fill="var(--accent)"/>`).join('')}
         <path class="draw" style="--len:80;--d:1.8s;--t:1.4s" d="M180 224 V292" stroke="oklch(30% .012 75 / .5)" stroke-width="1.6" stroke-dasharray="3 5" fill="none"/>
-        ${pill(84, 168, 78, 22, 'oklch(55% .01 75)', 'SURFACE', { d: .9, fs: 10 })}
-        ${pill(268, 218, 70, 24, 'var(--accent)', 'REDS', { d: 1.5, pop: 1, fs: 11 })}`,
+        ${T(84, 172, 16, 'SURFACE', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
+        <g class="a pop box" style="--d:1.5s">${T(268, 226, 24, 'REDS', { f: 'var(--accent)', w: 800, ls: 2 })}</g>`,
     },
     // 2 — helium-3 mining
     {
       dur: 4.6, cap: 'the Reds mine *helium-3,*',
       svg: `
-        ${pill(180, 96, 128, 28, 'var(--ink)', 'HELIUM-3', { d: .2, pop: 1, fs: 13 })}
+        <g class="a pop box" style="--d:0.2s">${T(180, 106, 30, 'HELIUM-3', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
         <g transform="translate(180 204) scale(1.2)">
           ${[28, -28].map((ang, i) => `
             <g transform="rotate(${ang})"><g transform="scale(1 .38)">
@@ -274,7 +284,7 @@
     },
     // 3 — terraforming: a scan line turns barren Mars into a green-blue world
     {
-      dur: 4.6, caps: [{ at: 0, text: 'They’re told it will make' }, { at: 2, text: 'Mars *livable for humans.*' }],
+      dur: 4.2, caps: [{ at: 0, text: 'They’re told it will make' }, { at: 2, text: 'Mars *livable for humans.*' }],
       svg: `
         <defs>
           <clipPath id="pc"><circle cx="180" cy="254" r="96"/></clipPath>
@@ -296,15 +306,15 @@
         </g>
         <circle class="a" cx="180" cy="254" r="96" fill="none" stroke="var(--ink)" stroke-width="2.2" style="--d:.1s"/>
         <line style="animation:none" x1="84" y1="148" x2="84" y2="360" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" class="scan"/>
-        ${pill(70, 410, 100, 26, 'oklch(55% .01 75)', 'BARREN', { d: .3, fs: 11 })}
-                ${pill(290, 410, 100, 26, '#4f9a5b', 'LIVABLE', { d: 3.2, pop: 1, fs: 11 })}
+        ${T(70, 416, 20, 'BARREN', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+                <g class="a pop box" style="--d:3.2s">${T(290, 416, 22, 'LIVABLE', { f: '#3f8a4b', w: 800, ls: 2 })}</g>
         <rect class="a" x="70" y="452" width="220" height="9" rx="4.5" fill="oklch(30% .012 75 / .15)" style="--d:.3s"/>
         <rect class="grow" x="70" y="452" width="220" height="9" rx="4.5" fill="#4f9a5b" style="--t:2.6s;--d:.9s"/>
         ${T(180, 486, 10, 'TERRAFORMING', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.4s', w: 700 })}`,
     },
     // 4 — the surface is already full of cities; the Reds are working underneath
     {
-      dur: 5, caps: [{ at: 0, text: 'Except the surface' }, { at: 1.7, text: 'is *already inhabited.*' }],
+      dur: 4.6, caps: [{ at: 0, text: 'Except the surface' }, { at: 1.7, text: 'is *already inhabited.*' }],
       svg: (() => {
         const person = (x, y, d) => `<g class="a" style="--d:${d}s"><g class="walk" style="--w:${d}s"><g transform="translate(${x} ${y}) scale(1.15)"><circle cy="-6.2" r="3" fill="var(--red)"/><path d="M-3.6 -6.8 A3.6 3.6 0 0 1 3.6 -6.8 Z" fill="var(--gold)" stroke="#a97f22" stroke-width=".6"/><path d="M-4.4 5 V0.6 Q-4.4 -2.4 0 -2.4 Q4.4 -2.4 4.4 0.6 V5 Z" fill="var(--red)"/><path d="M5.2 2.4 L9.2 -5.4 M7.2 -6.2 L11.2 -4.6" stroke="#2a2a32" stroke-width="1.3" stroke-linecap="round" fill="none"/></g></g></g>`;
         let tunnels = '';
@@ -319,42 +329,42 @@
         <path class="a" d="M180 268 V400" stroke="oklch(96% .01 75)" stroke-width="6" stroke-linecap="round" style="--d:1.8s"/>
         ${tunnels}
         ${T(180, 446, 9.5, 'REDS WORK BELOW', { f: 'var(--ink)', ls: 2.5, c: 'a', st: '--d:2.8s', w: 700 })}
-        ${pill(104, 482, 130, 26, 'oklch(55% .01 75)', 'PIONEERS', { d: 3.1, fs: 12 })}
+        ${T(104, 489, 20, 'PIONEERS', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:3.1s' })}
         <rect class="strike" x="40" y="480" width="128" height="3" fill="var(--red)" style="animation-delay:4s"/>
-        ${pill(256, 482, 120, 28, 'var(--red)', 'SLAVES', { d: 4, pop: 1, fs: 13 })}`;
+        <g class="a pop box" style="--d:4s">${T(256, 490, 26, 'SLAVES', { f: 'var(--red)', w: 800, ls: 2 })}</g>`;
       })(),
     },
     // 5 — society split by colour
     {
-      dur: 4, cap: 'Society is split into *colors.*',
+      dur: 3.6, cap: 'Society is split into *colors.*',
       svg: `
         ${T(180, 96, 11, 'SOCIETY', { f: 'var(--ink-soft)', ls: 4, c: 'a', w: 700 })}
         ${pyramid({ build: true })}`,
     },
     // 6 — gold on top, red at the bottom
     {
-      dur: 4.4, caps: [{ at: 0, text: '*Golds* rule at the top,' }, { at: 2.2, text: '*Reds* labor at the bottom.' }],
+      dur: 4.0, caps: [{ at: 0, text: '*Golds* rule at the top,' }, { at: 2.0, text: '*Reds* labor at the bottom.' }],
       svg: `
         ${pyramid({ dim: allBut([0, 13]) })}
         <line class="draw" style="--len:60;--d:.4s;--t:.5s" x1="214" y1="${f1(GOLD_Y)}" x2="262" y2="${f1(GOLD_Y)}" stroke="var(--ink)" stroke-width="1.5"/>
-        ${pill(300, GOLD_Y, 78, 26, 'var(--gold)', 'GOLD', { d: .8, pop: 1, tf: '#4a3406', fs: 12 })}
+        <g class="a pop box" style="--d:0.8s">${T(300, GOLD_Y + 7, 22, 'GOLD', { f: '#a37b12', w: 800, ls: 2 })}</g>
         ${T(300, GOLD_Y + 30, 9.5, 'RULERS', { f: 'var(--ink-soft)', c: 'a', st: '--d:1s', w: 700, ls: 2 })}
         <line class="draw" style="--len:20;--d:2.3s;--t:.4s" x1="180" y1="${f1(PY_BOTTOM + 4)}" x2="180" y2="${f1(PY_BOTTOM + 22)}" stroke="var(--ink)" stroke-width="1.5"/>
-        ${pill(180, PY_BOTTOM + 36, 76, 26, 'var(--red)', 'RED', { d: 2.6, pop: 1, fs: 12 })}
+        <g class="a pop box" style="--d:2.6s">${T(180, PY_BOTTOM + 44, 26, 'RED', { f: 'var(--red)', w: 800, ls: 3 })}</g>
         ${T(180, PY_BOTTOM + 66, 9.5, 'LABORERS', { f: 'var(--ink-soft)', c: 'a', st: '--d:2.8s', w: 700, ls: 2 })}`,
     },
     // 7 — Darrow
     {
-      dur: 3.2, cap: 'Darrow is a *Red.*',
+      dur: 2.8, cap: 'Darrow is a *Red.*',
       svg: `
         ${pyramid({ dim: allBut([13]) })}
         <circle class="halo" cx="180" cy="${f1(RED_Y)}" r="9" fill="var(--red)"/>
         <circle class="a pop box" style="--d:.4s" cx="180" cy="${f1(RED_Y)}" r="9" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>
-        ${pill(180, PY_BOTTOM + 36, 100, 26, 'var(--ink)', 'DARROW', { d: .9, pop: 1, fs: 12 })}`,
+        <g class="a pop box" style="--d:0.9s">${T(180, PY_BOTTOM + 46, 30, 'DARROW', { f: 'var(--ink)', w: 800, ls: 3 })}</g>`,
     },
     // 8 — the offer
     {
-      dur: 4, caps: [{ at: 0, text: 'After a devastating loss,' }, { at: 1.8, text: 'he’s offered *a deal:*' }],
+      dur: 3.6, caps: [{ at: 0, text: 'After a devastating loss,' }, { at: 1.8, text: 'he’s offered *a deal:*' }],
       svg: `
         ${pyramid({ dim: allBut([]) })}
         <g class="a pop box" style="--d:.5s">
@@ -367,12 +377,12 @@
     },
     // 9 — infiltration
     {
-      dur: 4, cap: 'become a *Gold* and infiltrate them.',
+      dur: 3.6, cap: 'become a *Gold* and infiltrate them.',
       svg: `
         ${pyramid({ dim: [] })}
         <path class="draw" style="--len:260;--d:.35s;--t:2.5s" d="M180 ${f1(RED_Y)} V${f1(GOLD_Y)}" stroke="var(--ink)" stroke-width="2" fill="none" opacity=".5"/>
         <g class="climb" style="--dy:${f1(GOLD_Y - RED_Y)}px"><circle class="recolor" cx="180" cy="${f1(RED_Y)}" r="10" fill="var(--red)" stroke="#fff" stroke-width="2.5"/></g>
-        ${pill(180, PY_BOTTOM + 36, 170, 26, 'var(--ink)', 'DARROW · UNDERCOVER', { d: .5, fs: 11 })}`,
+        ${T(180, PY_BOTTOM + 44, 22, 'DARROW · UNDERCOVER', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:.5s' })}`,
     },
     // 10 — bringing it down from inside
     {
@@ -381,31 +391,31 @@
         <g class="shake">${pyramid({ dim: [] })}</g>
         <path class="draw" style="--len:440;--d:.5s;--t:1.4s" d="M180 ${PY0} L170 ${PY0 + 42} L192 ${PY0 + 80} L166 ${PY0 + 120} L194 ${PY0 + 160} L168 ${PY0 + 200} L192 ${PY0 + 240} L170 ${PY0 + 276} L190 ${PY0 + 298} L180 ${f1(PY_BOTTOM)}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
         <path class="draw" style="--len:60;--d:1.2s;--t:.6s" d="M192 ${PY0 + 80} L232 ${PY0 + 92} M166 ${PY0 + 120} L124 ${PY0 + 134} M194 ${PY0 + 160} L240 ${PY0 + 168}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>
-        ${pill(180, PY_BOTTOM + 36, 120, 26, 'var(--red)', 'FROM WITHIN', { d: 1.4, pop: 1, fs: 12 })}`,
+        <g class="a pop box" style="--d:1.4s">${T(180, PY_BOTTOM + 46, 30, 'FROM WITHIN', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 11 — the proving ground (dark, like the Rama interior)
     {
-      dur: 4.4, dark: true, caps: [{ at: 0, text: 'First, he must survive' }, { at: 2, text: 'a *deadly* proving ground.' }],
+      dur: 4.0, dark: true, caps: [{ at: 0, text: 'First, he must survive' }, { at: 2, text: 'a *deadly* proving ground.' }],
       svg: `
         ${contours()}
         <line class="a" x1="180" y1="120" x2="180" y2="450" stroke="oklch(66% .05 200 / .25)" style="--d:.6s"/>
         <line class="a" x1="40" y1="285" x2="320" y2="285" stroke="oklch(66% .05 200 / .25)" style="--d:.6s"/>
         <circle class="a" cx="180" cy="285" r="9" fill="none" stroke="var(--gold)" stroke-width="2" style="--d:.8s"/>
         ${squads()}
-        ${pill(180, 92, 150, 26, 'var(--red)', 'THE INSTITUTE', { d: .8, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:0.8s">${T(180, 102, 28, 'THE INSTITUTE', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 12 — wrap-up
     {
-      dur: 4.6, cap: 'If you like dystopias, *don’t miss it.*',
+      dur: 4.2, cap: 'If you like dystopias, *don’t miss it.*',
       svg: `
         ${T(180, 150, 15, 'FROM RED TO GOLD', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 214, 46, 'RED', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
         ${T(180, 262, 46, 'RISING', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.35s' })}
         ${T(180, 296, 12, 'PIERCE BROWN · 2014', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${pill(180, 356, 120, 28, 'var(--ink)', 'DYSTOPIA', { d: .8, pop: 1, fs: 11 })}
-        ${pill(180, 396, 150, 28, 'var(--accent)', 'CLASS WAR', { d: 1, pop: 1, fs: 11 })}
-        ${pill(180, 436, 156, 28, 'oklch(55% .01 75)', 'SURVIVAL', { d: 1.2, pop: 1, fs: 11 })}
-        <circle class="a" cx="180" cy="490" r="10" fill="var(--gold)" style="--d:1.5s"/>`,
+        ${T(180, 352, 14, 'BECOME YOUR ENEMY?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.9s' })}
+        <g class="a pop box" style="--d:1.6s">${T(180, 400, 34, 'DARROW DID.', { f: 'var(--red)', w: 800, ls: 3 })}</g>
+        ${T(180, 456, 12, 'DYSTOPIA · CLASS WAR · SURVIVAL', { f: 'var(--ink-soft)', ls: 2.5, w: 700, c: 'a', st: '--d:2.6s' })}
+        <circle class="a" cx="180" cy="500" r="10" fill="var(--gold)" style="--d:3s"/>`,
     },
   ];
   /* ================= The Status Civilization (Robert Sheckley, 1960) ================= */
