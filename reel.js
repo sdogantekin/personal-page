@@ -1050,7 +1050,8 @@
         ${T(180, 222, 30, 'COST HIM?', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:2.9s' })}
         <g transform="translate(180 372) scale(.62) translate(-180 -260)">
           <g class="a" style="--d:1.0s"><circle cx="180" cy="260" r="66" fill="oklch(34% .03 50)"/><path d="M84 450 Q84 340 180 322 Q276 340 276 450Z" fill="oklch(34% .03 50)"/></g>
-          <g class="a" style="--d:1.6s"><g class="glow" fill="none" stroke="${TG}" stroke-width="9" stroke-linecap="round"><path d="M160 202 L168 236 M180 198 L180 234 M200 202 L192 236 M122 256 L150 264 M124 280 L152 282 M130 302 L156 298 M238 256 L210 264 M236 280 L208 282 M230 302 L204 298"/></g></g>
+          <defs><clipPath id="tg-head2"><circle cx="180" cy="260" r="66"/></clipPath></defs>
+          <g class="a" style="--d:1.6s"><g class="glow"><g clip-path="url(#tg-head2)">${TG_STRIPES.map((st) => `<path d="${tgStripe(st)}" fill="${TG}"/>`).join('')}</g>${T(180, 240, 12, 'NOMAD', { f: TG, w: 800, ls: 3 })}</g></g>
         </g>`,
     },
     // 10 — wrap-up
@@ -2300,6 +2301,247 @@
     },
   ];
 
+  /* ---------- Ubik (Philip K. Dick, 1969) ---------- */
+  // palette: retro-ad magenta (UB/UBL/UBD) for the present and for Ubik; sepia (SEP/SEPL) for things slipping back in time
+  const UB = '#d6457a', UBL = '#f29bb8', UBD = '#8f2550', SEP = '#a8875a', SEPL = '#dcc8a4', UB_INK = '#2b2f33';
+  // the Ubik aerosol can: feet at (0,0), ~132 tall at s = 1. o.body / o.band / o.text recolour it (the sepia "expired" can)
+  const ubCan = (s, o = {}) => {
+    const body = o.body || UB, band = o.band || '#fff', txt = o.text || UBD, cap = o.cap || '#c9cdd2';
+    return `<g transform="scale(${s})">
+      <rect x="-7" y="-132" width="14" height="10" rx="2" fill="${cap}" stroke="${UB_INK}" stroke-width="1.6"/><rect x="5" y="-130" width="6" height="4" rx="1" fill="${UB_INK}"/>
+      <path d="M-22 -100 Q-22 -122 -9 -122 H9 Q22 -122 22 -100 Z" fill="${cap}" stroke="${UB_INK}" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="-24" y="-102" width="48" height="98" rx="4" fill="${body}" stroke="${UB_INK}" stroke-width="1.8"/>
+      <rect x="-24" y="-76" width="48" height="34" fill="${band}" stroke="${UB_INK}" stroke-width="1.4"/>
+      <path d="M-24 -84 H24 M-24 -34 H24" stroke="${txt}" stroke-width="2.2"/>
+      ${T(0, -53, 15, 'UBIK', { f: txt, w: 800, ls: 1.5 })}
+      <rect x="-18" y="-98" width="5" height="90" rx="2.5" fill="#fff" opacity=".22"/>
+      <path d="M-24 -6 Q0 2 24 -6 V-2 Q0 6 -24 -2 Z" fill="${UB_INK}" opacity=".55"/></g>`;
+  };
+  const UB_OLD = { body: SEP, band: SEPL, text: '#6b5434', cap: '#b9ad97' };
+  // signal arcs ")))" around a head at (x,y), opening to the right (dir 1) or left (dir -1)
+  const ubArcs = (x, y, dir, n, d0, col = UB) => Array.from({ length: n }, (_, k) => {
+    const r = 16 + k * 15, dx = r * .77 * dir, dy = r * .64;
+    return `<g class="a" style="--d:${(d0 + k * .18).toFixed(2)}s"><path d="M${(x + dx).toFixed(1)} ${(y - dy).toFixed(1)} A${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" opacity="${(1 - k * .18).toFixed(2)}"/></g>`;
+  }).join('');
+  // year label that pops in at t0 and (unless last) fades at t1
+  const ubYear = (txt, col, t0, t1) => `<g class="a pop box" style="--d:${t0}s">${t1 ? `<g class="fadeTo" style="animation-delay:${t1}s;animation-duration:.25s">` : '<g>'}${T(180, 214, 72, txt, { f: col, w: 800, ls: 4 })}</g></g>`;
+
+  // dotted line that draws on: a dotted path revealed by a drawing stroke in a mask (draw would override the dashes)
+  const ubDots = (id, d, t0, t, col, w = 2.4) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="640"><path class="draw" pathLength="100" style="--len:100;--d:${t0}s;--t:${t}s" d="${d}" fill="none" stroke="#fff" stroke-width="${w + 8}"/></mask><path d="${d}" mask="url(#${id})" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="1 6" stroke-linecap="round"/>`;
+
+  const UBIK = [
+    // 0 — hook (C): what if reality had a sell-by date? The can quietly fades from magenta to sepia
+    {
+      dur: 5.0, dark: true, caps: [{ at: 0, text: 'What if *reality* itself' }, { at: 2.4, text: 'had a *sell-by date?*' }],
+      svg: `
+        ${T(180, 160, 24, 'WHAT IF REALITY', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 200, 24, 'HAD A', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.8s' })}
+        <g class="a pop box" style="--d:2.4s">${T(180, 252, 34, 'SELL-BY DATE?', { f: UBL, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.5s"><g transform="translate(180 492)">${ubCan(1.2, UB_OLD)}</g>
+          <g class="fadeTo" style="animation-delay:2.8s;animation-duration:1.4s"><g transform="translate(180 492)">${ubCan(1.2)}</g></g></g>
+        <g class="a" style="--d:3.4s">${T(262, 420, 10, 'EXPIRED', { f: SEPL, w: 800, ls: 3, a: 'start' })}<path d="M214 416 H256" stroke="${SEPL}" stroke-width="1.4"/></g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Philip K. Dick’s *Ubik.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="92" y="150" width="176" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="103" y="161" width="154" height="204" rx="3" fill="#221c1f"/>
+          ${T(180, 206, 34, 'UBIK', { f: '#fff', w: 800, ls: 4 })}
+          <g transform="translate(180 336)">${ubCan(.82)}</g>
+          ${T(180, 354, 8, 'PHILIP K. DICK', { f: UBL, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — 1992: companies hire telepaths to read their rivals' minds
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'In *1992,* companies hire *telepaths*' }, { at: 2.3, text: 'to read their rivals’ minds.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE YEAR 1992', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'TELEPATHS', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 182, 13, 'FOR HIRE', { f: UBD, w: 800, ls: 4, c: 'a', st: '--d:.4s' })}
+        <path class="a" style="--d:.3s" d="M30 440 H330" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:.5s"><g transform="translate(92 440)">${fig(2.4, UB)}</g></g>
+        <g class="a" style="--d:.7s"><g transform="translate(268 440)">${fig(2.4, 'var(--ink-soft)')}</g></g>
+        ${ubArcs(92, 379, 1, 3, 1.0)}
+        ${ubDots('ub-m2', 'M146 379 H242', 2.3, .7, UB, 3)}
+        <g class="a" style="--d:2.9s"><circle class="halo" style="animation-delay:3.0s" cx="268" cy="379" r="14" fill="none" stroke="${UB}" stroke-width="2"/></g>
+        ${T(92, 470, 10, 'TELEPATH', { f: UBD, w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
+        ${T(268, 470, 10, 'RIVAL', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:1.0s' })}`,
+    },
+    // 3 — the cure: inertials, whose anti-psi field blocks the telepath
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Runciter Associates sells the cure:' }, { at: 2.2, text: '*inertials,* who cancel psychic powers.' }],
+      svg: `
+        ${T(180, 112, 12, 'RUNCITER ASSOCIATES', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'INERTIALS', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M30 440 H330" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:.5s"><g transform="translate(66 440)">${fig(2.2, UB)}</g></g>
+        ${ubArcs(66, 384, 1, 3, .8)}
+        <g class="a" style="--d:2.2s"><path d="M150 440 A82 82 0 0 1 314 440 Z" fill="${UB}" fill-opacity=".08"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:2.2s;--t:.8s" d="M150 440 A82 82 0 0 1 314 440" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+        <g class="a" style="--d:.6s"><g transform="translate(232 440)">${fig(2.4, 'var(--ink)')}</g></g>
+        ${T(232, 470, 10, 'INERTIAL', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:1.0s' })}
+        ${T(66, 470, 10, 'TELEPATH', { f: UBD, w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
+        ${pill(232, 328, 0, 0, 'var(--ink)', 'ANTI-PSI FIELD', { d: 2.9, pop: 1 })}`,
+    },
+    // 4 — Joe Chip is so broke his own door won't let him out
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Their technician, *Joe Chip,* is so broke' }, { at: 2.2, text: 'his own front door *won’t let him out.*' }],
+      svg: `
+        ${T(180, 112, 12, 'JOE CHIP’S FRONT DOOR', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <path class="a" style="--d:.2s" d="M30 450 H330" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:.3s">
+          <rect x="192" y="298" width="90" height="152" rx="3" fill="#efe9dc" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="204" y="400" width="66" height="38" rx="2" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <circle cx="206" cy="384" r="4.5" fill="var(--ink)"/>
+          <rect x="207" y="312" width="60" height="46" rx="4" fill="${UB_INK}"/>
+          <rect x="248" y="347" width="13" height="3" rx="1.5" fill="#8a9098"/>
+        </g>
+        <g class="a" style="--d:1.2s">${T(237, 335, 15, '5¢', { f: UBL, w: 800, ls: 1 })}</g>
+        <g class="a" style="--d:2.2s"><g class="glow">${T(228, 352, 7, 'PLEASE', { f: '#fff', w: 800, ls: 1.5 })}</g></g>
+        <g class="a" style="--d:.6s"><g transform="translate(110 450)">${fig(3.9, 'var(--ink-soft)')}</g>
+          <rect x="83" y="402" width="8" height="13" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/><rect x="129" y="402" width="8" height="13" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/></g>
+        ${T(110, 480, 10, 'JOE: 0¢', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:1.6s' })}
+        <g class="a pop box" style="--d:2.4s">${T(180, 172, 34, 'FIVE CENTS,', { f: UBD, w: 800, ls: 2 })}${T(180, 206, 20, 'PLEASE.', { f: UBD, w: 800, ls: 3 })}</g>`,
+    },
+    // 5 — half-life: the dead kept in cold-pac can still be talked to, until the signal fades
+    {
+      dur: 4.8, caps: [{ at: 0, text: 'The dead aren’t quite gone: in *half-life*' }, { at: 2.4, text: 'you can still talk to them, *until it fades.*' }],
+      svg: (() => {
+        const segs = Array.from({ length: 8 }, (_, k) => {
+          const x = 70 + k * 22, fade = k >= 3 ? `<g class="fadeTo" style="animation-delay:${(4.0 - (k - 3) * .3).toFixed(2)}s;animation-duration:.3s">` : '<g>';
+          return `<g class="a" style="--d:${(1.0 + k * .06).toFixed(2)}s">${fade}<rect x="${x}" y="428" width="16" height="16" rx="2" fill="${UB}"/></g></g>`;
+        }).join('');
+        return `
+        ${T(180, 112, 12, 'A SWISS MORATORIUM', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'HALF-LIFE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <rect x="30" y="292" width="168" height="76" rx="38" fill="#e6eef2" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="42" y="302" width="144" height="56" rx="28" fill="#fff" opacity=".55"/>
+          <g transform="translate(54 330) rotate(90)">${fig(3.7, 'var(--ink-soft)')}</g>
+          ${T(114, 390, 10, 'COLD-PAC', { f: 'var(--ink-soft)', w: 800, ls: 2 })}
+        </g>
+        <g class="a" style="--d:.6s"><g transform="translate(292 412)">${fig(3.7, UB)}</g></g>
+        ${ubDots('ub-m5', 'M200 334 H262', .9, .6, UB, 3)}
+        ${T(70, 420, 10, 'SIGNAL', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.9s' })}
+        <rect class="a" style="--d:.9s" x="66" y="424" width="182" height="24" rx="4" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        ${segs}`;
+      })(),
+    },
+    // 6 — a rich client calls the team to the Moon (diagram: Earth, Moon, transfer arc, a small ship)
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'A wealthy client hires the whole team' }, { at: 2.2, text: 'for a job *on the Moon.*' }],
+      svg: (() => {
+        const arc = 'M110 404 C150 300 206 262 248 268';
+        return `
+        ${T(180, 112, 12, 'A NEW CLIENT', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'LUNA', { f: '#fff', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
+        ${[[40, 230], [320, 380], [70, 300], [210, 450], [300, 170], [140, 220], [330, 300]].map(([x, y], i) => `<circle class="a" style="--d:${(i * .08).toFixed(2)}s" cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".6"/>`).join('')}
+        <g class="a" style="--d:.3s"><circle cx="90" cy="420" r="30" fill="#3f7f8c"/><circle cx="82" cy="410" r="12" fill="#fff" opacity=".18"/>${T(90, 470, 10, 'EARTH', { f: '#9aa4ad', w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.5s"><circle cx="282" cy="258" r="17" fill="#b9bec4"/><circle cx="277" cy="252" r="4" fill="#8f959c"/><circle cx="288" cy="264" r="3" fill="#8f959c"/>${T(282, 296, 10, 'THE MOON', { f: '#9aa4ad', w: 800, ls: 2 })}</g>
+        ${ubDots('ub-m6', arc, .9, 1.6, UBL, 2.6)}
+        <g class="sunpath" style="offset-path:path('${arc}');offset-rotate:auto;--t:1.6s;--d:.9s"><g class="a" style="--d:.8s">${rship(0, 0, .42)}</g></g>
+        ${pill(180, 510, 0, 0, UBD, 'THE WHOLE TEAM', { d: 2.6, pop: 1 })}`;
+      })(),
+    },
+    // 7 — it's a trap: a bomb goes off in the Moon base (a flash, no people)
+    {
+      dur: 4.0, dark: true, caps: [{ at: 0, text: 'But the job is *a trap.*' }, { at: 1.9, text: '*A bomb goes off.*' }],
+      svg: `
+        <g class="a pop box" style="--d:.3s">${T(180, 170, 46, 'A TRAP.', { f: '#fff', w: 800, ls: 4 })}</g>
+        <g class="shake" style="animation-delay:2.0s">
+          <g class="a" style="--d:.2s">
+            <path d="M0 440 Q90 430 180 436 T360 432 V640 H0 Z" fill="#3a3f45"/>
+            <path d="M92 438 V392 Q92 352 132 352 H228 Q268 352 268 392 V438 Z" fill="#59616b"/>
+            ${[118, 162, 206, 242].map((x) => `<rect x="${x - 7}" y="376" width="14" height="10" rx="2" fill="${UBL}" opacity=".55"/>`).join('')}
+            <path d="M180 352 V330 M172 330 H188" stroke="#59616b" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g class="a pop box" style="--d:1.9s"><g class="fadeTo" style="animation-delay:2.6s;animation-duration:.8s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 26 : 66; return `${(180 + r * Math.cos(a)).toFixed(1)},${(392 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g></g>
+        <g class="a" style="--d:2.4s">${[[-1, -1], [1, -1], [-1.4, .2], [1.4, .2]].map(([dx, dy]) => `<path d="M${180 + dx * 76} ${392 + dy * 60} l${dx * 16} ${dy * 14}" stroke="${UBL}" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`,
+    },
+    // 8 — then everything starts to go stale: cigarettes, milk, coins age (fresh crossfades to sepia)
+    {
+      dur: 4.8, caps: [{ at: 0, text: 'Then things start to *go stale:*' }, { at: 2.4, text: 'cigarettes crumble, milk sours, *coins grow old.*' }],
+      svg: (() => {
+        const pack = (c, band, droop) => `<g transform="translate(76 420)">${[-10, 0, 10].map((dx, i) => droop ? `<path d="M${dx} -54 V-60 q0 -5 ${i === 1 ? 7 : -7} -6" fill="none" stroke="#6b5434" stroke-width="6.4" stroke-linecap="round"/><path d="M${dx} -54 V-60 q0 -5 ${i === 1 ? 7 : -7} -6" fill="none" stroke="#efe6d2" stroke-width="4" stroke-linecap="round"/>` : `<rect x="${dx - 2.5}" y="-66" width="5" height="16" fill="#f6f2ea" stroke="${UB_INK}" stroke-width="1"/><rect x="${dx - 2.5}" y="-56" width="5" height="6" fill="#d9a45a"/>`).join('')}<rect x="-20" y="-54" width="40" height="54" rx="3" fill="${c}" stroke="${UB_INK}" stroke-width="1.8"/><rect x="-20" y="-40" width="40" height="12" fill="${band}"/></g>`;
+        const bottle = (c, lumps) => `<g transform="translate(180 420)"><path d="M-8 -70 H8 V-56 Q20 -48 20 -34 V-4 Q20 0 16 0 H-16 Q-20 0 -20 -4 V-34 Q-20 -48 -8 -56 Z" fill="${c}" stroke="${UB_INK}" stroke-width="1.8" stroke-linejoin="round"/><rect x="-9" y="-76" width="18" height="7" rx="2" fill="${lumps ? '#8f7a58' : UB}" stroke="${UB_INK}" stroke-width="1.4"/>${lumps ? '<path d="M-14 -30 q4 -6 8 0 q4 6 8 0 q4 -6 8 0" fill="none" stroke="#8f7a58" stroke-width="2"/><circle cx="-6" cy="-16" r="3" fill="#b9a27a"/><circle cx="7" cy="-12" r="2.4" fill="#b9a27a"/>' : ''}</g>`;
+        const coin = (c, rim, worn) => `<g transform="translate(284 394)"><circle r="24" fill="${c}" stroke="${UB_INK}" stroke-width="1.8"/><circle r="17" fill="none" stroke="${rim}" stroke-width="1.6"/>${T(0, 7, 18, '5¢', { f: rim, w: 800 })}${worn ? '<path d="M-14 -16 l6 5 M10 12 l6 -3" stroke="#6b5434" stroke-width="1.4"/>' : ''}</g>`;
+        const swap = (fresh, old, t) => `<g class="a" style="--d:${(t + .2).toFixed(1)}s">${old}</g><g class="a" style="--d:.5s"><g class="fadeTo" style="animation-delay:${t}s;animation-duration:.6s">${fresh}</g></g>`;
+        const word = (x, w, t) => T(x, 452, 11, w, { f: SEP, w: 800, ls: 3, c: 'a', st: `--d:${(t + .5).toFixed(1)}s` });
+        return `
+        ${T(180, 112, 12, 'THEN EVERYTHING GOES', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:2.0s">${T(180, 168, 46, 'STALE', { f: SEP, w: 800, ls: 6 })}</g>
+        <g transform="translate(180 420) scale(1.25) translate(-180 -420)">
+          <path class="a" style="--d:.3s" d="M36 420 H324" stroke="var(--ink)" stroke-width="1.4"/>
+          ${swap(pack(UB, '#fff', 0), pack(SEP, SEPL, 1), 2.2)}
+          ${swap(bottle('#fff', 0), bottle('#eadfc6', 1), 2.6)}
+          ${swap(coin('#c9cdd2', '#7f878f', 0), coin(SEPL, '#6b5434', 1), 3.0)}
+        </g>
+        ${word(50, 'CRUMBLED', 2.2)}${word(180, 'SOUR', 2.6)}${word(310, 'OLD', 3.0)}`;
+      })(),
+    },
+    // 9 — signature: the calendar runs backwards 1992 → 1939 and a TV slips back into a radio
+    {
+      dur: 5.2, caps: [{ at: 0, text: 'The calendar *runs backwards,*' }, { at: 2.5, text: 'and objects slip back into *older forms.*' }],
+      svg: `
+        ${T(180, 118, 12, 'THE YEAR IS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${ubYear('1992', UB, .3, 1.4)}${ubYear('1975', '#b45f6c', 1.5, 2.1)}${ubYear('1958', '#a8726a', 2.2, 2.8)}${ubYear('1939', SEP, 2.9, 0)}
+        <g class="a" style="--d:.3s"><path d="M120 244 H240" stroke="var(--ink-soft)" stroke-width="1.2"/><path d="M128 238 l-8 6 l8 6" fill="none" stroke="var(--ink-soft)" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g class="a" style="--d:.5s"><g class="fadeTo" style="animation-delay:2.6s;animation-duration:.7s">
+          <path d="M160 300 L180 318 L200 300" fill="none" stroke="${UB_INK}" stroke-width="2" stroke-linecap="round"/>
+          <rect x="114" y="318" width="132" height="100" rx="12" fill="${UB}" stroke="${UB_INK}" stroke-width="2"/>
+          <rect x="126" y="330" width="88" height="76" rx="10" fill="#2f3a44"/><rect x="132" y="336" width="30" height="8" rx="4" fill="#fff" opacity=".2"/>
+          <circle cx="230" cy="346" r="6" fill="#fff"/><circle cx="230" cy="366" r="6" fill="#fff"/>
+          <path d="M136 418 l-6 14 M224 418 l6 14" stroke="${UB_INK}" stroke-width="2.4" stroke-linecap="round"/>
+        </g></g>
+        <g class="a" style="--d:2.9s">
+          <path d="M124 432 V360 Q124 306 180 306 Q236 306 236 360 V432 Z" fill="${SEP}" stroke="#4a3a24" stroke-width="2"/>
+          <path d="M140 400 V362 Q140 324 180 324 Q220 324 220 362 V400 Z" fill="${SEPL}" stroke="#4a3a24" stroke-width="1.4"/>
+          ${[150, 162, 174, 186, 198, 210].map((x) => `<path d="M${x} 336 V398" stroke="#8f7a58" stroke-width="1.6"/>`).join('')}
+          <circle cx="160" cy="416" r="6" fill="#6b5434"/><circle cx="200" cy="416" r="6" fill="#6b5434"/>
+        </g>
+        ${pill(180, 474, 0, 0, SEP, 'TV → RADIO', { d: 3.2, pop: 1 })}`,
+    },
+    // 10 — and everywhere, ads for a product called Ubik (retro ad card)
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'And everywhere, *ads*' }, { at: 2.1, text: 'for a product called *Ubik.*' }],
+      svg: `
+        ${T(180, 112, 12, 'EVERY CHAPTER OPENS WITH ONE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.2s">
+          <rect x="62" y="136" width="236" height="352" rx="6" fill="#f6eddc" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="62" y="136" width="236" height="40" rx="6" fill="${UB}"/><rect x="62" y="160" width="236" height="16" fill="${UB}"/>
+          ${T(180, 162, 12, 'NOW AVAILABLE EVERYWHERE', { f: '#fff', w: 800, ls: 2 })}
+        </g>
+        <g class="a pop box" style="--d:2.1s">${T(180, 232, 48, 'UBIK', { f: UBD, w: 800, ls: 6 })}</g>
+        <g class="a" style="--d:.7s"><g transform="translate(180 430)">${ubCan(1.2)}</g></g>
+        <g class="a" style="--d:.9s"><circle class="glow" cx="246" cy="286" r="4" fill="${UB}"/><circle class="glow" style="animation-delay:.4s" cx="258" cy="300" r="3" fill="${UBL}"/><circle class="glow" style="animation-delay:.8s" cx="250" cy="316" r="2.5" fill="${UB}"/></g>
+        ${T(180, 464, 10, 'SAFE WHEN USED AS DIRECTED', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.8s' })}`,
+    },
+    // 11 — open question: what is Ubik, and what is real?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'What is Ubik,' }, { at: 2.0, text: 'and *what is real?*' }],
+      svg: `
+        ${T(180, 170, 24, 'WHAT IS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.6s">${T(180, 226, 50, 'UBIK?', { f: UBL, w: 800, ls: 5 })}</g>
+        ${T(180, 300, 22, 'AND WHAT IS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.3s">${T(180, 356, 50, 'REAL?', { f: '#fff', w: 800, ls: 5 })}</g>
+        <g class="a" style="--d:.8s" opacity=".35"><g transform="translate(180 520)">${ubCan(.9, UB_OLD)}</g></g>`,
+    },
+    // 12 — wrap-up and closing question
+    {
+      dur: 4.6, cap: 'A paranoid classic about *reality* and *time.*',
+      svg: `
+        ${T(180, 144, 13, 'A SCI-FI CLASSIC', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 200, 44, 'UBIK', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
+        ${T(180, 228, 12, 'PHILIP K. DICK · 1969', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 330, 21, 'HOW DO YOU KNOW', { f: UBD, w: 800, ls: 1.5, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 362, 21, 'THE WORLD AROUND YOU', { f: UBD, w: 800, ls: 1.5, c: 'a', st: '--d:1.6s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 412, 32, 'IS REAL?', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -2409,7 +2651,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
