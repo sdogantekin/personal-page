@@ -1700,22 +1700,19 @@
         <g class="sunpath" style="offset-path:path('${walk}');--t:2.6s;--d:1.4s;animation-timing-function:ease-in-out"><g class="a" style="--d:.9s">${fig(.55, RAD)}</g></g>`;
       })(),
     },
-    // 8 — the Cylindrical Sea, a frozen ring around the middle
+    // 8 — the Cylindrical Sea: the standard ramaSide cylinder with a cutaway window onto the frozen ring around its middle
     {
       dur: 4.4, caps: [{ at: 0, text: 'Around its middle runs *a frozen sea,*' }, { at: 2.2, text: 'a ring of ice that *circles the whole world.*' }],
-      svg: (() => {
-        const X0 = 28, X1 = 322, Y0 = 268, Y1 = 412, SX = 158, SW = 44;
-        return `
+      svg: `
         ${T(180, 146, 30, 'A SEA INSIDE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
         ${T(180, 172, 12, 'THE CYLINDRICAL SEA', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.3s' })}
-        <g class="a" style="--d:.3s">
-          <path d="M${X0} ${Y0} H${X1} V${Y1} H${X0} A14 ${(Y1 - Y0) / 2} 0 0 1 ${X0} ${Y0}Z" fill="#26322f" stroke="#10171a" stroke-width="2"/>
-          <ellipse cx="${X1}" cy="${(Y0 + Y1) / 2}" rx="14" ry="${(Y1 - Y0) / 2}" fill="#0f1717" stroke="#10171a" stroke-width="2"/>
-          <rect x="${X0 + 10}" y="${Y0 + 12}" width="${X1 - X0 - 22}" height="${Y1 - Y0 - 24}" rx="6" fill="#4f6663"/>
-          ${[0, 1, 2].map((k) => `<rect x="${X0 + 10}" y="${Y0 + 26 + k * 40}" width="${X1 - X0 - 22}" height="12" fill="${RAL}" opacity=".55"/>`).join('')}
+        <g class="a" style="--d:.3s">${ramaSide(172, 330, 1.45)}</g>
+        <g transform="translate(172 330) scale(1.45)">
+          <g class="a" style="--d:.8s"><rect x="-66" y="-21" width="132" height="42" rx="3" fill="#4f6663" stroke="#10171a" stroke-width="1.4"/>${[-14, -1.5, 11].map((y) => `<rect x="-64" y="${y}" width="128" height="3" fill="${RAL}" opacity=".5"/>`).join('')}</g>
+          <g class="a pop box" style="--d:1.3s"><path d="M-12 -21 A7 21 0 0 1 -12 21 H12 A7 21 0 0 0 12 -21Z" fill="#b9e2ea" stroke="#3f7f8c" stroke-width="1.2"/><path d="M-4 -14 L2 -6 L-1 3 M6 6 L2 13" fill="none" stroke="#3f7f8c" stroke-width=".9" stroke-linecap="round"/></g>
         </g>
-        <g class="bld" style="--d:.9s"><rect x="${SX}" y="${Y0 + 12}" width="${SW}" height="${Y1 - Y0 - 24}" fill="#3f7f8c"/>${[0, 1, 2, 3, 4].map((k) => `<path d="M${SX + 4} ${Y0 + 22 + k * 24} q5 -4 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#bfe3e8" stroke-width="1.4" opacity=".6"/>`).join('')}</g>`;
-      })(),
+        <path class="draw" pathLength="100" style="--len:100;--d:2.2s;--t:.5s" d="M172 438 V376" fill="none" stroke="var(--ink-soft)" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:2.4s">${T(172, 462, 16, 'FROZEN SEA', { f: '#3f7f8c', w: 800, ls: 3 })}</g>`,
     },
     // 9 — Rama dives at the Sun
     {
