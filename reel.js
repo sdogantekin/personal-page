@@ -1050,6 +1050,8 @@
   const goat = (x, y, s, d) => `<g class="a" style="--d:${d}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="16" ry="9" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.6"/><circle cx="17" cy="-7" r="6" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.6"/><path d="M16 -12 q-2 -7 -6 -8 M20 -12 q1 -7 5 -9" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M-11 7 v9 M-5 8 v9 M6 8 v9 M12 7 v9" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g></g>`;
   const starPath = (x, y, r) => `M${x} ${y - r} L${x + r * .28} ${y - r * .28} L${x + r} ${y} L${x + r * .28} ${y + r * .28} L${x} ${y + r} L${x - r * .28} ${y + r * .28} L${x - r} ${y} L${x - r * .28} ${y - r * .28}Z`;
   const waveRows = (rows, color, op) => rows.map(([y, x0, n, d], i) => `<path class="a" style="--d:${d}s" d="M${x0} ${y} ${'q10 -7 20 0 t20 0 '.repeat(n)}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity="${op}"/>`).join('');
+  const shade = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0 C-46 -58 -34 -112 0 -120 C34 -112 46 -58 40 0 Q30 -12 20 0 Q10 -12 0 0 Q-10 -12 -20 0 Q-30 -12 -40 0Z" fill="#000" stroke="${ESL}" stroke-width="2" stroke-linejoin="round"/><path d="M-38 -70 Q-70 -62 -84 -26 Q-66 -40 -58 -34 Q-56 -26 -46 -22Z M38 -70 Q70 -62 84 -26 Q66 -40 58 -34 Q56 -26 46 -22Z" fill="#000" stroke="${ESL}" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="-13" cy="-84" rx="5" ry="7" fill="#fff"/><ellipse cx="13" cy="-84" rx="5" ry="7" fill="#fff"/></g>`;
+  const archmage = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 26 Q-15 -16 0 -18 Q15 -16 17 26Z" fill="#f4f7f8" stroke="${ESL}" stroke-width="1.4"/><circle cy="-28" r="8" fill="#f4f7f8" stroke="${ESL}" stroke-width="1.4"/><path d="M-10 -34 L0 -62 L10 -34Z" fill="#f4f7f8" stroke="${ESL}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-6 -24 Q0 4 6 -24Z" fill="#cfd8db"/><line x1="26" y1="-48" x2="26" y2="26" stroke="${ESL}" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="-52" r="5" fill="#fff"/></g>`;
   const EARTHSEA = [
     // 0 — hook
     {
@@ -1068,7 +1070,7 @@
         <g class="a pop box" style="--d:.2s">
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
           <rect x="113" y="161" width="134" height="204" rx="3" fill="${ESD}"/>
-          ${waveRows([[206, 124, 5, 0], [224, 124, 5, 0], [242, 124, 5, 0]], ESL, .55)}
+          ${waveRows([[206, 124, 3, 0], [224, 124, 3, 0], [242, 124, 3, 0]], ESL, .55)}
           <path d="${starPath(180, 186, 11)}" fill="#fff"/>
           ${T(180, 292, 9, 'A WIZARD OF', { f: 'oklch(92% .02 200)', ls: 4 })}
           ${T(180, 316, 19, 'EARTHSEA', { f: '#fff', w: 800, ls: 3 })}
@@ -1079,36 +1081,94 @@
     {
       dur: 4.8, caps: [{ at: 0, text: 'In Earthsea, a world of islands,' }, { at: 2.4, text: 'magic runs on *true names.*' }],
       svg: (() => {
-        const isl = [[96, 250, 38, 22, -15, 'GONT'], [190, 332, 26, 15, 10, 'ROKE'], [270, 210, 34, 22, 20, 'HAVNOR'], [60, 372, 14, 8, 0, ''], [304, 346, 18, 11, 0, ''], [150, 170, 12, 7, 0, ''], [236, 424, 16, 9, 0, '']];
+        const peak = (x, b, w, h, fill) => `<path d="M${x - w / 2} ${b} Q${x - w * .28} ${b - h * .25} ${x - w * .12} ${b - h * .7} L${x} ${b - h} L${x + w * .1} ${b - h * .74} Q${x + w * .3} ${b - h * .3} ${x + w / 2} ${b}Z" fill="${fill}" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>`;
+        const band = (y, fill, op, amp = 7) => `<path d="M-40 ${y} ${`q10 ${-amp} 20 0 t20 0 `.repeat(11)} V660 H-40Z" fill="${fill}" opacity="${op}"/>`;
+        const rune = (x, y) => `<g class="a glow" style="--d:${2.5}s"><path d="M${x} ${y - 9} v18 M${x - 6} ${y - 3} l6 -6 l6 6 M${x - 5} ${y + 5} h10" fill="none" stroke="${ESD}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+        const houses = [0, 1, 2, 3, 4].map((i) => `<g><rect x="${262 + i * 12}" y="${312 - (i % 2) * 4}" width="9" height="${12 + (i % 2) * 4}" fill="#efe6d4" stroke="var(--ink)" stroke-width="1"/><polygon points="${261 + i * 12},${312 - (i % 2) * 4} ${266.5 + i * 12},${305 - (i % 2) * 4} ${272 + i * 12},${312 - (i % 2) * 4}" fill="oklch(58% .12 40)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/></g>`).join('');
         return `
-        ${waveRows([[160, 30, 3, .1], [200, 190, 3, .2], [290, 30, 4, .3], [300, 230, 3, .35], [392, 120, 4, .4], [450, 40, 4, .5], [470, 210, 5, .55]], ESD, .45)}
-        ${isl.map(([x, y, rx, ry, rot, nm], i) => `<g class="a pop box" style="--d:${.4 + i * .18}s"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="oklch(80% .06 150)" stroke="var(--ink)" stroke-width="1.8"/>${nm ? T(x, y + ry + 18, 11, nm, { f: 'var(--ink-soft)', w: 700, ls: 2.5 }) : ''}</g>`).join('')}
-        <g class="a pop box" style="--d:2.5s">${T(180, 516, 36, 'TRUE NAMES', { f: ESD, w: 800, ls: 3 })}</g>`;
+        <defs>
+          <linearGradient id="esi-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5eff0"/><stop offset=".7" stop-color="#f6e9cf"/><stop offset="1" stop-color="#f9dcae"/></linearGradient>
+          <linearGradient id="esi-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6b1"/><stop offset="1" stop-color="#14525b"/></linearGradient>
+        </defs>
+        <rect width="360" height="338" fill="url(#esi-sky)"/>
+        <g class="a" style="--d:.1s"><circle cx="282" cy="232" r="72" fill="#ffd98a" opacity=".32"/><circle cx="282" cy="232" r="30" fill="#fbd27a"/></g>
+        <g class="a" style="--d:.2s"><g class="drift" style="--d:0s"><ellipse cx="70" cy="140" rx="46" ry="9" fill="#fff" opacity=".75"/><ellipse cx="96" cy="130" rx="28" ry="9" fill="#fff" opacity=".75"/></g></g>
+        <g class="a" style="--d:.3s"><g class="drift" style="--d:1.5s"><ellipse cx="270" cy="110" rx="40" ry="8" fill="#fff" opacity=".7"/><ellipse cx="286" cy="102" rx="22" ry="8" fill="#fff" opacity=".7"/></g></g>
+        <g class="a" style="--d:.4s" opacity=".7">${peak(40, 338, 70, 34, '#9fbfc1')}${peak(330, 338, 80, 44, '#9fbfc1')}${peak(180, 338, 60, 20, '#a9c9cb')}</g>
+        <g class="a" style="--d:.6s">${peak(52, 338, 100, 70, 'oklch(66% .05 170)')}${peak(96, 338, 150, 126, 'oklch(55% .07 165)')}<path d="M${96 - 15} ${338 - 126 * .72} L96 ${338 - 126} L${96 + 14} ${338 - 126 * .75} L${96 + 6} ${338 - 126 * .8} L${96 - 2} ${338 - 126 * .74}Z" fill="#fff" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/></g>
+        <g class="a" style="--d:.9s">${peak(196, 340, 92, 34, 'oklch(62% .06 150)')}<rect x="192" y="280" width="9" height="30" fill="#efe6d4" stroke="var(--ink)" stroke-width="1.2"/><polygon points="190,280 196.5,266 203,280" fill="${ES}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><rect x="195" y="288" width="3" height="5" rx="1.5" fill="#ffd98a"/></g>
+        <g class="a" style="--d:1.2s">${peak(290, 340, 124, 46, 'oklch(60% .06 160)')}${houses}<rect x="326" y="288" width="7" height="30" fill="#efe6d4" stroke="var(--ink)" stroke-width="1.1"/><rect x="324" y="283" width="11" height="6" fill="${ES}" stroke="var(--ink)" stroke-width="1.1"/></g>
+        <rect y="338" width="360" height="302" fill="url(#esi-sea)"/>
+        ${[[352, '#7cc7cf', .5, 6, 0], [384, '#3b9aa6', .55, 7, 1], [424, '#2b8f9b', .55, 8, 2], [470, '#1f7a86', .6, 9, 3], [524, '#17636d', .7, 10, 4], [584, '#14525b', .8, 10, 5]].map(([y, f, o, a, d], i) => `<g class="a" style="--d:${.5 + i * .12}s"><g class="drift" style="--d:${d * .7}s">${band(y, f, o, a)}</g></g>`).join('')}
+        <g class="squad" style="--tx:80px;--ty:2px;animation-delay:.8s;animation-duration:4.4s;animation-timing-function:linear"><g class="a" style="--d:.8s"><path d="M120 436 H168 L160 452 H128Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><line x1="144" y1="436" x2="144" y2="394" stroke="var(--ink)" stroke-width="2"/><path d="M146 398 L166 432 H146Z" fill="#fff" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></g></g>
+        ${[[96, 196, 'GONT'], [196, 252, 'ROKE'], [290, 276, 'HAVNOR']].map(([x, y, nm], i) => `${T(x, y, 12, nm, { f: 'var(--ink)', w: 800, ls: 2.5, c: 'a', st: `--d:${1.2 + i * .25}s` })}${rune(x, y - 22)}`).join('')}
+        <g class="a pop box" style="--d:2.6s">${T(180, 506, 40, 'TRUE NAMES', { f: '#fff', w: 800, ls: 3, st: 'paint-order:stroke;stroke:#14525b;stroke-width:7px;stroke-linejoin:round' })}</g>`;
       })(),
     },
-    // 3 — a goatherd boy with rare power
+    // 3 — Gont: the goatherd boy with rare power
     {
       dur: 4.0, cap: 'A goatherd boy from Gont shows *rare power.*',
-      svg: `
-        ${T(180, 122, 30, 'GONT', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
-        <g class="a" style="--d:.2s"><circle cx="296" cy="190" r="26" fill="oklch(86% .12 80 / .55)"/><circle cx="296" cy="190" r="16" fill="#f1b83f"/></g>
-        <path class="a" style="--d:.3s" d="M0 470 Q90 360 200 410 Q290 450 360 380 V520 H0Z" fill="oklch(82% .07 140)" stroke="var(--ink)" stroke-width="2"/>
-        ${goat(70, 428, .9, .7)}${goat(124, 442, .8, .9)}${goat(300, 424, .9, 1.1)}
-        <g class="a" style="--d:.6s">${wiz(206, 410, 1.3, 'var(--ink)')}</g>
-        ${[[168, 318, 8], [248, 326, 6], [210, 296, 10]].map(([x, y, r], i) => `<path class="a glow" style="--d:${1.2 + i * .3}s" d="${starPath(x, y, r)}" fill="${ES}"/>`).join('')}
-        <g class="a pop box" style="--d:2.2s">${T(180, 516, 32, 'RARE POWER', { f: ESD, w: 800, ls: 3 })}</g>`,
+      svg: (() => {
+        const SKIN = '#e0b48a';
+        const peak = (x, b, w, h, fill) => `<path d="M${x - w / 2} ${b} Q${x - w * .28} ${b - h * .25} ${x - w * .12} ${b - h * .7} L${x} ${b - h} L${x + w * .1} ${b - h * .74} Q${x + w * .3} ${b - h * .3} ${x + w / 2} ${b}Z" fill="${fill}" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`;
+        const goat2 = (x, y, s, d, k) => `<g class="a" style="--d:${d}s"><ellipse cx="${x}" cy="${y + 4}" rx="${22 * s}" ry="${5 * s}" fill="#000" opacity=".16"/><g class="climb" style="--dy:-34px;animation-delay:${1.6 + k * .2}s;animation-duration:1.1s"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 -12 Q-8 -20 8 -18 Q18 -16 18 -8 Q18 0 8 0 L-12 0 Q-20 -4 -17 -12Z" fill="#f2ece0" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 -18 L20 -30 Q26 -34 30 -28 L30 -22 Q28 -16 22 -12Z" fill="#f2ece0" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 -30 Q18 -42 14 -42 M27 -30 Q28 -42 32 -43" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/><path d="M30 -24 q4 8 0 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M-12 0 v14 M-5 0 v15 M6 0 v15 M13 -2 v16" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="-26" r="1.4" fill="var(--ink)"/></g></g></g>`;
+        return `
+        <defs>
+          <linearGradient id="esg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ea"/><stop offset=".8" stop-color="#f8e7c5"/></linearGradient>
+          <linearGradient id="esg-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(70% .1 140)"/><stop offset="1" stop-color="oklch(56% .09 145)"/></linearGradient>
+        </defs>
+        <rect width="360" height="640" fill="url(#esg-sky)"/>
+        ${T(180, 100, 14, 'ISLAND OF GONT', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><circle cx="76" cy="250" r="54" fill="#ffd98a" opacity=".35"/><circle cx="76" cy="250" r="22" fill="#fbd27a"/></g>
+        <g class="a" style="--d:.3s">${peak(250, 430, 320, 250, 'oklch(60% .05 205)')}<path d="M${250 - 32} ${430 - 250 * .72} L250 ${430 - 250} L${250 + 32} ${430 - 250 * .75} L${250 + 14} ${430 - 250 * .8} L${250 + 2} ${430 - 250 * .73} L${250 - 12} ${430 - 250 * .79}Z" fill="#fff" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></g>
+        <g class="a" style="--d:.5s"><path d="M0 440 Q70 390 150 420 T360 408 V640 H0Z" fill="oklch(74% .08 150)" stroke="var(--ink)" stroke-width="1.6"/></g>
+        <g class="a" style="--d:.7s"><path d="M0 470 Q100 430 200 462 T360 450 V640 H0Z" fill="url(#esg-hill)" stroke="var(--ink)" stroke-width="1.8"/></g>
+        ${[[34, 520], [300, 560], [330, 512], [24, 600], [260, 604]].map(([x, y], i) => `<path class="a" style="--d:${.9 + i * .05}s" d="M${x} ${y} l-3 -12 M${x} ${y} l1 -14 M${x} ${y} l5 -11" stroke="oklch(42% .09 150)" stroke-width="2" stroke-linecap="round" fill="none"/>`).join('')}
+        ${goat2(46, 516, 1.05, .8, 0)}${goat2(186, 548, 1.2, 1.0, 1)}${goat2(298, 520, 1.1, 1.2, 2)}
+        <g class="a" style="--d:1.0s"><g transform="translate(112 508) scale(1.8)"><rect x="-8" y="-24" width="6" height="24" fill="#6b4a35"/><rect x="2" y="-24" width="6" height="24" fill="#6b4a35"/><path d="M-13 -22 L-9 -54 Q0 -60 9 -54 L13 -22Z" fill="${ESD}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M-9 -50 L-18 -30" stroke="#e0b48a" stroke-width="4.5" stroke-linecap="round"/><path d="M8 -50 L22 -76" stroke="#e0b48a" stroke-width="4.5" stroke-linecap="round"/><circle cy="-64" r="8.5" fill="#e0b48a" stroke="var(--ink)" stroke-width="1.2"/><path d="M-9 -66 Q-8 -76 2 -75 Q10 -74 9 -66 Q4 -70 -2 -69 Q-6 -69 -9 -66Z" fill="#2a1f19"/></g></g>
+        ${[[160, 366, 10], [182, 342, 7], [138, 346, 6]].map(([x, y, r], i) => `<path class="a glow" style="--d:${1.5 + i * .2}s" d="${starPath(x, y, r)}" fill="${ES}"/>`).join('')}
+        <g class="a pop box" style="--d:2.4s">${T(180, 172, 40, 'RARE POWER', { f: ESD, w: 800, ls: 3, st: 'paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round' })}</g>`;
+      })(),
     },
-    // 4 — Roke, the school for wizards
+    // 4 — Roke: the school for wizards, and a rival's taunt
     {
       dur: 4.4, cap: 'He wins a place at the wizard school on *Roke.*',
-      svg: `
-        ${T(180, 126, 44, 'ROKE', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
-        ${T(180, 152, 12, 'SCHOOL OF WIZARDS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.5s' })}
-        ${waveRows([[470, 30, 6, .3], [496, 150, 5, .4], [446, 230, 4, .5]], ESD, .4)}
-        <g class="a" style="--d:.4s"><ellipse cx="180" cy="468" rx="124" ry="22" fill="oklch(80% .06 150)" stroke="var(--ink)" stroke-width="2"/></g>
-        <g class="a pop box" style="--d:.8s"><rect x="150" y="270" width="60" height="198" fill="oklch(86% .015 250)" stroke="var(--ink)" stroke-width="2"/><polygon points="142,270 180,200 218,270" fill="${ES}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><rect x="108" y="372" width="40" height="96" fill="oklch(88% .015 250)" stroke="var(--ink)" stroke-width="2"/><polygon points="102,372 128,336 154,372" fill="${ES}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><rect x="212" y="392" width="38" height="76" fill="oklch(88% .015 250)" stroke="var(--ink)" stroke-width="2"/><polygon points="206,392 231,360 256,392" fill="${ES}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></g>
-        ${[[180, 300], [180, 340], [180, 380], [128, 410], [231, 424]].map(([x, y], i) => `<rect class="a glow" style="--d:${1.4 + i * .2}s" x="${x - 6}" y="${y}" width="12" height="18" rx="6" fill="#ffd98a"/>`).join('')}
-        <path class="a glow" style="--d:1.8s" d="${starPath(180, 224, 9)}" fill="#ffd98a"/>`,
+      svg: (() => {
+        const SKIN = '#e0b48a';
+        const win = (x, y, w = 9, h = 15, d = 1.4) => `<g class="a glow" style="--d:${d}s"><path d="M${x} ${y + h} V${y + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 V${y + h}Z" fill="#ffd98a" stroke="var(--ink)" stroke-width="1"/></g>`;
+        const roof = (x1, x2, yb, ya) => `<polygon points="${x1},${yb} ${(x1 + x2) / 2},${ya} ${x2},${yb}" fill="${ES}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>`;
+        const tree = (x, y, r, d) => `<g class="a" style="--d:${d}s"><rect x="${x - 2.5}" y="${y}" width="5" height="${r * .8}" fill="#5b4632"/><circle cx="${x}" cy="${y - 2}" r="${r}" fill="oklch(48% .09 150)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${x - r * .35}" cy="${y - r * .3}" r="${r * .45}" fill="oklch(58% .1 150)"/></g>`;
+        const mage = (x, y, s, cloak, trim, hair, d, face) => `<g class="a" style="--d:${d}s"><ellipse cx="${x}" cy="${y + 2}" rx="${22 * s}" ry="${5 * s}" fill="#000" opacity=".16"/><g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L-10 -48 Q0 -56 10 -48 L14 0Z" fill="${cloak}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3 -50 L-1 0 M3 -50 L1 0" stroke="${trim}" stroke-width="2" fill="none"/><circle cy="-60" r="8.5" fill="${SKIN}" stroke="var(--ink)" stroke-width="1.2"/><path d="M-9 -62 Q-8 -72 1 -71 Q10 -70 9 -62 Q4 -66 -2 -65 Q-6 -65 -9 -62Z" fill="${hair}"/>${face}</g></g>`;
+        return `
+        <defs>
+          <linearGradient id="esr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d3ec"/><stop offset=".6" stop-color="#f6e2d0"/><stop offset="1" stop-color="#fbe9c4"/></linearGradient>
+          <linearGradient id="esr-stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dfd2"/><stop offset="1" stop-color="#c3baa9"/></linearGradient>
+          <linearGradient id="esr-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfbc"/><stop offset="1" stop-color="#bfb39b"/></linearGradient>
+        </defs>
+        <rect width="360" height="640" fill="url(#esr-sky)"/>
+        ${T(180, 112, 44, 'ROKE', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
+        ${T(180, 138, 12, 'SCHOOL OF WIZARDS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.5s' })}
+        ${[[50, 200], [310, 190], [90, 250], [270, 238]].map(([x, y], i) => `<circle class="a glow" style="--d:${.5 + i * .2}s" cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}
+        <g class="a" style="--d:.4s"><path d="M0 440 Q90 420 180 432 T360 428 V470 H0Z" fill="oklch(70% .06 160)" stroke="var(--ink)" stroke-width="1.5"/></g>
+        ${tree(34, 408, 24, .6)}${tree(70, 420, 18, .7)}${tree(318, 410, 24, .6)}${tree(286, 424, 17, .7)}
+        <g class="a pop box" style="--d:.6s">
+          <rect x="52" y="338" width="94" height="108" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(44, 154, 338, 292)}
+          <rect x="214" y="320" width="94" height="126" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(206, 316, 320, 266)}
+          <rect x="145" y="234" width="70" height="212" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(135, 225, 234, 168)}
+          <rect x="136" y="228" width="88" height="10" fill="#b5ab99" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M145 446 L120 446 L132 380 L145 380Z M215 446 L240 446 L228 380 L215 380Z" fill="#c9c0af" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M180 168 V150" stroke="var(--ink)" stroke-width="2"/><path d="M180 150 L196 156 L180 162Z" fill="var(--red)"/>
+        </g>
+        <path class="a" style="--d:.9s" d="M150 262 H210 M150 296 H210 M150 330 H210 M150 364 H210" stroke="#a89e8b" stroke-width="1.2" fill="none"/>
+        ${win(172, 246, 16, 26, 1.2)}${win(163, 302, 9, 16, 1.4)}${win(188, 302, 9, 16, 1.5)}${win(163, 346, 9, 16, 1.6)}${win(188, 346, 9, 16, 1.7)}
+        ${win(66, 358, 9, 16, 1.5)}${win(94, 358, 9, 16, 1.6)}${win(122, 358, 9, 16, 1.7)}${win(70, 400, 9, 16, 1.8)}
+        ${win(226, 342, 9, 16, 1.5)}${win(254, 342, 9, 16, 1.6)}${win(282, 342, 9, 16, 1.7)}${win(240, 390, 9, 16, 1.8)}${win(268, 390, 9, 16, 1.9)}
+        <g class="a" style="--d:1.4s"><path d="M162 446 V408 a18 18 0 0 1 36 0 V446Z" fill="#3a2e24" stroke="var(--ink)" stroke-width="1.6"/><path d="M162 446 h36 M158 452 h44 M154 458 h52" stroke="var(--ink)" stroke-width="1.4"/></g>
+        <g class="a glow" style="--d:2s"><path d="${starPath(180, 190, 8)}" fill="#ffd98a"/></g>
+        <g class="a" style="--d:.5s"><g class="drift" style="--d:0s"><path d="M80 214 q6 -8 12 0 q6 -8 12 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M268 190 q5 -7 10 0 q5 -7 10 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></g></g>
+        <rect y="464" width="360" height="176" fill="url(#esr-ground)"/>
+        <path class="a" style="--d:.9s" d="M0 464 H360 M0 500 H360 M0 546 H360 M0 600 H360 M180 464 L40 640 M180 464 L320 640" stroke="#a89e8b" stroke-width="1.2" fill="none" opacity=".7"/>`;
+      })(),
     },
     // 5 — the rival, and the wounded pride
     {
@@ -1131,19 +1191,22 @@
         <g class="a" style="--d:.5s">${wiz(88, 440, 1.3, ES)}</g>
         <g class="a pop box" style="--d:.8s"><rect x="164" y="436" width="32" height="18" rx="2" fill="#e9d9a8" stroke="${ESL}" stroke-width="1.6"/><line x1="180" y1="436" x2="180" y2="454" stroke="${ESL}"/></g>
         <g class="a" style="--d:1.2s"><g class="climb" style="--dy:-120px;animation-delay:1.2s;animation-duration:1.4s"><path d="M158 440 Q158 380 180 370 Q202 380 202 440 Q194 432 187 440 Q180 432 173 440 Q166 432 158 440Z" fill="#cfe9ee" fill-opacity=".38" stroke="#cfe9ee" stroke-opacity=".8" stroke-width="1.6"/></g></g>
-        <path class="draw" pathLength="100" style="--len:100;--d:2.7s;--t:.5s" d="M180 130 L172 190 L190 230 L170 280 L188 330 L180 380" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:3.2s"><path d="M180 200 C150 220 150 270 172 300 C160 310 150 330 170 340 C190 350 214 330 208 300 C230 270 222 220 180 200Z" fill="#000" stroke="${ESL}" stroke-width="2"/></g>`,
+        <g class="a" style="--d:2.7s"><ellipse cx="180" cy="250" rx="120" ry="170" fill="${ESL}" opacity=".12"/></g>
+        <g class="a pop box" style="--d:2.9s"><polygon points="180,86 168,150 190,196 164,250 192,300 176,356 206,298 184,250 214,196 192,148" fill="#000" stroke="${ESL}" stroke-width="2.4" stroke-linejoin="round"/></g>
+        ${[[158, 180, 118, 208], [200, 232, 236, 218], [172, 320, 140, 340]].map(([x1, y1, x2, y2], i) => `<path class="draw" pathLength="100" style="--len:100;--d:${3.3 + i * .15}s;--t:.3s" d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`).join('')}`,
     },
     // 7 — the shadow lunges, the Archmage pays (dark)
     {
       dur: 5.0, dark: true, caps: [{ at: 0, text: 'A *shadow* lunges and scars him,' }, { at: 2.6, text: 'and an Archmage dies sealing the breach.' }],
       svg: `
         ${T(180, 124, 30, 'THE SHADOW', { f: ESL, w: 800, ls: 4, c: 'a', st: '--d:.3s' })}
-        <g class="a" style="--d:.2s"><line x1="30" y1="450" x2="330" y2="450" stroke="oklch(40% .02 220)" stroke-width="2"/></g>
-        <g class="a" style="--d:.3s">${wiz(96, 424, 1.5, ES)}</g>
-        <g class="squad" style="--tx:-130px;--ty:20px;animation-delay:.9s;animation-duration:1.2s"><g class="a" style="--d:.8s"><path d="M300 270 C260 270 250 330 270 372 C250 392 262 430 290 424 C330 440 350 396 340 360 C360 320 340 270 300 270Z" fill="#000" stroke="${ESL}" stroke-width="2"/></g></g>
-        <g class="a" style="--d:2.4s"><path d="M118 392 l12 8 M116 402 l14 6 M118 412 l10 4" stroke="var(--red)" stroke-width="3" stroke-linecap="round" fill="none"/></g>
-        <g class="a" style="--d:1.6s"><g class="fadeTo" style="animation-duration:.8s;animation-delay:3.4s">${wiz(214, 424, 1.6, '#e9f1f3')}<circle class="halo" style="animation-delay:2.4s" cx="214" cy="386" r="22" fill="none" stroke="#fff" stroke-width="2.4"/></g></g>`,
+        <g class="a" style="--d:.2s"><line x1="20" y1="480" x2="340" y2="480" stroke="oklch(40% .02 220)" stroke-width="2"/></g>
+        <g class="a" style="--d:.3s">${wiz(62, 442, 1.6, ES)}</g>
+        <g class="squad" style="--tx:-60px;--ty:0px;animation-delay:.8s;animation-duration:1.2s"><g class="a" style="--d:.7s">${shade(310, 480, 1.3)}</g></g>
+        <g class="a" style="--d:2.0s"><path d="M82 384 l14 10 M78 396 l16 8 M82 408 l12 6" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        ${pill(72, 350, 0, 0, 'var(--red)', 'SCARRED', { d: 2.0, pop: 1 })}
+        <g class="a" style="--d:2.6s"><g class="fadeTo" style="animation-duration:.8s;animation-delay:4.0s">${archmage(150, 436, 1.7)}<circle class="halo" style="animation-delay:2.7s" cx="150" cy="392" r="24" fill="none" stroke="#fff" stroke-width="2.4"/></g></g>
+        ${pill(168, 304, 0, 0, ESD, 'ARCHMAGE', { d: 2.6, pop: 1 })}`,
     },
     // 8 — fleeing across the sea
     {
@@ -1152,17 +1215,19 @@
         ${T(180, 150, 64, 'RUN.', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
         ${waveRows([[340, 20, 8, .2], [376, 60, 7, .3], [412, 20, 8, .4], [448, 90, 6, .5], [484, 20, 8, .6]], ESD, .5)}
         <g class="squad" style="--tx:170px;--ty:-10px;animation-delay:.5s;animation-duration:3.4s;animation-timing-function:linear"><g class="a" style="--d:.3s"><path d="M30 392 H92 L80 412 H42Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><line x1="62" y1="392" x2="62" y2="334" stroke="var(--ink)" stroke-width="2.4"/><path d="M64 338 L92 388 H64Z" fill="#fff" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="48" cy="382" r="6" fill="${ES}"/></g></g>
-        <g class="squad" style="--tx:150px;--ty:0px;animation-delay:.9s;animation-duration:3.2s;animation-timing-function:ease-in"><g class="a" style="--d:.8s"><path d="M-80 300 C-30 290 -10 330 -20 380 C-10 420 -50 460 -80 440Z" fill="${SHADOW}" fill-opacity=".9"/></g></g>`,
+        <g class="squad" style="--tx:110px;--ty:0px;animation-delay:.9s;animation-duration:3.2s;animation-timing-function:ease-in"><g class="a" style="--d:.8s">${shade(-60, 480, 1.5)}</g></g>`,
     },
     // 9 — stop running: hunt the hunter
     {
       dur: 5.0, caps: [{ at: 0, text: 'A teacher’s advice: *stop running,*' }, { at: 2.4, text: 'and *hunt the hunter.*' }],
       svg: `
         ${T(180, 200, 70, 'RUN', { f: 'oklch(55% .01 75)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
-        <path class="draw" pathLength="100" style="--len:100;--d:1.6s;--t:.5s" d="M60 186 L300 186" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:2.4s">${T(180, 330, 78, 'HUNT', { f: ESD, w: 800, ls: 6 })}</g>
-        <g class="a pop box" style="--d:3.4s">${T(180, 400, 15, 'THE HUNTED BECOMES THE HUNTER', { f: 'var(--ink-soft)', w: 700, ls: 2 })}</g>
-        ${[[60, 470], [120, 470], [180, 470]].map(([x, y], i) => `<path class="a" style="--d:${3.7 + i * .2}s" d="M${x + 60} ${y} h-44 m10 -9 l-10 9 l10 9" fill="none" stroke="${ES}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}`,
+        <path class="draw" pathLength="100" style="--len:100;--d:1.6s;--t:.5s" d="M96 176 L264 176" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:2.4s">${T(180, 310, 78, 'HUNT', { f: ESD, w: 800, ls: 6 })}</g>
+        <g class="a pop box" style="--d:3.2s">${T(180, 356, 14, 'THE HUNTED BECOMES THE HUNTER', { f: 'var(--ink-soft)', w: 700, ls: 2 })}</g>
+        ${waveRows([[470, 20, 8, 2.6], [496, 60, 7, 2.7], [522, 20, 8, 2.8]], ESD, .5)}
+        <g class="squad" style="--tx:-70px;--ty:0px;animation-delay:2.9s;animation-duration:2.0s;animation-timing-function:ease-in"><g class="a" style="--d:2.8s">${shade(70, 486, .85)}</g></g>
+        <g class="squad" style="--tx:-110px;--ty:0px;animation-delay:3.3s;animation-duration:1.7s;animation-timing-function:ease-in"><g class="a" style="--d:3.2s"><g transform="translate(300 0) scale(-1 1)"><path d="M0 456 H62 L50 476 H12Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><line x1="32" y1="456" x2="32" y2="408" stroke="var(--ink)" stroke-width="2.4"/><path d="M34 412 L60 452 H34Z" fill="#fff" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18" cy="446" r="6" fill="${ES}"/></g></g></g>`,
     },
     // 10 — voyage to the edge of the world
     {
@@ -1185,7 +1250,7 @@
         <circle class="halo" style="animation-delay:1s" cx="110" cy="396" r="40" fill="none" stroke="${ESL}" stroke-width="2.4"/>
         <polygon class="a" style="--d:.8s" points="120,392 200,330 200,470 120,440" fill="${ESL}" fill-opacity=".14"/>
         <g class="a" style="--d:.5s">${wiz(104, 440, 1.7, ES)}<path class="glow" d="${starPath(127, 352, 12)}" fill="#fff"/></g>
-        <g class="a pop box" style="--d:1.2s"><path d="M262 300 C228 304 224 356 240 388 C226 410 232 454 256 456 C290 464 304 428 296 396 C312 356 296 298 262 300Z" fill="#000" stroke="${ESL}" stroke-width="2"/></g>
+        <g class="a pop box" style="--d:1.2s">${shade(262, 468, 1.5)}</g>
         <g class="a pop box" style="--d:2.4s">${T(180, 524, 28, 'FACE TO FACE', { f: ESL, w: 800, ls: 3 })}</g>`,
     },
     // 12 — wrap-up
