@@ -681,7 +681,7 @@
         ${T(180, 200, 36, 'THE PERFECT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 246, 36, 'MURDER?', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
         <g class="a pop box" style="--d:1.9s">${T(180, 346, 26, 'IN A WORLD OF', { f: '#a58bff', w: 800, ls: 2 })}${T(180, 380, 26, 'MIND READERS.', { f: '#a58bff', w: 800, ls: 2 })}</g>
-        ${[80, 180, 280].map((x, i) => `<g class="a" style="--d:${2.0 + i * .15}s">${person(x, 506, 1.3, '#d9d3ff')}</g><circle class="halo" style="animation-delay:${2.3 + i * .45}s" cx="${x}" cy="488" r="17" fill="none" stroke="#a58bff" stroke-width="2"/>`).join('')}
+        ${[80, 180, 280].map((x, i) => `<g class="a" style="--d:${2.0 + i * .15}s"><g transform="translate(${x} 528)">${fig(1.6, '#d9d3ff')}</g></g><circle class="halo" style="animation-delay:${2.3 + i * .45}s" cx="${x}" cy="487" r="12" fill="none" stroke="#a58bff" stroke-width="2"/>`).join('')}
         ${[['M96 474 Q130 436 164 474', 2.5], ['M196 474 Q230 436 264 474', 2.65], ['M90 470 Q180 380 270 470', 2.8]].map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.5s" d="${d}" fill="none" stroke="#a58bff" stroke-width="2" stroke-linecap="round"/>`).join('')}`,
     },
     // 1 — title card
@@ -704,9 +704,9 @@
       dur: 4.0, caps: [{ at: 0, text: 'In the 24th century,' }, { at: 2, text: '*telepaths* live among us.' }],
       svg: `
         ${T(180, 134, 22, 'ESPERS · TELEPATHS', { f: VIO, w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
-        ${[0, 1, 2, 3].map((i) => { const x = 56 + i * 62; return `<path class="draw" style="--len:${62};--d:${1 + i * .3}s;--t:.7s" d="M${x + 12} 336 Q${x + 31} 316 ${x + 50} 336" fill="none" stroke="${VIO}" stroke-width="1.8" stroke-dasharray="3 4"/>`; }).join('')}
-        ${[0, 1, 2, 3, 4].map((i) => { const x = 56 + i * 62; return `<g class="a" style="--d:${.4 + i * .12}s">${person(x, 360, 1.3, i % 2 ? 'var(--ink)' : 'oklch(38% .012 75)')}</g>
-          <circle class="halo" style="animation-delay:${i * .45}s" cx="${x}" cy="${342}" r="16" fill="none" stroke="${VIO}" stroke-width="2"/>`; }).join('')}
+        ${[0, 1, 2, 3].map((i) => { const x = 56 + i * 62; return `<path class="draw" style="--len:${62};--d:${1 + i * .3}s;--t:.7s" d="M${x + 12} 368 Q${x + 31} 346 ${x + 50} 368" fill="none" stroke="${VIO}" stroke-width="1.8" stroke-dasharray="3 4"/>`; }).join('')}
+        ${[0, 1, 2, 3, 4].map((i) => { const x = 56 + i * 62; return `<g class="a" style="--d:${.4 + i * .12}s"><g transform="translate(${x} 430)">${fig(2, i % 2 ? 'var(--ink)' : 'oklch(38% .012 75)')}</g></g>
+          <circle class="halo" style="animation-delay:${i * .45}s" cx="${x}" cy="379" r="13" fill="none" stroke="${VIO}" stroke-width="2"/>`; }).join('')}
         <path class="a" d="M20 430 H340" stroke="var(--ink)" stroke-width="2" style="--d:.3s"/>`,
     },
     // 2 — minds are read, so murder is nearly impossible
@@ -714,9 +714,9 @@
       dur: 4.4, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
       svg: `
         <g class="a" style="--d:.1s">${[[20, 120], [70, 170], [120, 100], [170, 150], [220, 124], [270, 176], [312, 110]].map(([x, h]) => `<rect x="${x}" y="${436 - h}" width="44" height="${h}" fill="oklch(84% .012 75)" stroke="oklch(66% .012 75)"/>`).join('')}<line x1="0" y1="436" x2="360" y2="436" stroke="var(--ink)" stroke-width="2"/></g>
-        <g class="a" style="--d:.2s">${person(62, 406, 1.25, VIO)}</g>
+        <g class="a" style="--d:.2s"><g transform="translate(62 436)">${fig(1.9, VIO)}</g></g>
         ${waves(104, 392, 3, 14, 16, .9)}
-        <g class="a" style="--d:.5s">${person(286, 406, 1.25)}</g>
+        <g class="a" style="--d:.5s"><g transform="translate(286 436)">${fig(1.9, 'var(--ink)')}</g></g>
         <circle class="a" cx="258" cy="258" r="60" fill="#fff" stroke="var(--ink)" stroke-width="2.4" style="--d:.7s"/>
         <circle class="a" cx="276" cy="334" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
         <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
@@ -793,7 +793,7 @@
         const outfits = ['#1f2a44', '#7a1f3d', '#24473a', '#2b2b33', '#5a2e6b', '#1f2a44', '#7a1f3d', '#24473a', '#2b2b33'];
         const guests = outfits.map((c, k) => {
           const x = 36 + k * 36, y = 398 + (k % 2) * 4, tall = k % 2 ? 1.0 : 1.1;
-          return `<g class="a" style="--d:${.5 + k * .08}s">${person(x, y, tall, c)}<g transform="translate(${x + 13} ${y - 2})"><path d="M-3 -7 h6 l-1 6 q-2 2 -4 0z" fill="oklch(90% .06 85)" stroke="var(--ink)" stroke-width=".8"/><line y1="-1" y2="5" stroke="var(--ink)" stroke-width=".8"/></g></g>`;
+          return `<g class="a" style="--d:${.5 + k * .08}s"><g transform="translate(${x} ${y + 30})">${fig(tall * 1.45, c)}</g><g transform="translate(${x + 11} ${y + 12})"><path d="M-3 -7 h6 l-1 6 q-2 2 -4 0z" fill="oklch(90% .06 85)" stroke="var(--ink)" stroke-width=".8"/><line y1="-1" y2="5" stroke="var(--ink)" stroke-width=".8"/></g></g>`;
         }).join('');
         const arms = [-120, -70, -30, 30, 70, 120].map((dx, k) => `<path d="M180 150 Q${180 + dx * .6} ${176} ${180 + dx} ${166}" fill="none" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle class="glow" style="animation-delay:${k * .2}s" cx="${180 + dx}" cy="160" r="6" fill="#ffe7a3"/>`).join('');
         return `
