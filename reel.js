@@ -1580,7 +1580,7 @@
       dur: 4.4, dark: true, caps: [{ at: 0, text: 'A giant, silent *cylinder* enters our solar system.' }, { at: 2.4, text: 'Where do we *even begin?*' }],
       svg: `
         ${[[50, 120], [300, 100], [320, 330], [60, 340], [250, 80], [150, 300]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
-        <g class="squad" style="--tx:270px;--ty:0px;animation-delay:.3s;animation-duration:3.6s;animation-timing-function:ease-out"><g class="a" style="--d:.2s">${ramaSide(-90, 480, .9, { stroke: RAL })}</g></g>
+        <g class="squad" style="--tx:270px;--ty:0px;animation-delay:.3s;animation-duration:3.6s;animation-timing-function:ease-out"><g class="a" style="--d:.2s">${ramaSide(-90, 480, .9)}</g></g>
         ${T(180, 130, 28, 'A GIANT, SILENT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         <g class="a pop box" style="--d:.6s">${T(180, 176, 42, 'CYLINDER', { f: RA, w: 800, ls: 3 })}</g>
         ${T(180, 216, 22, 'ENTERS OUR', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:1.0s' })}
@@ -1596,7 +1596,7 @@
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
           <rect x="113" y="161" width="134" height="204" rx="3" fill="#17141f"/>
           ${[[126, 176], [236, 175], [128, 304], [238, 300], [190, 318], [172, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}
-          ${ramaSide(180, 262, .55, { stroke: RAL })}
+          ${ramaSide(180, 262, .55)}
           ${T(180, 200, 9, 'RENDEZVOUS WITH', { f: RAL, ls: 3 })}
           ${T(180, 232, 24, 'RAMA', { f: '#fff', w: 800, ls: 4 })}
           ${T(180, 340, 8, 'ARTHUR C. CLARKE', { f: RAL, ls: 3 })}
@@ -1776,7 +1776,7 @@
         ${T(180, 168, 36, 'THE SUN', { f: RA, w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
         <g class="a pop box" style="--d:.3s"><circle class="glow" cx="100" cy="340" r="98" fill="#ffb347" opacity=".14"/><circle cx="100" cy="340" r="74" fill="#ffb347" opacity=".22"/><circle cx="100" cy="340" r="52" fill="#ffd27a"/><circle cx="86" cy="326" r="20" fill="#fff" opacity=".25"/></g>
         <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:3.2s;animation-timing-function:linear" d="${route}" fill="none" stroke="${RA}" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
-        <g class="sunpath" style="offset-path:path('${route}');offset-rotate:auto;--t:3.2s;--d:.8s;animation-timing-function:linear">${ramaSide(0, 0, .2, { stroke: RAL })}</g>`;
+        <g class="sunpath" style="offset-path:path('${route}');offset-rotate:auto;--t:3.2s;--d:.8s;animation-timing-function:linear">${ramaSide(0, 0, .2)}</g>`;
       })(),
     },
     // 10 — only weeks before Rama reaches the Sun
@@ -1798,7 +1798,7 @@
       svg: `
         ${[[50, 130], [300, 110], [320, 460], [40, 440], [200, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
         ${T(180, 160, 36, 'WHO BUILT IT?', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
-        <g class="a pop box" style="--d:.7s">${ramaSide(180, 310, 1.3, { stroke: RA })}</g>
+        <g class="a pop box" style="--d:.7s">${ramaSide(180, 310, 1.3)}</g>
         <g class="a pop box" style="--d:1.9s">${T(180, 470, 34, 'AND WHY?', { f: RAL, w: 800, ls: 3 })}</g>`,
     },
     // 12 — wrap-up
