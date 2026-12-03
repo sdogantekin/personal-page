@@ -30,7 +30,8 @@ Edit `reel.js` with the Edit tool or a small Python script with `assert s.count(
 
 - `T(x, y, size, text, { f, w, ls, a, c, st })`: text. `f` fill, `w` weight, `ls` letter-spacing, `a` anchor (`start`/`end`), `c` class (usually `'a'`), `st` inline style (usually `'--d:.4s'`).
 - `pill(x, y, 0, 0, fill, text, { d, pop, sm, tf })`: label pill, sized from its text, clamped inside the stage. `sm:1` (11 px) only when three pills share a row.
-- `spaceship(x, y, s, { hull, accent, dark, glow, label })`: detailed retro ship, used by Red Rising / Tiger! Tiger!. **Do not use it in diagram-style reels**; see `rship` below.
+- `spaceship(x, y, s, { hull, accent, dark, glow, label })`: flat, blunt-nosed freighter (bridge, portholes, colour band at the stern, twin engines), ≈240 px wide at s = 1, nose to +x. Used by Status Civilization and Tiger! Tiger! (`vorga`). With `label` the name replaces the portholes. Keep it un-rocket-like: no fins, no pointed nose.
+- `archive/`: retired designs kept for possible reuse, not loaded by the site (e.g. `retro-spaceship.js`, the old detailed "Futurama-style" ship). Copy from there; never load it from `reel.js`.
 - Others defined in earlier book blocks and reusable after them: `person(x, y, s, fill)` (bust icon), `starPath`, `wiz`, `shade`, `vorga`, `pistol`, `nrnd(n)` (seeded random, from Neuromancer), `ramaSide`, `rship`, `fig` (from Rama).
 - `fig(s, colour)`: full-body pictogram, feet at (0,0), head towards −y. Rotate the wrapping `<g>` to stand it on curved ground.
 - `rship(x, y, s)`: flat diagram ship, nose to +x, ≈84 px wide at s = 1.

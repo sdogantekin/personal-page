@@ -100,25 +100,22 @@
     return `<g class="a ${o.pop ? 'pop box' : ''}" style="--d:${o.d || 0}s"><rect x="${cx - ww / 2}" y="${y - hh / 2}" width="${ww}" height="${hh}" rx="${hh / 2}" fill="${fill}"/>${T(cx, y + fs * 0.35, fs, txt, { f: o.tf || '#fff', w: 700, ls: 1.2 })}</g>`;
   };
 
-  // Spaceship in the retro-futurist style of the reference art: layered hull, two-tone panels, bridge with antennas,
-  // engine block with glowing vents. Nose points right; origin is the middle of the hull.
+  // Flat, diagram-style spaceship (the detailed retro version is archived in .claude/skills/book-reel/archive/).
+  // A blunt-nosed freighter, not a rocket: no fins, no pointed nose; portholes, a bridge and a colour band at the stern say "ship".
+  // Nose points right; origin is the middle of the hull; ~240 px wide at s = 1. Same options as before.
   const spaceship = (x, y, s, o = {}) => {
     const hull = o.hull || '#e8e1d0', acc = o.accent || '#7b5cf0', dk = o.dark || '#2b393c', glow = o.glow || '#ffb347';
-    const L = `stroke="${dk}" stroke-width="1.3" stroke-linejoin="round"`;
+    const L = `stroke="${dk}" stroke-width="2.2" stroke-linejoin="round"`;
+    const body = 'M-100 -18 H70 L102 -2 V8 L90 20 H-100Z';
     return `<g transform="translate(${x} ${y}) scale(${s})">
-      <path class="glow" d="M-120 -7 L-152 0 L-120 7Z" fill="${glow}" opacity=".85"/>
-      <path d="M-20 24 L52 24 L24 40 L-6 38Z" fill="${dk}" ${L}/>
-      <path d="M-98 12 L-30 28 L70 24 L124 10 L128 6 L-98 3Z" fill="${dk}" ${L}/>
-      <rect x="-86" y="16" width="30" height="11" rx="5.5" fill="${dk}" ${L}/><rect x="-82" y="20" width="18" height="3" fill="${glow}"/>
-      <path d="M-104 -8 L-34 -16 L60 -14 L118 2 L128 6 L112 13 L-98 13Z" fill="${hull}" ${L}/>
-      <path d="M-90 -8 L-46 -13 L-30 -13 L-44 10 L-88 10Z" fill="${acc}"/>
-      <path d="M26 -14 L64 -13 L100 0 L90 6 L26 7Z" fill="${acc}"/>
-      <path d="M-62 -16 L-34 -27 L72 -23 L92 -12 L60 -13 L-34 -15Z" fill="${hull}" ${L}/>
-      <path d="M-6 -27 L8 -38 L46 -38 L56 -24Z" fill="${hull}" ${L}/><rect x="12" y="-33" width="30" height="4" rx="2" fill="${glow}"/>
-      ${[[16, -56], [27, -62], [38, -54]].map(([ax, ay]) => `<line x1="${ax}" y1="-38" x2="${ax}" y2="${ay}" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`).join('')}
-      <rect x="-122" y="-15" width="34" height="28" rx="5" fill="${dk}" ${L}/><rect x="-118" y="-9" width="22" height="4" fill="${glow}"/><rect x="-118" y="0" width="22" height="4" fill="${glow}"/>
-      ${Array.from({ length: 12 }, (_, k) => `<rect x="${-70 + k * 12}" y="5" width="6" height="2" fill="${glow}" opacity=".9"/>`).join('')}
-      ${o.label ? `<text x="-4" y="1" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.6" fill="${dk}">${o.label}</text>` : ''}
+      <g class="glow">${[-8, 10].map((ey) => `<path d="M-116 ${ey - 4} L-132 ${ey} L-116 ${ey + 4}Z" fill="${glow}"/>`).join('')}</g>
+      ${[-15, 3].map((ey) => `<rect x="-118" y="${ey}" width="20" height="14" rx="3" fill="${dk}" ${L}/>`).join('')}
+      <path d="M-44 -18 L-32 -34 H34 L48 -18Z" fill="${hull}" ${L}/><rect x="-22" y="-29" width="44" height="5" rx="2.5" fill="${dk}"/>
+      <path d="${body}" fill="${hull}"/>
+      <rect x="-100" y="-18" width="16" height="38" fill="${acc}"/>
+      <path d="${body}" fill="none" ${L}/>
+      <path d="M74 -12 L94 -2 H74Z" fill="${dk}"/>
+      ${o.label ? `<text x="-14" y="-3" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="1.6" fill="${dk}">${o.label}</text>` : [-66, -46, -26, -6, 14, 34, 54].map((px) => `<circle cx="${px}" cy="-6" r="3.4" fill="${dk}"/>`).join('')}
     </g>`;
   };
 
