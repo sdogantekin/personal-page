@@ -90,8 +90,15 @@
 
   const T = (x, y, s, txt, o = {}) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.w || 600}" text-anchor="${o.a || 'middle'}" fill="${o.f || 'var(--ink)'}" letter-spacing="${o.ls || 0}" class="${o.c || ''}" style="${o.st || ''}">${txt}</text>`;
-  const pill = (x, y, w, h, fill, txt, o = {}) =>
-    `<g class="a ${o.pop ? 'pop box' : ''}" style="--d:${o.d || 0}s"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}"/>${T(x, y + 4.2, o.fs || 12, txt, { f: o.tf || '#fff', w: 700, ls: 1.4 })}</g>`;
+  // Label pill. Size is derived from the text (min 13 px font so it stays legible on phones); the w/h/fs args
+  // are kept for call-site compatibility but only fs>13 is honoured. Pills are clamped inside the 360 px stage.
+  const PILL_FS = 13, PILL_H = 30;
+  const pill = (x, y, w, h, fill, txt, o = {}) => {
+    const fs = o.sm ? 11 : Math.max(o.fs || 0, PILL_FS), hh = Math.max(h, PILL_H);
+    const ww = Math.round(String(txt).length * fs * 0.77 + 26);
+    const cx = Math.min(350 - ww / 2, Math.max(10 + ww / 2, x));
+    return `<g class="a ${o.pop ? 'pop box' : ''}" style="--d:${o.d || 0}s"><rect x="${cx - ww / 2}" y="${y - hh / 2}" width="${ww}" height="${hh}" rx="${hh / 2}" fill="${fill}"/>${T(cx, y + fs * 0.35, fs, txt, { f: o.tf || '#fff', w: 700, ls: 1.2 })}</g>`;
+  };
 
   /* ---- scene helpers ---- */
   const MARS = 'oklch(84% .07 45)';
@@ -936,9 +943,9 @@
         <g class="a" style="--d:.2s"><g class="fadeTo" style="animation-duration:.6s;animation-delay:3.2s">${person(66, 374, 1.1, 'oklch(58% .02 60)')}</g></g>
         ${[[0, 70, 'oklch(62% .12 30)'], [1, 56, 'oklch(66% .1 250)'], [2, 64, 'oklch(70% .12 150)'], [3, 50, TG]].map(([k, w, c]) => `<g class="a pop box" style="--d:${1 + k * .5}s"><rect x="${180 - w / 2}" y="${382 - k * 20}" width="${w}" height="18" rx="3" fill="${c}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${180 - w / 2 + 8}" y1="${391 - k * 20}" x2="${180 + w / 2 - 8}" y2="${391 - k * 20}" stroke="var(--ink)" stroke-width="1.4" stroke-opacity=".5"/></g>`).join('')}
         <g class="a pop box" style="--d:3.4s">${person(294, 374, 1.1, TG)}<rect x="272" y="343" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="282" y="318" width="24" height="27" rx="3" fill="var(--ink)"/><rect x="282" y="335" width="24" height="4" fill="${TG}"/></g>
-        ${pill(66, 434, 100, 24, 'oklch(50% .02 60)', 'CREWMAN', { d: .5, pop: 1, fs: 10 })}
-        ${pill(180, 434, 110, 24, 'var(--ink)', 'SELF-TAUGHT', { d: 3, pop: 1, fs: 10 })}
-        ${pill(294, 434, 100, 24, TG, 'FOURMYLE', { d: 3.8, pop: 1, fs: 10 })}`,
+        ${pill(57, 434, 100, 24, 'oklch(50% .02 60)', 'CREWMAN', { d: .5, pop: 1, sm: 1 })}
+        ${pill(172, 434, 110, 24, 'var(--ink)', 'SELF-TAUGHT', { d: 3, pop: 1, sm: 1 })}
+        ${pill(291, 434, 100, 24, TG, 'FOURMYLE', { d: 3.8, pop: 1, sm: 1 })}`,
     },
     // 6 — hunting the crew
     {
