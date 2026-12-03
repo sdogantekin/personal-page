@@ -2010,6 +2010,278 @@
     },
   ];
 
+  /* ================= Mistborn: The Final Empire (Brandon Sanderson, 2006) ================= */
+  // Ash, mist, hope. Ash-grey days under a red-brown sun, white mist at night. Two accents: molten amber for "burning"
+  // metals and Vin, cold blue for the steel lines. Hero figure: a caped figure in a tasselled mistcloak (mbFig).
+  // Covers the first half only: no Kelsier's fate, no Lord Ruler's identity or end, no Eleventh Metal, no Inquisitors.
+  const MB = '#d9772e', MBL = '#ffb067', MBD = '#9a4a17';
+  const SB = '#6fb7ff', SBL = '#b5dcff';
+  const MB_CLOAK = '#3a424b', MB_SUN = '#b5482a', MB_ASH = '#8b8680';
+  // the eight basic metals: [name, what burning it does, swatch colour] (scene 5 table, scene 6 rows)
+  const MB_METALS = [['IRON', 'PULLS METAL', '#6b6f75'], ['STEEL', 'PUSHES METAL', '#a9b4bd'], ['TIN', 'SHARP SENSES', '#c9cbc6'], ['PEWTER', 'STRENGTH', '#8d9196'],
+    ['ZINC', 'STIRS EMOTIONS', '#b9c2c9'], ['BRASS', 'CALMS EMOTIONS', '#c9a24a'], ['COPPER', 'HIDES ALLOMANCY', '#b8693a'], ['BRONZE', 'SENSES ALLOMANCY', '#a7793f']];
+  // hooded figure in a tasselled mistcloak; feet at (0,0), same frame as fig(). Back of the cloak and side panels over the arms
+  // in the cloak colour, tassels on the panels, a hood over the head; the front stays open so the legs read.
+  const mbFig = (s, c = MBL, k = MB_CLOAK) => `<g transform="scale(${s})"><path d="M-5 -23.5 Q0 -27 5 -23.5 L11.5 -4.5 H-11.5 Z" fill="${k}"/>${fig(1, c)}`
+    + `<path d="M-4.6 -21.6 L-11.8 -4.5 H-7.6 L-3.4 -15.5 Z M4.6 -21.6 L11.8 -4.5 H7.6 L3.4 -15.5 Z" fill="${k}"/>`
+    + `<path d="M-11 -5 V-.6 M-8.6 -5 V-1.4 M5.8 -5 V-1.4 M8.6 -5 V-.6 M11 -5 V-1.4 M-5.8 -5 V-1.4" stroke="${k}" stroke-width="1.7" stroke-linecap="butt"/>`
+    + `<path d="M-5 -22.6 Q-6 -31.4 0 -31.6 Q6 -31.4 5 -22.6 Q3.8 -28.6 0 -28.8 Q-3.8 -28.6 -5 -22.6 Z" fill="${k}"/></g>`;
+  const mbCoin = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#c9cdd2" stroke="#2b3036" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${(r * .55).toFixed(1)}" fill="none" stroke="#7f878f" stroke-width=".9"/>`;
+  // falling ash: flakes drift down once over the scene (climb with a positive --dy, linear)
+  const mbAsh = (n, seed, col, dur, y0 = 60, y1 = 420) => Array.from({ length: n }, (_, k) => {
+    const x = 10 + nrnd(seed + k) * 340, y = y0 + nrnd(seed + k + 50) * (y1 - y0), dy = 120 + nrnd(seed + k + 90) * 140, r = .9 + nrnd(seed + k + 130) * 1.3;
+    return `<g class="climb" style="--dy:${dy.toFixed(0)}px;animation-delay:0s;animation-duration:${dur}s;animation-timing-function:linear"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" opacity=".75"/></g>`;
+  }).join('');
+  // a soft band of mist (needs a per-scene gradient id)
+  const mbMistDef = (id) => `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#e6ecf1" stop-opacity=".55"/><stop offset="1" stop-color="#e6ecf1" stop-opacity="0"/></radialGradient></defs>`;
+  const mbMist = (id, cx, cy, rx, ry, d = 0) => `<g class="drift" style="--d:${d}s"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/></g>`;
+  // night rooftops (flat silhouettes, no outline)
+  const mbRoofs = (y, col = '#262b31') => `<path d="M0 ${y + 18} H52 L70 ${y} L88 ${y + 18} H132 V${y + 6} H196 V${y + 22} H236 L254 ${y + 4} L272 ${y + 22} H360 V640 H0 Z" fill="${col}"/>`;
+  // the reign bar: one unbroken 1,000-year reign on a timeline (scenes 2 and 11)
+  const MB_X0 = 40, MB_X1 = 320;
+
+  const MISTBORN = [
+    // 0 — hook (Serkan's question): ash, an immortal tyrant, a crew of thieves. Where does the plan begin? (Vin, scene 4)
+    {
+      dur: 5.2, dark: true, caps: [{ at: 0, text: 'A thousand years of ash, an *immortal tyrant,*' }, { at: 2.6, text: 'and a crew of thieves. *Where does the plan begin?*' }],
+      svg: `
+        ${mbMistDef('mb-m0')}
+        ${mbAsh(26, 11, '#6f6a64', 5.2, 40, 460)}
+        ${T(180, 140, 16, 'A THOUSAND YEARS OF ASH.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        ${T(180, 172, 16, 'ONE IMMORTAL TYRANT.', { f: MBL, w: 800, ls: 1.5, c: 'a', st: '--d:1.0s' })}
+        ${T(180, 204, 16, 'A CREW OF THIEVES.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:2.6s' })}
+        ${T(180, 284, 26, 'WHERE DOES', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:3.2s' })}
+        <g class="a pop box" style="--d:3.5s">${T(180, 322, 26, 'THE PLAN BEGIN?', { f: MBL, w: 800, ls: 2 })}</g>
+        ${mbRoofs(470)}
+        ${mbMist('mb-m0', 180, 470, 230, 40, 0)}
+        ${[[146, 2], [180, 2.3], [214, 2]].map(([x, s], i) => `<g class="a" style="--d:${(2.7 + i * .15).toFixed(2)}s"><g transform="translate(${x} 478)">${mbFig(s, '#cfd6dd', '#6f7a86')}</g></g>`).join('')}`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Brandon Sanderson’s *Mistborn: The Final Empire.*',
+      svg: `
+        ${mbMistDef('mb-m1')}
+        <g class="a pop box" style="--d:.2s">
+          <rect x="92" y="150" width="176" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="103" y="161" width="154" height="204" rx="3" fill="#1d2226"/>
+          <circle cx="222" cy="232" r="13" fill="${MB_SUN}" opacity=".85"/>
+          ${T(180, 196, 22, 'MISTBORN', { f: '#fff', w: 800, ls: 2 })}
+          ${T(180, 214, 8, 'THE FINAL EMPIRE', { f: MBL, ls: 3, w: 700 })}
+          <ellipse cx="180" cy="322" rx="78" ry="16" fill="url(#mb-m1)"/>
+          <g transform="translate(180 330)">${mbFig(2.3, MBL, '#6f7a86')}</g>
+          ${T(180, 352, 8, 'BRANDON SANDERSON', { f: MBL, ls: 3 })}
+        </g>`,
+    },
+    // 2 — one reign of a thousand years against many short lifetimes
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'The *Lord Ruler* has ruled since the sky turned to ash:' }, { at: 2.4, text: 'an *emperor who never dies.*' }],
+      svg: (() => {
+        const W = MB_X1 - MB_X0, life = W * 60 / 1000;
+        const lives = Array.from({ length: 30 }, (_, k) => {
+          const row = k % 3, x = MB_X0 + (k * 9.4 + row * 6) % (W - life), y = 352 + row * 14;
+          return `<rect class="grow" style="--d:${(1.5 + k * .03).toFixed(2)}s;--t:.4s" x="${x.toFixed(1)}" y="${y}" width="${life.toFixed(1)}" height="6" rx="3" fill="var(--ink-soft)" opacity=".7"/>`;
+        }).join('');
+        return `
+        ${T(180, 112, 12, 'THE FINAL EMPIRE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 186, 64, '1,000', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        ${T(180, 216, 13, 'YEARS · ONE RULER', { f: MBD, w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        <g class="a" style="--d:.4s"><path d="M${MB_X0} 340 H${MB_X1}" stroke="var(--ink)" stroke-width="1.4"/>${[0, 250, 500, 750, 1000].map((yr) => { const x = MB_X0 + W * yr / 1000; return `<path d="M${x} 336 V344" stroke="var(--ink)" stroke-width="1.4"/>`; }).join('')}
+          ${T(MB_X0, 418, 10, 'YEAR 0', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start' })}${T(MB_X1, 418, 10, '1,000', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'end' })}</g>
+        <rect class="grow" style="--d:.7s;--t:1.6s" x="${MB_X0}" y="302" width="${W}" height="22" rx="4" fill="${MBD}"/>
+        ${T(MB_X0 + 10, 317.5, 10, 'THE LORD RULER', { f: '#fff', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:1.6s' })}
+        ${lives}
+        ${T(180, 418, 10, 'ORDINARY LIFETIMES', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:2.3s' })}
+        ${pill(180, 470, 0, 0, MBD, 'ONE REIGN', { d: 2.6, pop: 1 })}`;
+      })(),
+    },
+    // 3 — ash falls on the skaa fields; nobles in their keep on the hill
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Under falling ash, the *skaa* live as slaves,' }, { at: 2.3, text: 'while *nobles* rule from their keeps.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE FINAL EMPIRE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'UNDER THE ASH', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <circle cx="190" cy="228" r="34" fill="${MB_SUN}" opacity=".18"/><circle cx="190" cy="228" r="20" fill="${MB_SUN}"/>
+          <path d="M20 330 L62 262 H80 L122 330 Z" fill="#6d6660"/><path d="M96 330 L124 290 H136 L164 330 Z" fill="#7d766f"/>
+          <path d="M0 330 H360 V470 H0 Z" fill="oklch(74% .02 70)"/>
+          <g stroke="oklch(62% .025 65)" stroke-width="1.2">${Array.from({ length: 7 }, (_, k) => `<path d="M0 ${350 + k * 18} H360"/>`).join('')}</g>
+        </g>
+        <g class="climb" style="--dy:-12px;animation-delay:0s;animation-duration:4.6s;animation-timing-function:linear"><g class="a" style="--d:.4s">
+          ${[[71, 254, 6, .6], [66, 241, 8, .52], [76, 227, 10, .44], [68, 211, 12, .36], [79, 196, 13.5, .28]].map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#8f8881" opacity="${o}"/>`).join('')}
+          ${[[130, 283, 4, .5], [127, 273, 5.5, .4], [133, 262, 7, .3]].map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#8f8881" opacity="${o}"/>`).join('')}</g></g>
+        <path class="a" style="--d:.3s" d="M196 330 Q270 270 344 330 Z" fill="oklch(66% .02 70)"/>
+        <g class="bld" style="--d:.6s">
+          <rect x="249" y="214" width="46" height="96" fill="var(--ink)"/><rect x="237" y="250" width="70" height="60" fill="var(--ink)"/>
+          <path d="M249 214 L272 176 L295 214 Z M237 250 L249 230 L261 250 Z M283 250 L295 230 L307 250 Z" fill="var(--ink)"/>
+          ${[255, 267, 279].map((x) => `<rect x="${x + 2}" y="226" width="5" height="16" rx="2.5" fill="${MBL}" opacity=".8"/>`).join('')}</g>
+        ${[34, 64, 94, 124, 154, 184].map((x, i) => `<g class="a" style="--d:${(.9 + i * .12).toFixed(2)}s"><g transform="translate(${x} ${i % 2 ? 446 : 430})">${fig(1.25, '#4a4744')}</g></g>`).join('')}
+        <g class="a" style="--d:1.7s">${T(110, 492, 11, 'SKAA', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        <g class="a" style="--d:2.5s">${T(272, 324, 11, 'NOBLES', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        ${mbAsh(34, 31, MB_ASH, 4.6, 70, 440)}`,
+    },
+    // 4 — Vin, a street thief, thinks her power is luck → it's Allomancy (bridge to scene 5)
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: '*Vin,* a young street thief,' }, { at: 2.0, text: 'thinks she just has *luck.*' }],
+      svg: `
+        ${mbMistDef('mb-m4')}
+        <g class="a" style="--d:.1s">
+          <path d="M0 300 H96 V500 H0 Z M264 270 H360 V500 H264 Z" fill="#262b31"/>
+          ${[[30, 330], [58, 380], [296, 310], [324, 360], [296, 420]].map(([x, y]) => `<rect x="${x}" y="${y}" width="12" height="18" rx="1.5" fill="${MB}" opacity=".35"/>`).join('')}
+          <path d="M0 500 H360" stroke="#3a4148" stroke-width="2"/>
+        </g>
+        ${mbMist('mb-m4', 180, 492, 220, 34, 0)}
+        <g class="a" style="--d:.4s"><g transform="translate(180 500)">${fig(2.3, MBL)}</g></g>
+        <g class="a" style="--d:1.0s"><circle class="halo" style="animation-delay:1.2s" cx="180" cy="468" r="20" fill="none" stroke="${MBL}" stroke-width="2"/></g>
+        <g class="a pop box" style="--d:2.0s">${T(180, 214, 56, 'LUCK', { f: '#fff', w: 800, ls: 6 })}</g>
+        <line class="strike" style="animation-delay:2.8s" x1="104" y1="196" x2="256" y2="196" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:3.2s">${T(180, 276, 34, 'ALLOMANCY', { f: MBL, w: 800, ls: 3 })}</g>`,
+    },
+    // 5 — Allomancy: the eight basic metals and what each one does when burned
+    {
+      dur: 5.0, caps: [{ at: 0, text: 'It’s *Allomancy:* she swallows metals' }, { at: 2.3, text: 'and *burns* them for powers.' }],
+      svg: (() => {
+        const tiles = MB_METALS.map(([n, e, c], k) => {
+          const col = k % 2, row = Math.floor(k / 2), x = 44 + col * 140, y = 190 + row * 66;
+          return `<g class="a pop box" style="--d:${(.5 + k * .1).toFixed(2)}s"><rect x="${x}" y="${y}" width="132" height="58" rx="5" fill="#fff" stroke="var(--ink-soft)" stroke-width="1.2"/>
+            <circle cx="${x + 20}" cy="${y + 29}" r="10" fill="${c}" stroke="var(--ink)" stroke-width="1.2"/>
+            ${T(x + 38, y + 27, 13, n, { f: 'var(--ink)', w: 800, ls: 1.5, a: 'start' })}${T(x + 37, y + 43, 7.6, e, { f: 'var(--ink-soft)', w: 800, ls: .3, a: 'start' })}</g>
+            <g class="a" style="--d:${(2.4 + k * .1).toFixed(2)}s"><circle class="glow" style="animation-delay:${(k * .15).toFixed(2)}s" cx="${x + 20}" cy="${y + 29}" r="13.5" fill="none" stroke="${MB}" stroke-width="2.6"/></g>`;
+        }).join('');
+        return `
+        ${T(180, 108, 12, 'THE EIGHT BASIC METALS', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 34, 'ALLOMANCY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s"><rect x="32" y="178" width="296" height="286" rx="7" fill="#efe9dc" stroke="var(--ink-soft)" stroke-width="1.2"/></g>
+        ${tiles}
+        ${pill(180, 492, 0, 0, MB, 'BURNED FOR POWER', { d: 3.3, pop: 1 })}`;
+      })(),
+    },
+    // 6 — Mistings burn one metal; a Mistborn burns all eight
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Most Allomancers can burn only *one* metal.' }, { at: 2.2, text: 'A rare *Mistborn* burns them all.' }],
+      svg: (() => {
+        const disc = (x, y, r, k, d) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${MB_METALS[k][2]}" stroke="var(--ink)" stroke-width="1.1"/><g class="a" style="--d:${d.toFixed(2)}s"><circle class="glow" style="animation-delay:${(k * .12).toFixed(2)}s" cx="${x}" cy="${y}" r="${r + 3.2}" fill="none" stroke="${MB}" stroke-width="2"/></g>`;
+        return `
+        ${T(180, 108, 12, 'MISTINGS: ONE METAL EACH', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${Array.from({ length: 8 }, (_, k) => { const x = 47 + k * 38; return `<g class="a" style="--d:${(.3 + k * .08).toFixed(2)}s"><g transform="translate(${x} 214)">${fig(1.35, 'var(--ink-soft)')}</g>${disc(x, 234, 5.5, k, 1.2 + k * .08)}</g>`; }).join('')}
+        <g class="a pop box" style="--d:2.2s">${T(180, 300, 36, 'MISTBORN', { f: 'var(--ink)', w: 800, ls: 4 })}</g>
+        ${T(180, 324, 12, 'ALL EIGHT', { f: MBD, w: 800, ls: 4, c: 'a', st: '--d:2.4s' })}
+        <g class="a" style="--d:2.3s"><g transform="translate(180 452)">${mbFig(3, MBL)}</g>${MB_METALS.map((_, k) => disc(180 - 3.5 * 22 + k * 22, 484, 7, k, 2.6 + k * .07)).join('')}</g>`;
+      })(),
+    },
+    // 7 — Kelsier, a Mistborn thief, drops onto the roof and takes her into his crew
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: '*Kelsier,* a legendary thief and a Mistborn too,' }, { at: 2.4, text: 'takes her into his *crew.*' }],
+      svg: `
+        ${mbMistDef('mb-m7')}
+        ${T(180, 112, 12, 'A MISTBORN THIEF', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 154, 38, 'KELSIER', { f: '#fff', w: 800, ls: 4, c: 'a', st: '--d:.3s' })}
+        ${mbMist('mb-m7', 180, 392, 320, 16, 0)}
+        ${mbRoofs(420)}
+        ${mbMist('mb-m7', 240, 470, 220, 36, -3)}
+        <g class="a" style="--d:.4s"><g transform="translate(150 438)">${mbFig(2.2, MBL, '#6f7a86')}</g></g>
+        <g class="squad" style="--tx:0px;--ty:250px;animation-delay:.6s;animation-duration:1.1s;animation-timing-function:cubic-bezier(.3,0,.4,1)"><g transform="translate(214 188)">${mbFig(2.5, '#cfd6dd', '#6f7a86')}</g></g>
+        ${[[64, 1.5], [88, 1.5], [112, 1.5]].map(([x, s], i) => `<g class="a" style="--d:${(2.5 + i * .15).toFixed(2)}s"><g transform="translate(${x} 438)">${mbFig(s, '#8e98a2', '#4f5964')}</g></g>`).join('')}
+        ${pill(180, 500, 0, 0, MBD, 'THE CREW', { d: 2.9, pop: 1 })}`,
+    },
+    // 8 — signature: burn steel and push on a coin; the coin can't move, so she flies straight up through the mist
+    {
+      dur: 5.0, dark: true, caps: [{ at: 0, text: 'He teaches her to *push on metal.*' }, { at: 2.3, text: 'Drop a coin, push, and *fly through the mist.*' }],
+      svg: (() => {
+        const X = 180, G = 496, S = 2.6, CH = G - S * 15, RISE = 210, coinY = G - 5;
+        const move = `--tx:0px;--ty:-${RISE}px;animation-delay:2.5s;animation-duration:1.2s;animation-timing-function:cubic-bezier(.3,.6,.35,1)`;
+        return `
+        ${mbMistDef('mb-m8')}
+        <defs><clipPath id="mb-c8"><rect x="0" y="0" width="360" height="${coinY}"/></clipPath></defs>
+        ${T(180, 104, 13, 'BURN STEEL,', { f: SBL, w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 146, 40, 'PUSH.', { f: '#fff', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.1s">
+          <path d="M0 290 H70 V${G} H0 Z M290 260 H360 V${G} H290 Z" fill="#262b31"/>
+          ${[[22, 320], [44, 380], [306, 300], [330, 360], [306, 420]].map(([x, y]) => `<rect x="${x}" y="${y}" width="12" height="18" rx="1.5" fill="${MB}" opacity=".3"/>`).join('')}
+          <path d="M0 ${G} H360" stroke="#3a4148" stroke-width="2"/>
+        </g>
+        <g clip-path="url(#mb-c8)"><g class="squad" style="${move}"><g class="a" style="--d:1.4s"><rect x="${X - 1.3}" y="${CH}" width="2.6" height="${RISE + coinY - CH}" fill="${SB}"/></g></g></g>
+        <g class="squad" style="${move}"><g class="a" style="--d:.3s"><g transform="translate(${X} ${G})">${mbFig(S, MBL, '#6f7a86')}</g></g></g>
+        <g class="squad" style="--tx:0px;--ty:${coinY - 444}px;animation-delay:.9s;animation-duration:.45s;animation-timing-function:cubic-bezier(.5,0,1,1)"><g class="a" style="--d:.7s">${mbCoin(X, 444, 5)}</g></g>
+        <g class="a" style="--d:1.4s"><circle class="halo" style="animation-delay:1.5s" cx="${X}" cy="${coinY}" r="7" fill="none" stroke="${SB}" stroke-width="2"/></g>
+        ${mbMist('mb-m8', 180, 352, 330, 16, -2)}
+        ${mbMist('mb-m8', 180, 488, 230, 22, 0)}
+        ${T(X + 14, G - 8, 10, 'COIN STAYS', { f: '#9aa4ad', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:3.3s' })}
+        ${T(X + 42, G - RISE - 40, 10, 'SHE FLIES', { f: SBL, w: 800, ls: 2, a: 'start', c: 'a', st: '--d:3.5s' })}`;
+      })(),
+    },
+    // 9 — the job: overthrow the Lord Ruler (plan of Luthadel, routes converging on the palace)
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Their job is *impossible:*' }, { at: 2.2, text: '*overthrow the Lord Ruler.*' }],
+      svg: (() => {
+        const CX = 180, CY = 332;
+        // three uneven routes through the streets, ending at different sides of the palace (a symmetric X read as a crosshair)
+        const routes = ['M50 262 C96 250 104 330 150 326', 'M232 452 C226 404 170 410 178 356', 'M318 300 C276 262 236 300 206 312'];
+        return `
+        ${T(180, 108, 12, 'THE CREW’S JOB', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 150, 34, 'OVERTHROW', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        ${T(180, 176, 14, 'THE LORD RULER', { f: MBD, w: 800, ls: 3, c: 'a', st: '--d:2.4s' })}
+        <g class="a" style="--d:.2s">
+          <rect x="34" y="196" width="292" height="272" rx="6" fill="#efe9dc" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <circle cx="${CX}" cy="${CY}" r="110" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+          <circle cx="${CX}" cy="${CY}" r="104" fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="2 4"/>
+          ${T(CX, 236, 9, 'LUTHADEL', { f: 'var(--ink)', w: 800, ls: 3 })}
+        </g>
+        <g class="a" style="--d:.5s"><path d="M${CX - 22} ${CY + 18} H${CX + 22} V${CY + 4} H${CX - 22} Z" fill="var(--ink)"/>${[-18, -9, 0, 9, 18].map((dx, i) => { const h = [26, 34, 44, 34, 26][i]; return `<path d="M${CX + dx - 3} ${CY + 4} V${CY + 4 - h + 8} L${CX + dx} ${CY + 4 - h} L${CX + dx + 3} ${CY + 4 - h + 8} V${CY + 4} Z" fill="var(--ink)"/>`; }).join('')}</g>
+        ${T(CX, CY + 34, 8, 'PALACE', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.7s' })}
+        ${routes.map((d, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(1.0 + i * .2).toFixed(1)}s;--t:.9s" d="${d}" fill="none" stroke="${MB}" stroke-width="2.6" stroke-dasharray="4 5" stroke-linecap="round"/>`).join('')}
+        ${[[50, 262], [232, 452], [318, 300]].map(([x, y], i) => `<g class="a pop box" style="--d:${(.8 + i * .2).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="6" fill="${MB}" stroke="var(--ink)" stroke-width="1.4"/></g>`).join('')}`;
+      })(),
+    },
+    // 10 — Vin goes undercover at the nobles' balls (stained-glass ballroom)
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Vin goes *undercover*' }, { at: 2.0, text: 'among the *nobles.*' }],
+      svg: (() => {
+        const GL = ['#7b9cc4', '#c48a7b', '#9cb88a', '#c4b07b', '#a08ac4'];
+        const win = (x, k) => `<g class="a" style="--d:${(.3 + k * .15).toFixed(2)}s"><path d="M${x} 400 V250 A24 24 0 0 1 ${x + 48} 250 V400 Z" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.8"/>
+          ${Array.from({ length: 6 }, (_, j) => `<rect x="${x + 5 + (j % 2) * 20}" y="${262 + Math.floor(j / 2) * 44}" width="18" height="40" fill="${GL[(j + k) % 5]}" opacity=".75"/>`).join('')}
+          <circle cx="${x + 24}" cy="246" r="12" fill="${GL[(k + 2) % 5]}" opacity=".75"/></g>`;
+        const pair = (x, d, c1, c2) => `<g class="a" style="--d:${d}s"><g transform="translate(${x - 12} 470)">${fig(1.7, c1)}</g><g transform="translate(${x + 12} 470)">${fig(1.7, c2)}</g></g>`;
+        return `
+        ${T(180, 112, 12, 'UNDERCOVER', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 24, 'THE NOBLES’ BALL', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${[44, 156, 268].map((x, k) => win(x, k)).join('')}
+        <path class="a" style="--d:.2s" d="M24 470 H336" stroke="var(--ink)" stroke-width="1.8"/>
+        ${pair(70, .9, 'var(--ink)', '#6b6f8a')}${pair(290, 1.1, 'var(--ink)', '#8a6b6b')}
+        <g class="a" style="--d:1.3s"><g transform="translate(180 470)">${fig(2.2, MBL)}</g></g>
+        <g class="a" style="--d:2.1s"><circle class="halo" style="animation-delay:2.2s" cx="180" cy="436" r="24" fill="none" stroke="${MB}" stroke-width="2"/></g>
+        ${T(180, 500, 11, 'VIN', { f: MBD, w: 800, ls: 4, c: 'a', st: '--d:2.3s' })}`;
+      })(),
+    },
+    // 11 — open question: how do you overthrow a god who cannot die? (the reign bar runs on past the edge)
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'But how do you overthrow' }, { at: 2.0, text: 'a god who *cannot die?*' }],
+      svg: `
+        ${T(180, 146, 20, 'HOW DO YOU OVERTHROW', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        ${T(180, 190, 26, 'A GOD WHO', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:2.0s">${T(180, 236, 32, 'CANNOT DIE?', { f: MBL, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.4s"><path d="M${MB_X0} 368 H${MB_X1}" stroke="#59636e" stroke-width="1.4"/>${[0, 250, 500, 750, 1000].map((yr) => { const x = MB_X0 + (MB_X1 - MB_X0) * yr / 1000; return `<path d="M${x} 364 V372" stroke="#59636e" stroke-width="1.4"/>`; }).join('')}
+          ${T(MB_X0, 396, 10, 'YEAR 0', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}${T(MB_X1, 396, 10, '1,000', { f: '#9aa4ad', w: 800, ls: 2, a: 'end' })}</g>
+        <rect class="grow" style="--d:.6s;--t:1.4s" x="${MB_X0}" y="330" width="${MB_X1 - MB_X0}" height="22" rx="4" fill="${MBD}"/>
+        ${[0, 1, 2, 3].map((i) => `<rect class="a" style="--d:${(2.0 + i * 0.22).toFixed(2)}s" x="${MB_X1 + 4 + i * 11}" y="330" width="7" height="22" rx="2" fill="${MB}" opacity="${1 - i * 0.22}"/>`).join('')}
+        ${T(MB_X0 + 10, 345.5, 10, 'THE LORD RULER', { f: '#fff', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:1.4s' })}
+        ${T(MB_X1, 312, 10, 'AND COUNTING', { f: MBL, w: 800, ls: 2, a: 'end', c: 'a', st: '--d:2.6s' })}
+        ${mbAsh(18, 71, '#5f5a55', 4.4, 60, 470)}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's: what moves people when even hope has been crushed?)
+    {
+      dur: 4.6, cap: 'A fantasy heist about *hope* in a world where *evil won.*',
+      svg: `
+        ${T(180, 144, 13, 'A FANTASY HEIST', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 196, 40, 'MISTBORN', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        ${T(180, 222, 13, 'THE FINAL EMPIRE', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.35s' })}
+        ${T(180, 248, 12, 'BRANDON SANDERSON · 2006', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 330, 19, 'WHEN EVEN HOPE', { f: MBD, w: 800, ls: 1.5, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 358, 19, 'HAS BEEN CRUSHED,', { f: MBD, w: 800, ls: 1.5, c: 'a', st: '--d:1.6s' })}
+        ${T(180, 404, 23, 'WHAT MOVES PEOPLE', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.2s' })}
+        ${T(180, 434, 23, 'TO ACT?', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.5s' })}`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -2119,7 +2391,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
