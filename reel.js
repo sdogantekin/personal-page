@@ -721,9 +721,9 @@
         <circle class="a" cx="276" cy="334" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
         <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
         <g class="a pop box" style="--d:1.5s">${pistol(234, 265.6, .65)}
-          <path d="M254 262 H284" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
-          ${person(298, 257, .8, 'var(--ink)')}
-          <polygon class="glow" points="298,257 300,262 305,262 301,265 303,270 298,267 293,270 295,265 291,262 296,262" fill="var(--red)"/>
+          <path d="M254 262 H281" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+          ${person(296, 256, 1, 'oklch(62% .015 75)')}
+          <g class="glow"><circle cx="296" cy="264" r="5.5" fill="none" stroke="var(--red)" stroke-width="1.8"/><path d="M296 255.5 V259.5 M296 268.5 V272.5 M287.5 264 H291.5 M300.5 264 H304.5" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"/></g>
         </g>
         <circle class="halo" style="animation-delay:1.6s" cx="258" cy="258" r="60" fill="none" stroke="${VIO}" stroke-width="3"/>
         <g class="a pop box" style="--d:2.3s">${T(180, 492, 30, 'PLAN DETECTED', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
