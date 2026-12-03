@@ -939,3 +939,9 @@ body.lightbox-open { overflow: hidden; }
 .reel .reel-btn .i-play { display: none; fill: currentColor; }
 .reel .reel-btn.is-paused .i-pause { display: none; }
 .reel .reel-btn.is-paused .i-play { display: inline; }
+
+.reel .trailhead { opacity: 0; }
+.reel .active .trailhead { animation: rr-trailhead var(--t, 1.6s) ease both; animation-delay: var(--d, 0s); }
+@keyframes rr-trailhead { 0% { opacity: 0; stroke-dashoffset: 0; } 1% { opacity: 1; } 100% { opacity: 1; stroke-dashoffset: -100; } }
+
+.book + .book { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
