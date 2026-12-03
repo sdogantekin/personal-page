@@ -2759,11 +2759,21 @@
   // a sun: soft halo + disc
   const tbSun = (x, y, r, c) => `<circle class="glow" cx="${x}" cy="${y}" r="${(r * 1.7).toFixed(1)}" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   // countdown digits (monospace, so every tick lines up exactly)
-  const tbMono = (x, y, size, txt, col) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" letter-spacing="1">${txt}</text>`;
+  const TB_G = '#f0c35a', TB_GD = '#a8761c'; // the countdown's gold (TB_GD on light backgrounds)
+  const tbMono = (x, y, size, txt, col, w = 700) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" letter-spacing="1">${txt}</text>`;
+  // the floating countdown: thin gold digits with a soft gold halo, no frame
+  const tbGold = (x, y, size, txt) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${TB_G}" opacity=".55" filter="url(#tb-glow)" letter-spacing="1">${txt}</text>${tbMono(x, y, size, txt, TB_G, 300)}`;
+  // golden strands curling in from the edges and meeting where the digits will appear
+  const tbStrands = (cx, cy, t0) => [[-10, 210, 60, 170], [370, 230, 300, 160], [-10, 390, 70, 420], [370, 370, 300, 420], [120, 560, 90, 380], [250, 560, 280, 390]].map(([x, y, qx, qy], i) => {
+    const tx = cx - 90 + i * 36;
+    return `<g class="fadeTo" style="animation-delay:${(t0 + 1.0).toFixed(2)}s;animation-duration:.6s"><path class="draw" pathLength="100" style="--len:100;--d:${(t0 + i * .06).toFixed(2)}s;--t:.9s" d="M${x} ${y} Q${qx} ${qy} ${tx} ${cy - 10}" fill="none" stroke="${TB_G}" stroke-width="2.2" stroke-linecap="round"/></g>`;
+  }).join('');
+  const TB_GLOW = '<filter id="tb-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>';
   // a ticking countdown: prefix + seconds s0, s0-1, ... (n ticks, one per second from t0)
   const tbTick = (x, y, size, prefix, s0, n, t0, col) => Array.from({ length: n }, (_, k) => {
     const txt = `${prefix}${String(s0 - k).padStart(2, '0')}`;
-    const inner = k < n - 1 ? `<g class="fadeTo" style="animation-delay:${(t0 + k + 1).toFixed(2)}s;animation-duration:.01s">${tbMono(x, y, size, txt, col)}</g>` : tbMono(x, y, size, txt, col);
+    const digits = col === 'gold' ? tbGold(x, y, size, txt) : tbMono(x, y, size, txt, col);
+    const inner = k < n - 1 ? `<g class="fadeTo" style="animation-delay:${(t0 + k + 1).toFixed(2)}s;animation-duration:.01s">${digits}</g>` : digits;
     return `<g class="a" style="--d:${(t0 + k).toFixed(2)}s;animation-duration:.01s">${inner}</g>`;
   }).join('');
   // three tangled orbits (smooth, never-repeating-looking loops) inside a box; same curve family everywhere
@@ -2781,8 +2791,8 @@
       svg: `
         ${T(180, 140, 20, 'A COUNTDOWN APPEARS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
         ${T(180, 172, 20, 'IN YOUR EYES.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.8s' })}
-        <g class="a" style="--d:1.0s"><rect x="40" y="262" width="280" height="64" rx="10" fill="none" stroke="#4a525b" stroke-width="1.5"/></g>
-        ${tbTick(180, 307, 34, '1194:16:', 47, 5, 1.1, TB_W)}
+        ${TB_GLOW}${tbStrands(180, 300, .6)}
+        ${tbTick(180, 307, 38, '1194:16:', 47, 5, 1.5, 'gold')}
         ${T(180, 420, 22, 'WHAT HAPPENS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:2.8s' })}
         <g class="a pop box" style="--d:3.2s">${T(180, 462, 32, 'AT ZERO?', { f: TB_A, w: 800, ls: 2 })}</g>`,
     },
@@ -2819,18 +2829,29 @@
       svg: `
         ${T(180, 116, 12, 'TOP SECRET', { f: TB_R, w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
         ${T(180, 160, 34, 'RED COAST', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
-        <path class="a" style="--d:.3s" d="M0 520 L60 478 L118 430 H242 L300 478 L360 520 Z" fill="#2a3038"/>
-        <g class="a" style="--d:.5s" fill="#3b434d">${[[128, 20, 14], [214, 26, 18], [244, 0, 0]].filter(([, w]) => w).map(([x, w, h]) => `<rect x="${x}" y="${430 - h}" width="${w}" height="${h}"/>`).join('')}<rect x="131" y="420" width="4" height="4" fill="${TB_A}" opacity=".8"/><rect x="219" y="417" width="4" height="4" fill="${TB_A}" opacity=".8"/></g>
+        <path class="a" style="--d:.2s" d="M0 470 L54 404 L92 430 L128 392 L170 440 L214 396 L252 426 L300 384 L360 452 V520 H0 Z" fill="#343c46"/>
+        <path class="a" style="--d:.25s" d="M42 418 L54 404 L66 419 L60 415 Z M116 406 L128 392 L140 407 L133 403 Z M202 410 L214 396 L226 410 L219 406 Z M286 400 L300 384 L314 400 L306 396 Z" fill="#e9eef2" opacity=".85"/>
+        <path class="a" style="--d:.3s" d="M0 520 L60 480 L118 432 H242 L300 480 L360 520 Z" fill="#2a3038"/>
+        <path class="a" style="--d:.35s" d="M60 480 L118 432 H242 L300 480" fill="none" stroke="#e9eef2" stroke-width="3" stroke-linejoin="round" opacity=".85"/>
+        <g class="a" style="--d:.4s" fill="#1b2026">${[[34, 506], [52, 494], [72, 486], [90, 470], [270, 470], [288, 486], [308, 494], [326, 506], [44, 516], [316, 516]].map(([x, y]) => `<path d="M${x} ${y} l-7 12 h14 Z M${x} ${y + 6} l-9 14 h18 Z"/>`).join('')}</g>
+        <g class="a" style="--d:.5s" fill="#3b434d"><rect x="124" y="420" width="16" height="12"/><rect x="222" y="418" width="20" height="14"/><rect x="127" y="424" width="3" height="3" fill="${TB_A}"/><rect x="226" y="422" width="3" height="3" fill="${TB_A}"/></g>
         <g class="a" style="--d:.8s">
-          <path d="M152 430 L161 366 H171 L180 430 Z" fill="#9aa4ad"/>
-          <circle cx="166" cy="366" r="6" fill="#9aa4ad"/>
-          <g transform="translate(180 340) rotate(35)">
-            <path d="M-70 0 Q0 54 70 0 Z" fill="#cfd5da" stroke="#9aa4ad" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M-46 12 L0 -50 L46 12" fill="none" stroke="#9aa4ad" stroke-width="2"/>
-            <circle cy="-50" r="4" fill="${TB_R}"/>
+          <path d="M150 432 L160 372 L166 372 L158 432 Z M188 432 L172 372 L166 372 L180 432 Z" fill="#8d979f"/>
+          <rect x="144" y="426" width="50" height="7" rx="2" fill="#7a848c"/>
+          <circle cx="166" cy="371" r="5" fill="#b4bcc2" stroke="#6f7980" stroke-width="1.4"/>
+          <g transform="translate(180 334) rotate(30)">
+            <path d="M-80 0 Q-60 40 0 44 Q60 40 80 0" fill="#8d979f" stroke="#6f7980" stroke-width="1.6"/>
+            <path d="M-50 20 L0 42 L50 20 M-24 34 L0 4 L24 34" fill="none" stroke="#6f7980" stroke-width="1.2" opacity=".8"/>
+            <ellipse cx="0" cy="0" rx="80" ry="24" fill="#dfe4e8" stroke="#6f7980" stroke-width="1.8"/>
+            <ellipse cx="0" cy="2" rx="54" ry="16" fill="none" stroke="#a7b0b7" stroke-width="1"/>
+            <ellipse cx="0" cy="4" rx="28" ry="8.5" fill="none" stroke="#a7b0b7" stroke-width="1"/>
+            <path d="${Array.from({ length: 12 }, (_, k) => { const t = k / 12 * Math.PI * 2; return `M${(8 * Math.cos(t)).toFixed(1)} ${(5 + 2.4 * Math.sin(t)).toFixed(1)} L${(80 * Math.cos(t)).toFixed(1)} ${(24 * Math.sin(t)).toFixed(1)}`; }).join(' ')}" stroke="#a7b0b7" stroke-width=".9"/>
+            <path d="M-62 -14 L0 -60 M62 -14 L0 -60 M0 22 L0 -60" stroke="#6f7980" stroke-width="2" fill="none"/>
+            <rect x="-7" y="-70" width="14" height="12" rx="2" fill="#b4bcc2" stroke="#6f7980" stroke-width="1.4"/>
+            <circle cy="-74" r="2.6" fill="${TB_R}" class="spark" style="animation-duration:1.2s"/>
           </g>
         </g>
-        <g transform="translate(180 340) rotate(35)">${[0, 1, 2].map((k) => `<path class="draw" pathLength="100" style="--len:100;--d:${(2.0 + k * .35).toFixed(2)}s;--t:.6s" d="M${-(14 + k * 9)} ${-80 - k * 20} Q0 ${-92 - k * 22} ${14 + k * 9} ${-80 - k * 20}" fill="none" stroke="${TB_BL}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>
+        <g transform="translate(180 334) rotate(30)">${[0, 1, 2].map((k) => `<path class="draw" pathLength="100" style="--len:100;--d:${(2.0 + k * .35).toFixed(2)}s;--t:.6s" d="M${-(14 + k * 9)} ${-90 - k * 20} Q0 ${-102 - k * 22} ${14 + k * 9} ${-90 - k * 20}" fill="none" stroke="${TB_BL}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>
         ${pill(180, 478, 0, 0, '#4a525b', 'GIANT RADAR DISH', { d: 2.2, pop: 1 })}`,
     },
     // 4 — present day: top physicists give up; their formulas are struck out; a note says physics never existed
@@ -2854,21 +2875,20 @@
           <rect x="${x + 7}" y="207" width="78" height="76" fill="${TB_BL}"/>
           <path d="M${x + 7} 283 L${x + 30} 254 L${x + 48} 270 L${x + 64} 248 L${x + 85} 283 Z" fill="#5c8a5a"/>
           <circle cx="${x + 66}" cy="224" r="7" fill="#fff" opacity=".9"/>
-          <g class="a" style="--d:${(2.2 + i * .2).toFixed(1)}s">${tbMono(x + 46, 300, 10, `1194:16:${37 - i * 5}`, TB_R)}</g>
+          <g class="a" style="--d:${(2.2 + i * .2).toFixed(1)}s">${tbMono(x + 46, 300, 10, `1194:16:${37 - i * 5}`, TB_GD)}</g>
         </g></g>`).join('')}
         <g class="a" style="--d:.4s"><g transform="translate(180 444)">${fig(2.6, 'var(--ink)')}</g><rect x="168" y="394" width="26" height="17" rx="3" fill="var(--ink-soft)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="181" cy="402.5" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/></g>
-        ${pill(180, 488, 0, 0, TB_R, 'COUNTING DOWN', { d: 2.8, pop: 1 })}`,
+        ${pill(180, 488, 0, 0, TB_GD, 'COUNTING DOWN', { d: 2.8, pop: 1 })}`,
     },
-    // 6 — then the countdown floats in his vision over the city, ticking down
+    // 6 — the whole sky flickers in time with his countdown (the book's "universe flickers")
     {
-      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Then it floats *before his eyes,*' }, { at: 2.0, text: 'ticking down, *wherever he looks.*' }],
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Then the *whole sky* starts to flicker,' }, { at: 2.0, text: 'in time with *his countdown.*' }],
       svg: `
-        ${T(180, 130, 12, 'IN HIS VISION', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
-        <g class="a" style="--d:.2s"><path d="M0 520 V470 H30 V440 H58 V470 H80 V420 H112 V470 H130 V450 H160 V400 H190 V470 H214 V436 H246 V470 H262 V410 H296 V470 H320 V446 H344 V470 H360 V520 Z" fill="#2a3038"/>
-          ${[[44, 452], [92, 440], [176, 420], [176, 440], [230, 452], [276, 430], [280, 452], [330, 460]].map(([x, y]) => `<rect x="${x}" y="${y}" width="5" height="6" fill="${TB_A}" opacity=".7"/>`).join('')}</g>
-        <g class="a" style="--d:.4s"><rect x="40" y="226" width="280" height="64" rx="10" fill="none" stroke="#4a525b" stroke-width="1.5"/></g>
-        ${tbTick(180, 271, 34, '1185:02:', 14, 4, .5, TB_W)}
-        <g class="a pop box" style="--d:2.2s">${T(180, 352, 20, 'WHAT HAPPENS AT ZERO?', { f: TB_A, w: 800, ls: 1.5 })}</g>`,
+        ${TB_GLOW}${T(180, 130, 12, 'THE UNIVERSE FLICKERS', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><g class="spark" style="animation-duration:1s;--d:.5s">${(() => { let z = 7; const rnd = () => (z = (z * 9301 + 49297) % 233280) / 233280; return Array.from({ length: 46 }, () => [20 + rnd() * 320, 160 + rnd() * 300, .8 + rnd() * 1.4]); })().map(([x, y, rr]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#fff"/>`).join('')}</g></g>
+        ${tbTick(180, 312, 38, '1185:02:', 14, 4, .5, 'gold')}
+        <path class="a" style="--d:.3s" d="M0 520 V500 Q60 470 130 476 T260 490 T360 486 V520 Z" fill="#2a3038"/>
+        <g class="a" style="--d:.6s"><g transform="translate(96 476)">${fig(1.8, '#4a525b')}</g></g>`,
     },
     // 7 — the VR game "Three Body": a screen with a desert under three suns, and the headset that takes him there
     {
