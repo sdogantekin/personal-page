@@ -57,7 +57,7 @@ Units are SVG user units on the 360 × 640 stage.
 
 **Accidental meanings**
 - Three light wedges converging on a centre looked like a **radiation hazard sign** (Rama interior). Keep three-fold radial layouts narrow and broken up by depth rings, or avoid them.
-- Tiny person icons rotated on a ring read as **eyes**, then as **"!"**. Use the full-body pictogram (`fig()` in the Rama block: head, torso, arms, legs); it reads as a person at any angle.
+- Tiny person icons rotated on a ring read as **eyes**, then as **"!"**. Use the full-body pictogram (`fig()`, a shared helper: head, torso, arms, legs); it reads as a person at any angle.
 - A ship moving towards a planet along a straight line read as **a collision course**. Show orbits and paths so the motion explains itself.
 - A thought bubble about a murder showed only a **gun**; it must show the act and the victim (simple icons).
 - A muzzle flash star read as decoration; the shot line has to start at the barrel tip.

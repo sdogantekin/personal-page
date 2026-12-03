@@ -118,6 +118,9 @@
       ${o.label ? `<text x="-14" y="-3" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="1.6" fill="${dk}">${o.label}</text>` : [-66, -46, -26, -6, 14, 34, 54].map((px) => `<circle cx="${px}" cy="-6" r="3.4" fill="${dk}"/>`).join('')}
     </g>`;
   };
+  // full-body pictogram, feet at (0,0), head pointing to -y; ~30 px tall at s = 1.
+  // Use it for people standing or moving in a space; keep person() busts for close-ups (portraits, ID cards, faces).
+  const fig = (s, c = '#fff') => `<g transform="scale(${s})" fill="${c}" stroke="${c}" stroke-linecap="round"><path d="M-2.2 -1 V-10 M2.2 -1 V-10" stroke-width="3" fill="none"/><path d="M-4.6 -19 L-6 -10 M4.6 -19 L6 -10" stroke-width="2.2" fill="none"/><rect x="-4" y="-21" width="8" height="12" rx="2.5" stroke="none"/><circle cy="-25.5" r="3.9" stroke="none"/></g>`;
 
   /* ---- scene helpers ---- */
   const MARS = 'oklch(84% .07 45)';
@@ -919,14 +922,14 @@
         ${T(30, 112, 26, 'JAUNTING', { a: 'start', f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
         <g class="a" style="--d:.2s"><line x1="20" y1="420" x2="340" y2="420" stroke="var(--ink)" stroke-width="2"/>
           ${[[30, 60, 80], [140, 60, 110], [250, 70, 70]].map(([x, w, h]) => `<rect x="${x}" y="${420 - h}" width="${w}" height="${h}" fill="oklch(86% .012 75)" stroke="var(--ink)" stroke-width="1.6"/>${[0, 1].map((r) => [0, 1].map((c) => `<rect x="${x + 10 + c * 26}" y="${420 - h + 12 + r * 24}" width="12" height="12" fill="oklch(88% .09 85)"/>`).join('')).join('')}`).join('')}</g>
-        <g class="a" style="--d:.5s"><g class="fadeTo" style="animation-duration:.3s;animation-delay:1.5s">${person(60, 316, .8, TG)}</g></g>
+        <polygon class="a" style="--d:0.9s" points="80.0,310.0 66.9,314.0 70.0,327.3 60.0,318.0 50.0,327.3 53.1,314.0 40.0,310.0 53.1,306.0 50.0,292.7 60.0,302.0 70.0,292.7 66.9,306.0" fill="${TG}" fill-opacity=".45"/>
+        <polygon class="a" style="--d:1.9s" points="190.0,282.0 176.9,286.0 180.0,299.3 170.0,290.0 160.0,299.3 163.1,286.0 150.0,282.0 163.1,278.0 160.0,264.7 170.0,274.0 180.0,264.7 176.9,278.0" fill="${TG}" fill-opacity=".45"/>
+        <polygon class="a" style="--d:3.4s" points="305.0,322.0 291.9,326.0 295.0,339.3 285.0,330.0 275.0,339.3 278.1,326.0 265.0,322.0 278.1,318.0 275.0,304.7 285.0,314.0 295.0,304.7 291.9,318.0" fill="${TG}" fill-opacity=".45"/>
+        <g class="a" style="--d:.5s"><g class="fadeTo" style="animation-duration:.3s;animation-delay:1.5s"><g transform="translate(60 340)">${fig(1.2, TG)}</g></g></g>
         <path class="draw" pathLength="100" style="--len:100;--d:1s;--t:.9s" d="M64 292 Q116 190 166 266" fill="none" stroke="${TG}" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:1.9s"><g class="fadeTo" style="animation-duration:.3s;animation-delay:1.2s">${person(170, 286, .8, TG)}</g></g>
+        <g class="a pop box" style="--d:1.9s"><g class="fadeTo" style="animation-duration:.3s;animation-delay:3.1s"><g transform="translate(170 310)">${fig(1.2, TG)}</g></g></g>
         <path class="draw" pathLength="100" style="--len:100;--d:2.5s;--t:.9s" d="M174 262 Q232 170 284 296" fill="none" stroke="${TG}" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:3.4s">${person(285, 326, .8, TG)}</g>
-        <polygon class="a" style="--d:0.9s" points="80.0,310.0 66.9,314.0 70.0,327.3 60.0,318.0 50.0,327.3 53.1,314.0 40.0,310.0 53.1,306.0 50.0,292.7 60.0,302.0 70.0,292.7 66.9,306.0" fill="${TG}" fill-opacity=".75"/>
-        <polygon class="a" style="--d:1.9s" points="190.0,282.0 176.9,286.0 180.0,299.3 170.0,290.0 160.0,299.3 163.1,286.0 150.0,282.0 163.1,278.0 160.0,264.7 170.0,274.0 180.0,264.7 176.9,278.0" fill="${TG}" fill-opacity=".75"/>
-        <polygon class="a" style="--d:3.4s" points="305.0,322.0 291.9,326.0 295.0,339.3 285.0,330.0 275.0,339.3 278.1,326.0 265.0,322.0 278.1,318.0 275.0,304.7 285.0,314.0 295.0,304.7 291.9,318.0" fill="${TG}" fill-opacity=".75"/>
+        <g class="a pop box" style="--d:3.4s"><g transform="translate(285 350)">${fig(1.2, TG)}</g></g>
         <path class="draw" pathLength="100" style="--len:100;--d:4s;--t:.9s" d="M290 298 Q330 190 244 150" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/>
         <g class="a" style="--d:4s">${[[70, 170], [130, 140], [300, 130], [190, 112]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="var(--ink-soft)"/>`).join('')}</g>
         <g class="a pop box" style="--d:4.9s"><circle cx="244" cy="150" r="16" fill="#fff" stroke="var(--red)" stroke-width="3.4"/><path d="M235 141 L253 159 M253 141 L235 159" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round"/></g>
@@ -958,7 +961,7 @@
         <circle class="a" cx="180" cy="250" r="92" fill="none" stroke="#6b7885" stroke-width="10" style="--d:.2s"/>
         <circle class="a" cx="180" cy="250" r="97" fill="none" stroke="#2c333b" stroke-width="2" style="--d:.2s"/>
         <g class="a" style="--d:.4s"><rect x="40" y="440" width="280" height="6" fill="oklch(30% .02 250)"/></g>
-        <g class="a" style="--d:.7s">${person(150, 418, 1.0, TG)}</g>
+        <g class="a" style="--d:.7s"><g transform="translate(150 440)">${fig(1.5, TG)}</g></g>
         <g class="a pop box" style="--d:4.6s">${T(180, 506, 36, 'IGNORED.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 4 — the tiger mask and the vow (dark)
@@ -980,9 +983,9 @@
       dur: 5.0, caps: [{ at: 0, text: 'He teaches himself everything,' }, { at: 2.6, text: 'then storms high society *in disguise.*' }],
       svg: `
         <g class="a" style="--d:.2s"><line x1="24" y1="402" x2="336" y2="402" stroke="var(--ink)" stroke-width="2"/></g>
-        <g class="a" style="--d:.2s"><g class="fadeTo" style="animation-duration:.6s;animation-delay:3.2s">${person(66, 374, 1.1, 'oklch(58% .02 60)')}</g></g>
+        <g class="a" style="--d:.2s"><g class="fadeTo" style="animation-duration:.6s;animation-delay:3.2s"><g transform="translate(66 401)">${fig(1.7, 'oklch(58% .02 60)')}</g></g></g>
         ${[[0, 70, 'oklch(62% .12 30)'], [1, 56, 'oklch(66% .1 250)'], [2, 64, 'oklch(70% .12 150)'], [3, 50, TG]].map(([k, w, c]) => `<g class="a pop box" style="--d:${1 + k * .5}s"><rect x="${180 - w / 2}" y="${382 - k * 20}" width="${w}" height="18" rx="3" fill="${c}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${180 - w / 2 + 8}" y1="${391 - k * 20}" x2="${180 + w / 2 - 8}" y2="${391 - k * 20}" stroke="var(--ink)" stroke-width="1.4" stroke-opacity=".5"/></g>`).join('')}
-        <g class="a pop box" style="--d:3.4s">${person(294, 374, 1.1, TG)}<rect x="272" y="343" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="282" y="318" width="24" height="27" rx="3" fill="var(--ink)"/><rect x="282" y="335" width="24" height="4" fill="${TG}"/></g>
+        <g class="a pop box" style="--d:3.4s"><g transform="translate(294 401)">${fig(1.7, TG)}</g><rect x="280" y="348" width="28" height="5" rx="2.5" fill="var(--ink)"/><rect x="285" y="328" width="18" height="22" rx="2" fill="var(--ink)"/><rect x="285" y="343" width="18" height="3.5" fill="${TG}"/></g>
         <g class="a" style="--d:.5s">${T(180, 448, 26, 'CREWMAN', { f: 'oklch(50% .02 60)', w: 800, ls: 3 })}</g>
         <path class="draw" pathLength="100" style="--len:100;--d:3s;--t:.4s" d="M96 441 L264 441" fill="none" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round"/>
         <g class="a pop box" style="--d:3.6s">${T(180, 492, 38, 'FOURMYLE', { f: TG, w: 800, ls: 3 })}</g>`,
@@ -1524,8 +1527,6 @@
   const ramaSide = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="rm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8581"/><stop offset=".28" stop-color="#3e4f4d"/><stop offset=".7" stop-color="#26322f"/><stop offset="1" stop-color="#151d1c"/></linearGradient><linearGradient id="rm-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".4"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-100 -26 H100 V26 H-100 A9 26 0 0 1 -100 -26Z" fill="${o.fill || 'url(#rm-body)'}" stroke="${o.stroke || '#10171a'}" stroke-width="1.8" stroke-linejoin="round"/><rect x="-96" y="-21" width="190" height="6" rx="3" fill="url(#rm-glint)"/><ellipse cx="100" cy="0" rx="9" ry="26" fill="${o.cap || '#0f1717'}" stroke="${o.stroke || '#10171a'}" stroke-width="1.8"/><ellipse cx="100" cy="0" rx="4.5" ry="14" fill="none" stroke="#6b8581" stroke-width="1" opacity=".7"/><circle cx="100" cy="0" r="1.8" fill="#9fb9b4"/></g>`;
   // a flat, diagram-style ship (nose to the right), sized ~84 px wide at s=1
   const rship = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="glow" d="M-30 -3 L-42 0 L-30 3Z" fill="${RAL}"/><g fill="#2b2f33"><rect x="-21" y="-27" width="18" height="19" rx="1.5"/><rect x="-21" y="8" width="18" height="19" rx="1.5"/></g><path d="M-12 -21 V-8 M-12 8 V21 M-21 -17.5 H-3 M-21 17.5 H-3" stroke="#6b8581" stroke-width="1"/><rect x="-14" y="-8" width="4" height="16" fill="#2b2f33"/><path d="M-30 -6 H18 Q28 -6 28 0 Q28 6 18 6 H-30Z" fill="#ece8e0" stroke="#2b2f33" stroke-width="1.6" stroke-linejoin="round"/><rect x="2" y="-6" width="6" height="12" fill="${RAD}"/></g>`;
-  // a full-body pictogram, feet at (0,0), head pointing to -y
-  const fig = (s, c = '#fff') => `<g transform="scale(${s})" fill="${c}" stroke="${c}" stroke-linecap="round"><path d="M-2.2 -1 V-10 M2.2 -1 V-10" stroke-width="3" fill="none"/><path d="M-4.6 -19 L-6 -10 M4.6 -19 L6 -10" stroke-width="2.2" fill="none"/><rect x="-4" y="-21" width="8" height="12" rx="2.5" stroke="none"/><circle cy="-25.5" r="3.9" stroke="none"/></g>`;
   const RAMA = [
     // 0 — hook
     {
@@ -2059,7 +2060,7 @@
   }
   function render() {
     let i = starts.length - 1;
-    while (starts[i] > t) i--;
+    while (i > 0 && starts[i] > t) i--;
     if (i !== current) enter(i);
     bars.forEach((b, k) => {
       const p = k < i ? 1 : k > i ? 0 : (t - starts[k]) / SCENES[k].dur;
@@ -2067,7 +2068,9 @@
     });
   }
   function frame(now) {
-    const dt = Math.min(0.25, (now - last) / 1000);
+    // rAF's timestamp can be slightly older than the performance.now() taken in startLoop(), so clamp dt at 0:
+    // a negative dt pushed t below 0, render() then looked up scene -1 and threw, freezing the reel.
+    const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
     last = now;
     if (playing) {
       t += dt;
