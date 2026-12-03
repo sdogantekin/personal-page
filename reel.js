@@ -2763,11 +2763,6 @@
   const tbMono = (x, y, size, txt, col, w = 700) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" letter-spacing="1">${txt}</text>`;
   // the floating countdown: thin gold digits with a soft gold halo, no frame
   const tbGold = (x, y, size, txt) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${TB_G}" opacity=".55" filter="url(#tb-glow)" letter-spacing="1">${txt}</text>${tbMono(x, y, size, txt, TB_G, 300)}`;
-  // golden strands curling in from the edges and meeting where the digits will appear
-  const tbStrands = (cx, cy, t0) => [[-10, 210, 60, 170], [370, 230, 300, 160], [-10, 390, 70, 420], [370, 370, 300, 420], [120, 560, 90, 380], [250, 560, 280, 390]].map(([x, y, qx, qy], i) => {
-    const tx = cx - 90 + i * 36;
-    return `<g class="fadeTo" style="animation-delay:${(t0 + 1.0).toFixed(2)}s;animation-duration:.6s"><path class="draw" pathLength="100" style="--len:100;--d:${(t0 + i * .06).toFixed(2)}s;--t:.9s" d="M${x} ${y} Q${qx} ${qy} ${tx} ${cy - 10}" fill="none" stroke="${TB_G}" stroke-width="2.2" stroke-linecap="round"/></g>`;
-  }).join('');
   const TB_GLOW = '<filter id="tb-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>';
   // a ticking countdown: prefix + seconds s0, s0-1, ... (n ticks, one per second from t0)
   const tbTick = (x, y, size, prefix, s0, n, t0, col) => Array.from({ length: n }, (_, k) => {
@@ -2791,8 +2786,8 @@
       svg: `
         ${T(180, 140, 20, 'A COUNTDOWN APPEARS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
         ${T(180, 172, 20, 'IN YOUR EYES.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.8s' })}
-        ${TB_GLOW}${tbStrands(180, 300, .6)}
-        ${tbTick(180, 307, 38, '1194:16:', 47, 5, 1.5, 'gold')}
+        ${TB_GLOW}
+        ${tbTick(180, 307, 38, '1194:16:', 47, 5, 1.1, 'gold')}
         ${T(180, 420, 22, 'WHAT HAPPENS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:2.8s' })}
         <g class="a pop box" style="--d:3.2s">${T(180, 462, 32, 'AT ZERO?', { f: TB_A, w: 800, ls: 2 })}</g>`,
     },
