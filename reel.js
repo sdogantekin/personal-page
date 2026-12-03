@@ -809,20 +809,20 @@
         <g class="a pop box" style="--d:2.6s">${T(180, 130, 34, 'LIGHTS OUT', { f: '#fff', w: 800, ls: 3 })}</g>`;
       })(),
     },
-    // 8 — Powell reads Reich across an interrogation table
+    // 8 — Powell reads Reich across an interrogation table (closed front panel hides their lower bodies: an open table with busts on it read as legless people standing on the table)
     {
       dur: 4.2, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 2.8, text: 'knows exactly who did it.' }],
       svg: `
         <line class="a" x1="180" y1="100" x2="180" y2="170" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M156 170 H204 L216 180 H144Z" fill="#46505a" stroke="var(--ink)" stroke-width="1.6" style="--d:.1s"/>
         <polygon class="a" points="150,180 210,180 290,400 70,400" fill="#f6d98a" fill-opacity=".28" style="--d:.5s"/>
-        <g class="a" style="--d:.3s">${person(96, 360, 1.3, VIO)}</g>
-        <g class="a" style="--d:.5s">${person(264, 360, 1.3, 'var(--red)')}</g>
-        <g class="a" style="--d:.2s"><rect x="50" y="388" width="260" height="14" rx="3" fill="oklch(56% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><rect x="66" y="402" width="8" height="48" fill="oklch(56% .05 60)"/><rect x="286" y="402" width="8" height="48" fill="oklch(56% .05 60)"/></g>
-        ${waves(130, 336, 3, 14, 16, 1)}
-        <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:1s" d="M178 336 H234" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:0.8s">${T(96, 448, 22, 'POWELL', { f: VIO, w: 800, ls: 2 })}</g>
-        <g class="a pop box" style="--d:1.1s">${T(264, 448, 22, 'REICH', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
+        <g class="a" style="--d:.3s">${person(96, 368, 1.5, VIO)}</g>
+        <g class="a" style="--d:.5s">${person(264, 368, 1.5, 'var(--red)')}</g>
+        <g class="a" style="--d:.2s"><rect x="50" y="388" width="260" height="14" rx="3" fill="oklch(56% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><rect x="60" y="402" width="240" height="52" fill="oklch(46% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><path d="M180 406 V450" stroke="var(--ink)" stroke-width="1" opacity=".35"/></g>
+        ${waves(132, 346, 3, 14, 16, 1)}
+        <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:1s" d="M180 346 H232" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:0.8s">${T(96, 488, 22, 'POWELL', { f: VIO, w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:1.1s">${T(264, 488, 22, 'REICH', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
     // 9 — telepathic evidence is rejected in court
     {
