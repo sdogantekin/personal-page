@@ -401,7 +401,7 @@
     },
     // 12 — wrap-up
     {
-      dur: 4.2, cap: 'If you like dystopias, *don’t miss it.*',
+      dur: 4.2, cap: 'A dystopian space opera about *class, revenge, and power.*',
       svg: `
         ${T(180, 150, 15, 'FROM RED TO GOLD', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 214, 46, 'RED', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
