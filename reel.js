@@ -550,12 +550,14 @@
         const stars = [[40, 90], [96, 140], [150, 70], [220, 120], [262, 84], [320, 150], [70, 200], [330, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('');
         return `
         <g class="fadeTo" style="animation-duration:.8s;animation-delay:3.6s">
-          <g class="squad" style="--tx:240px;--ty:150px"><circle cx="62" cy="178" r="28" fill="oklch(86% .12 80 / .5)"/><circle cx="62" cy="178" r="18" fill="#f1b83f"/></g>
+          <g class="sunpath" style="offset-path:path('M30 230 Q150 40 330 440');--t:2.1s;--d:0s"><circle r="28" fill="oklch(86% .12 80 / .5)"/><circle r="18" fill="#f1b83f"/></g>
           ${bl.map(([h, x], k) => `<g class="bld" style="--d:${.3 + k * .12}s"><rect x="${x}" y="${420 - h}" width="58" height="${h}" fill="oklch(${68 + k * 2}% .012 75)" stroke="var(--ink)" stroke-width="1.4"/></g>`).join('')}
           <g class="a" style="--d:.3s"><rect x="0" y="420" width="360" height="56" fill="oklch(70% .02 75)"/><line x1="0" y1="420" x2="360" y2="420" stroke="var(--ink)" stroke-width="2"/></g>
           <g class="a" style="--d:.5s">${wins('oklch(88% .02 85 / .9)')}</g>
+          <rect class="daynight" style="--t:2.4s;--d:.5s;--pk:.34" x="0" y="0" width="360" height="640" fill="oklch(74% .16 48)"/>
           <rect class="daynight" style="--t:3.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(20% .04 255)"/>
-          <g class="daynight" style="--t:3.4s;--d:0s;--pk:1">${stars}<circle cx="276" cy="150" r="16" fill="#ece6cf"/><circle cx="270" cy="146" r="16" fill="oklch(20% .04 255)"/>${wins('oklch(88% .13 85)')}</g>
+          <g class="daynight" style="--t:3.4s;--d:0s;--pk:1">${stars}${wins('oklch(88% .13 85)')}</g>
+          <g class="sunpath" style="offset-path:path('M-10 330 Q110 90 280 170');--t:2.2s;--d:1.0s"><g class="a" style="--d:1.0s"><circle r="30" fill="#ece6cf" opacity=".14"/><path d="M0 -17 A17 17 0 0 0 0 17 A22 22 0 0 1 0 -17Z" fill="#ece6cf"/></g></g>
           ${[[70, 1], [250, -1], [318, -1]].map(([x, dir], i) => `<g class="a" style="--d:${1 + i * .2}s"><g class="drift" style="--d:${i * 1.3}s">
             <polygon points="${x},440 ${x + dir * 78},${414 - i * 4} ${x + dir * 78},462" fill="var(--red)" opacity=".36"/>
             <circle cx="${x}" cy="436" r="7" fill="oklch(24% .012 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(24% .012 75)"/>
@@ -684,7 +686,8 @@
         ${T(180, 200, 36, 'THE PERFECT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 246, 36, 'MURDER?', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
         <g class="a pop box" style="--d:1.9s">${T(180, 346, 26, 'IN A WORLD OF', { f: '#a58bff', w: 800, ls: 2 })}${T(180, 380, 26, 'MIND READERS.', { f: '#a58bff', w: 800, ls: 2 })}</g>
-        ${[0, 1, 2, 3, 4].map((k) => `<path class="a" style="--d:${(2.2 + k * .2).toFixed(1)}s" d="M${100 + k * 40} 450 q20 -24 40 0" fill="none" stroke="#a58bff" stroke-width="2.4" stroke-linecap="round"/>`).join('')}`,
+        ${[80, 180, 280].map((x, i) => `<g class="a" style="--d:${2.0 + i * .15}s">${person(x, 506, 1.3, '#d9d3ff')}<g transform="translate(${x} 444)"><path d="M-15 0 Q0 -13 15 0 Q0 13 -15 0Z" fill="none" stroke="#a58bff" stroke-width="2.4" stroke-linejoin="round"/><circle r="4.5" fill="#a58bff"/></g></g>`).join('')}
+        ${[['M80 468 Q130 416 180 468', 2.5], ['M180 468 Q230 416 280 468', 2.65], ['M80 468 Q180 366 280 468', 2.8]].map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.5s" d="${d}" fill="none" stroke="#a58bff" stroke-width="2.4" stroke-linecap="round"/>`).join('')}`,
     },
     // 1 — title card
     {
@@ -881,6 +884,8 @@
 
   /* ================= Tiger! Tiger! / The Stars My Destination (Alfred Bester, 1956) ================= */
   const TG = '#ff8a2a', TGD = '#1a1410';
+  // The Vorga: a ship with tail fins, windows and an engine flame (nose points right)
+  const vorga = (x, y, s, st = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})"><path class="glow" d="M-62 -6 L-96 0 L-62 6Z" fill="#ffb347"/><path d="M-58 -10 L-34 -10 L-58 -36 L-18 -14 L40 -14 Q70 -8 80 0 Q70 8 40 14 L-18 14 L-58 36 L-34 10 L-58 10Z" fill="oklch(86% .01 250)" stroke="${st}" stroke-width="1.8" stroke-linejoin="round"/><path d="M52 -8 Q68 -4 72 0 Q68 4 52 8Z" fill="#7fb4d6"/>${[-34, -14, 6].map((cx) => `<circle cx="${cx}" cy="-1" r="4" fill="#ffe7a3"/>`).join('')}</g>`;
   const flame = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="glow" style="animation-delay:${d}s" d="M0 0 C-18 -18 -12 -40 0 -64 C4 -44 20 -30 14 -12 C12 -4 6 0 0 0Z" fill="${TG}"/><path d="M0 0 C-8 -10 -5 -22 1 -34 C5 -24 10 -16 6 -8Z" fill="#ffd27a"/></g>`;
   const TIGER = [
     // 0 — hook: a question the whole reel answers
@@ -942,22 +947,20 @@
     },
     // 3 — stranded on the Nomad; the Vorga flies past (dark)
     {
-      dur: 6.4, dark: true, caps: [{ at: 0, text: 'Left to die on a wrecked ship, Foyle watches' }, { at: 3.2, text: 'a passing ship *ignore him.*' }],
+      dur: 6.4, dark: true, caps: [{ at: 0, text: 'Left to die on a wrecked ship, Foyle watches' }, { at: 3.2, text: 'the ship *Vorga* sail past, *ignoring him.*' }],
       svg: `
         <defs><clipPath id="tg-port"><circle cx="180" cy="250" r="92"/></clipPath></defs>
         ${[1, 2, 3, 4, 5, 6].map((m) => `<g class="a" style="--d:${(.3 + (m - 1) * .55).toFixed(2)}s">${m < 6 ? `<g class="fadeTo" style="animation-duration:.15s;animation-delay:.55s">` : '<g>'}${T(180, 124, 26, 'MONTH ' + m, { f: m === 6 ? TG : 'oklch(92% .02 75)', w: 800, ls: 3 })}</g></g>`).join('')}
         <circle class="a" cx="180" cy="250" r="92" fill="oklch(12% .02 260)" style="--d:.2s"/>
         <g clip-path="url(#tg-port)">
           ${[[120, 190], [150, 300], [220, 205], [250, 290], [190, 330], [140, 240], [230, 250]].map(([x, y], i) => `<circle class="a glow" style="--d:${.4 + i * .1}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}
-          <g class="squad" style="--tx:330px;--ty:0px;animation-delay:1.6s;animation-duration:3.8s;animation-timing-function:linear"><g class="a" style="--d:1.4s">
-            <path d="M-110 250 Q-102 232 -62 232 L-24 240 L-8 258 L-62 276 Q-102 276 -110 262Z" fill="oklch(86% .01 250)" stroke="#fff" stroke-width="1.6"/>
-            ${[-98, -78, -58].map((x) => `<circle cx="${x}" cy="254" r="4" fill="#ffe7a3"/>`).join('')}
-          </g></g>
+          <g class="squad" style="--tx:420px;--ty:0px;animation-delay:1.6s;animation-duration:3.8s;animation-timing-function:linear"><g class="a" style="--d:1.4s">${vorga(-70, 250, 1.1)}</g></g>
         </g>
         <circle class="a" cx="180" cy="250" r="92" fill="none" stroke="#6b7885" stroke-width="10" style="--d:.2s"/>
         <circle class="a" cx="180" cy="250" r="97" fill="none" stroke="#2c333b" stroke-width="2" style="--d:.2s"/>
         <g class="a" style="--d:.4s"><rect x="40" y="440" width="280" height="6" fill="oklch(30% .02 250)"/></g>
         <g class="a" style="--d:.7s">${person(150, 418, 1.0, TG)}</g>
+        ${pill(262, 396, 0, 0, TG, 'THE VORGA', { d: 3.0, pop: 1 })}
         <g class="a pop box" style="--d:4.6s">${T(180, 506, 36, 'IGNORED.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 4 — the tiger mask and the vow (dark)
@@ -990,7 +993,8 @@
     {
       dur: 4.6, caps: [{ at: 0, text: 'One by one, he hunts the Vorga’s crew' }, { at: 2.8, text: 'and the *Presteign dynasty* behind them.' }],
       svg: `
-        ${T(180, 120, 20, 'THE VORGA CREW', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.2s">${vorga(180, 80, .5, 'var(--ink)')}</g>
+        ${T(180, 122, 20, 'THE VORGA CREW', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
         ${[0, 1, 2].map((k) => `<g class="a" style="--d:${.6 + k * .4}s"><rect x="60" y="${150 + k * 90}" width="240" height="70" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="2"/>${person(100, 192 + k * 90, .8, 'oklch(60% .02 60)')}<rect x="136" y="${170 + k * 90}" width="100" height="8" rx="4" fill="oklch(78% .01 75)"/><rect x="136" y="${190 + k * 90}" width="70" height="8" rx="4" fill="oklch(86% .01 75)"/></g>
         <g class="a pop box" style="--d:${2 + k * .8}s"><path d="M254 ${170 + k * 90} L284 ${200 + k * 90} M284 ${170 + k * 90} L254 ${200 + k * 90}" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>`).join('')}
         <g class="a pop box" style="--d:3.5s">${T(180, 462, 32, 'PRESTEIGN', { f: TG, w: 800, ls: 3 })}</g>`,
