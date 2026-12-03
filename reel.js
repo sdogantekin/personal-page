@@ -411,7 +411,17 @@
   /* ================= The Status Civilization (Robert Sheckley, 1960) ================= */
   const NAVY = '#1f2f3a', ORANGE = '#e08a3c';
   const STATUS_CIV = [
-    // 0 — title card
+    // 0 — hook: a question the whole reel answers
+    {
+      dur: 3.6, dark: true, caps: [{ at: 0, text: 'What if the only way *up the ladder*' }, { at: 1.8, text: 'is to *kill?*' }],
+      svg: `
+        ${[[50, 150], [300, 120], [320, 340], [60, 450], [250, 470], [180, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 196, 40, 'WHAT IF', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 240, 29, 'THE ONLY WAY UP', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:1.9s">${T(180, 336, 50, 'IS TO KILL?', { f: 'var(--red)', w: 800, ls: 2 })}</g>
+        ${[0, 1, 2, 3, 4].map((k) => `<rect class="a" style="--d:${(2.2 + k * .15).toFixed(2)}s" x="${96 + k * 36}" y="${470 - (k + 1) * 22}" width="30" height="${(k + 1) * 22}" fill="${ORANGE}" fill-opacity="${(.35 + k * .12).toFixed(2)}"/>`).join('')}`,
+    },
+    // 1 — title card
     {
       dur: 2.2, cap: 'Robert Sheckley’s *The Status Civilization.*',
       svg: `
@@ -428,7 +438,7 @@
     },
     // 1 — a man on a prison ship, memory wiped
     {
-      dur: 4.4, caps: [{ at: 0, text: 'Will Barrent wakes up on a prison ship,' }, { at: 2.4, text: 'with *no memory* of his past.' }],
+      dur: 4.0, caps: [{ at: 0, text: 'Will Barrent wakes up on a prison ship,' }, { at: 2.2, text: 'with *no memory* of his past.' }],
       svg: `
         <g class="a" style="--d:.1s"><g class="drift" style="--d:0s">
           <path class="spark" style="--d:0s" d="M70 172 L30 178 L70 184 M70 190 L36 196 L70 202Z" fill="${ORANGE}"/>
@@ -443,11 +453,11 @@
           <path d="M120 452 Q120 404 180 404 Q240 404 240 452Z" fill="var(--accent)"/>
         </g>
         <g class="a" style="--d:.9s">${Array.from({ length: 12 }, (_, k) => { const x = 158 + (k * 37 % 46), y = 346 + (k * 13 % 26), d = (1.5 + k * .13).toFixed(2); return `<g class="climb" style="--dy:${-56 - (k % 4) * 14}px;animation-delay:${d}s"><g class="fadeTo" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="${6 + k % 3 * 2}" height="${6 + k % 3 * 2}" fill="var(--accent)"/></g></g>`; }).join('')}</g>
-        ${pill(180, 486, 168, 26, 'oklch(55% .01 75)', 'MEMORY · ERASED', { d: 2.6, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:2.4s">${T(180, 492, 28, 'MEMORY ERASED', { f: 'var(--ink)', w: 800, ls: 2 })}</g>`,
     },
     // 2 — Omega, convicted of murder
     {
-      dur: 4.4, caps: [{ at: 0, text: 'He’s been convicted of *murder*' }, { at: 2.2, text: 'and sent to *Omega,* a prison planet.' }],
+      dur: 4.0, caps: [{ at: 0, text: 'He’s been convicted of *murder*' }, { at: 2.2, text: 'and sent to *Omega,* a prison planet.' }],
       svg: `
         <circle class="a" cx="196" cy="266" r="96" fill="oklch(28% .012 75)" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M118 300 Q150 330 214 322 M164 214 Q206 232 270 224 M130 252 Q180 262 250 276" stroke="oklch(46% .012 75)" stroke-width="3" fill="none" stroke-linecap="round" style="--d:.3s"/>
@@ -455,12 +465,12 @@
         ${T(196, 292, 84, 'Ω', { f: ORANGE, w: 800, c: 'a', st: '--d:.6s' })}
         <path class="draw" pathLength="100" style="--len:100;--d:.9s;--t:1.6s" d="M30 130 Q96 104 126 196" fill="none" stroke="var(--ink-soft)" stroke-width="2.4" stroke-linecap="round"/>
         <path class="trailhead" pathLength="100" style="--d:.9s;--t:1.6s" d="M30 130 Q96 104 126 196" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.01 300"/>
-        ${pill(180, 410, 186, 28, 'var(--ink)', 'CONVICTED · MURDER', { d: .5, pop: 1, fs: 11 })}
-        ${pill(180, 450, 150, 28, 'var(--accent)', 'PRISON PLANET', { d: 2.4, pop: 1, fs: 11 })}`,
+        ${T(180, 414, 30, 'CONVICTED', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 456, 28, 'PRISON PLANET', { f: 'var(--accent)', w: 800, ls: 2 })}</g>`,
     },
     // 3 — Landing Day: killing is legal until sunset
     {
-      dur: 4.4, caps: [{ at: 0, text: 'On Landing Day, killing a newcomer' }, { at: 2.3, text: 'is *legal* until *sunset.*' }],
+      dur: 4.0, caps: [{ at: 0, text: 'On Landing Day, killing a newcomer' }, { at: 2.1, text: 'is *legal* until *sunset.*' }],
       svg: `
         <path class="a" d="M60 200 Q180 90 300 200" fill="none" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 5" style="--d:.2s"/>
         <g class="squad" style="--tx:188px;--ty:122px"><g class="a" style="--d:.2s">
@@ -477,7 +487,7 @@
           <circle cx="180" cy="400" r="22" fill="none" stroke="var(--red)" stroke-width="2"/>
           <path d="M180 370 V386 M180 414 V430 M150 400 H166 M194 400 H210" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/>
         </g>
-        ${pill(180, 112, 140, 26, 'var(--ink)', 'LANDING DAY', { d: .4, pop: 1, fs: 11 })}`,
+        ${T(180, 116, 30, 'LANDING DAY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.4s' })}`,
     },
     // 4 — the only way up is crime
     {
@@ -488,23 +498,23 @@
         <g class="squad" style="--tx:200px;--ty:-180px"><g class="a" style="--d:.5s"><circle cx="80" cy="379" r="8" fill="var(--accent)" stroke="#fff" stroke-width="2"/><path d="M72 394 L88 394" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></g></g>
         ${T(60, 456, 9.5, 'LOW RANK', { a: 'start', f: 'var(--ink-soft)', ls: 2, c: 'a', st: '--d:.6s', w: 700 })}
         ${T(300, 456, 9.5, 'HIGH RANK', { a: 'end', f: 'var(--ink-soft)', ls: 2, c: 'a', st: '--d:2s', w: 700 })}
-        ${pill(180, 492, 218, 26, 'var(--ink)', 'AVERAGE LIFE · 3 YEARS', { d: 3, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:2.8s">${T(180, 506, 30, 'LIFE: 3 YEARS', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
     // 5 — the religion of Evil (dark)
     {
-      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
+      dur: 3.8, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
       svg: `
         <g class="spin" style="transform-box:view-box;transform-origin:180px 250px">${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8; return `<path d="M${(180 + 92 * Math.cos(a)).toFixed(1)} ${(250 + 92 * Math.sin(a)).toFixed(1)} L${(180 + 132 * Math.cos(a)).toFixed(1)} ${(250 + 132 * Math.sin(a)).toFixed(1)}" stroke="oklch(58% .13 35 / .7)" stroke-width="2.4" stroke-linecap="round"/>`; }).join('')}</g>
         <circle class="a" cx="180" cy="250" r="72" fill="#000" stroke="var(--accent)" stroke-width="3" style="--d:.2s"/>
         <circle class="halo" cx="180" cy="250" r="72" fill="none" stroke="var(--accent)" stroke-width="2"/>
         ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<g class="a" style="--d:${.9 + k * .08}s"><circle cx="${86 + k * 23.5}" cy="${414 + (k % 2) * 12}" r="6" fill="oklch(86% .01 75)"/><path d="M${77 + k * 23.5} ${434 + (k % 2) * 12} Q${77 + k * 23.5} ${422 + (k % 2) * 12} ${86 + k * 23.5} ${422 + (k % 2) * 12} Q${95 + k * 23.5} ${422 + (k % 2) * 12} ${95 + k * 23.5} ${434 + (k % 2) * 12}Z" fill="oklch(86% .01 75)"/></g>`).join('')}
-        ${pill(180, 112, 150, 26, 'var(--red)', 'THE BLACK ONE', { d: .6, pop: 1, fs: 11 })}`,
+        ${T(180, 118, 28, 'THE BLACK ONE', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.6s' })}`,
     },
     // 5b — invited to the Games for not conforming
     {
-      dur: 4.4, caps: [{ at: 0, text: 'But he won’t follow the local customs,' }, { at: 2.4, text: 'so he’s invited to *the Games.*' }],
+      dur: 4.0, caps: [{ at: 0, text: 'But he won’t follow the local customs,' }, { at: 2.2, text: 'so he’s invited to *the Games.*' }],
       svg: `
-        ${pill(180, 112, 170, 26, 'oklch(55% .01 75)', 'WON’T CONFORM', { d: .2, pop: 1, fs: 11 })}
+        ${T(180, 118, 28, 'WON’T CONFORM', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         <g class="a pop box" style="--d:.6s">
           <g transform="rotate(-3 180 270)">
             <rect x="70" y="170" width="220" height="200" rx="10" fill="#fbf8f1" stroke="var(--ink)" stroke-width="2"/>
@@ -539,7 +549,7 @@
             <circle cx="${x}" cy="436" r="7" fill="oklch(24% .012 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(24% .012 75)"/>
           </g></g>`).join('')}
           <g class="a" style="--d:.9s"><circle cx="164" cy="436" r="7" fill="var(--accent)"/><path d="M154 466 Q154 446 164 446 Q174 446 174 466Z" fill="var(--accent)"/><rect x="146" y="452" width="36" height="18" rx="2" fill="oklch(58% .05 60)" stroke="var(--ink)" stroke-width="1.6"/></g>
-          ${pill(180, 112, 120, 26, 'var(--red)', 'THE HUNT', { d: .4, pop: 1, fs: 11 })}
+          ${T(180, 118, 30, 'THE HUNT', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.4s' })}
         </g>
         <g class="a" style="--d:3.9s">
           <rect x="20" y="250" width="320" height="150" rx="18" fill="oklch(84% .01 75)" stroke="var(--ink)" stroke-width="2"/>
@@ -568,7 +578,7 @@
           <circle cx="180" cy="438" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/>
           <path d="M169 466 Q169 448 180 448 Q191 448 191 466Z" fill="var(--accent)"/>
         </g>
-        ${pill(180, 100, 178, 26, 'var(--ink)', 'TRIAL BY ORDEAL', { d: 4.2, pop: 1, fs: 11 })}`;
+        <g class="a pop box" style="--d:4.2s">${T(180, 104, 26, 'TRIAL BY ORDEAL', { f: 'var(--ink)', w: 800, ls: 2 })}</g>`;
       })(),
     },
     // 6b — the Black One appears (dark)
@@ -593,7 +603,7 @@
     },
     // 7 — was he really guilty? (case file: GUILTY stamp, struck out, FRAMED?)
     {
-      dur: 4.6, caps: [{ at: 0, text: 'The deeper he digs,' }, { at: 2, text: 'the more it looks like he was *framed.*' }],
+      dur: 4.2, caps: [{ at: 0, text: 'The deeper he digs,' }, { at: 2, text: 'the more it looks like he was *framed.*' }],
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="70" y="150" width="220" height="290" rx="10" fill="#fbf8f1" stroke="var(--ink)" stroke-width="2"/>
@@ -615,11 +625,11 @@
           </g>
         </g>
         <rect class="strike" x="86" y="388" width="188" height="5" rx="2.5" fill="var(--ink)" transform="rotate(-12 180 392)" style="animation-delay:1.9s"/>
-        ${pill(180, 108, 130, 30, 'var(--red)', 'FRAMED?', { d: 2.6, pop: 1, fs: 14 })}`,
+        <g class="a pop box" style="--d:2.6s">${T(180, 118, 44, 'FRAMED?', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
     // 8 — back to Earth
     {
-      dur: 4.4, caps: [{ at: 0, text: 'The answers are waiting back on *Earth,*' }, { at: 2.4, text: 'where everything looks *too calm.*' }],
+      dur: 4.0, caps: [{ at: 0, text: 'The answers are waiting back on *Earth,*' }, { at: 2.2, text: 'where everything looks *too calm.*' }],
       svg: `
         <circle class="a" cx="180" cy="190" r="70" fill="#4f86b8" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M132 168 C150 148 184 150 190 172 C192 188 170 196 150 192 C132 190 124 178 132 168Z M200 206 C220 198 240 210 236 226 C230 240 208 238 200 222Z" fill="#6fae6a" stroke="#3f7d45" stroke-width="1.4" style="--d:.3s"/>
@@ -628,24 +638,23 @@
     },
     // 9 — Earth: everyone moves in perfect step
     {
-      dur: 4.8, caps: [{ at: 0, text: 'Everyone moves in *perfect step.*' }, { at: 2.7, text: 'As if *someone* taught them how.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'Everyone moves in *perfect step.*' }, { at: 2.5, text: 'As if *someone* taught them how.' }],
       svg: `
         ${[300, 392].map((y, row) => Array.from({ length: 7 }, (_, k) => { const odd = row === 1 && k === 3; const x = 48 + k * 44; const col = odd ? 'var(--accent)' : 'var(--ink)'; return `<g class="a" style="--d:${.3 + (row * 7 + k) * .07}s"><g class="walk" style="--w:${odd ? 1.1 : 0}s"><circle cx="${x}" cy="${y}" r="9" fill="${col}"/><path d="M${x - 13} ${y + 40} Q${x - 13} ${y + 16} ${x} ${y + 16} Q${x + 13} ${y + 16} ${x + 13} ${y + 40}Z" fill="${col}"/>${odd ? '' : `<rect class="glow" x="${x - 3}" y="${y - 24}" width="6" height="6" rx="1" fill="${ORANGE}" style="animation-delay:${(k * .2).toFixed(1)}s"/>`}</g></g>`; }).join('')).join('')}
         ${T(180, 168, 11, 'EARTH · EVERY DAY', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.2s', w: 700 })}
-        ${pill(180, 478, 188, 26, 'var(--ink)', 'WHO TAUGHT THEM?', { d: 3, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:3s">${T(180, 484, 27, 'WHO TAUGHT THEM?', { f: 'var(--ink)', w: 800, ls: 2 })}</g>`,
     },
     // 10 — wrap-up
     {
-      dur: 4.2, cap: 'Sharp satire wrapped in *pulp action.*',
+      dur: 3.8, cap: 'Sharp satire wrapped in *pulp action.*',
       svg: `
         ${T(180, 148, 13, 'A SATIRE OF STATUS', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 206, 40, 'THE STATUS', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 250, 30, 'CIVILIZATION', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.35s' })}
         ${T(180, 284, 12, 'ROBERT SHECKLEY · 1960', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${pill(180, 346, 120, 28, 'var(--ink)', 'SATIRE', { d: .8, pop: 1, fs: 11 })}
-        ${pill(180, 386, 150, 28, 'var(--accent)', 'DYSTOPIA', { d: 1, pop: 1, fs: 11 })}
-        ${pill(180, 426, 156, 28, 'oklch(55% .01 75)', 'ACTION', { d: 1.2, pop: 1, fs: 11 })}
-        ${T(180, 490, 34, 'Ω', { f: ORANGE, w: 800, c: 'a', st: '--d:1.5s' })}`,
+        ${T(180, 346, 14, 'RANK BY MURDER?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.8s' })}
+        <g class="a pop box" style="--d:1.4s">${T(180, 390, 22, 'A MIRROR HELD UP', { f: 'var(--accent)', w: 800, ls: 2 })}${T(180, 420, 22, 'TO OUR OWN LADDERS.', { f: 'var(--accent)', w: 800, ls: 2 })}</g>
+        ${T(180, 494, 34, 'Ω', { f: ORANGE, w: 800, c: 'a', st: '--d:2.4s' })}`,
     },
   ];
 
