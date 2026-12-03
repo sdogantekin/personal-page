@@ -163,7 +163,7 @@
   const RED_RISING = [
     // 0 — title card
     {
-      dur: 3.4, cap: 'Pierce Brown’s *Red Rising.*',
+      dur: 2.2, cap: 'Pierce Brown’s *Red Rising.*',
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
@@ -406,7 +406,7 @@
   const STATUS_CIV = [
     // 0 — title card
     {
-      dur: 3.4, cap: 'Robert Sheckley’s *The Status Civilization.*',
+      dur: 2.2, cap: 'Robert Sheckley’s *The Status Civilization.*',
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
@@ -421,7 +421,7 @@
     },
     // 1 — a man on a prison ship, memory wiped
     {
-      dur: 5, caps: [{ at: 0, text: 'Will Barrent wakes up on a prison ship,' }, { at: 2.4, text: 'with *no memory* of his past.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'Will Barrent wakes up on a prison ship,' }, { at: 2.4, text: 'with *no memory* of his past.' }],
       svg: `
         <g class="a" style="--d:.1s"><g class="drift" style="--d:0s">
           <path class="spark" style="--d:0s" d="M70 172 L30 178 L70 184 M70 190 L36 196 L70 202Z" fill="${ORANGE}"/>
@@ -440,7 +440,7 @@
     },
     // 2 — Omega, convicted of murder
     {
-      dur: 5, caps: [{ at: 0, text: 'He’s been convicted of *murder*' }, { at: 2.2, text: 'and sent to *Omega,* a prison planet.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'He’s been convicted of *murder*' }, { at: 2.2, text: 'and sent to *Omega,* a prison planet.' }],
       svg: `
         <circle class="a" cx="196" cy="266" r="96" fill="oklch(28% .012 75)" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M118 300 Q150 330 214 322 M164 214 Q206 232 270 224 M130 252 Q180 262 250 276" stroke="oklch(46% .012 75)" stroke-width="3" fill="none" stroke-linecap="round" style="--d:.3s"/>
@@ -453,7 +453,7 @@
     },
     // 3 — Landing Day: killing is legal until sunset
     {
-      dur: 5.2, caps: [{ at: 0, text: 'On Landing Day, killing a newcomer' }, { at: 2.3, text: 'is *legal* until *sunset.*' }],
+      dur: 4.4, caps: [{ at: 0, text: 'On Landing Day, killing a newcomer' }, { at: 2.3, text: 'is *legal* until *sunset.*' }],
       svg: `
         <path class="a" d="M60 200 Q180 90 300 200" fill="none" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 5" style="--d:.2s"/>
         <g class="squad" style="--tx:188px;--ty:122px"><g class="a" style="--d:.2s">
@@ -474,7 +474,7 @@
     },
     // 4 — the only way up is crime
     {
-      dur: 5.6, caps: [{ at: 0, text: 'Kill, and your *rank rises.*' }, { at: 2.8, text: 'Life expectancy is *three years.*' }],
+      dur: 4.8, caps: [{ at: 0, text: 'Kill, and your *rank rises.*' }, { at: 2.8, text: 'Life expectancy is *three years.*' }],
       svg: `
         ${[0, 1, 2, 3, 4, 5].map((k) => `<g class="bld" style="--d:${.2 + k * .15}s"><rect x="${60 + k * 40}" y="${430 - (k + 1) * 36}" width="40" height="${(k + 1) * 36}" fill="oklch(${86 - k * 9}% .01 75)" stroke="var(--ink)" stroke-width="1.6"/></g>`).join('')}
         ${[1, 2, 3, 4, 5].map((k) => `<g class="a" style="--d:${.9 + k * .38}s"><path d="M${72 + k * 40} ${430 - (k + 1) * 36 + 11} l14 14 M${86 + k * 40} ${430 - (k + 1) * 36 + 11} l-14 14" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></g>`).join('')}
@@ -485,7 +485,7 @@
     },
     // 5 — the religion of Evil (dark)
     {
-      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Its state religion worships' }, { at: 1.9, text: '*Evil* itself.' }],
       svg: `
         <g class="spin" style="transform-box:view-box;transform-origin:180px 250px">${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8; return `<path d="M${(180 + 92 * Math.cos(a)).toFixed(1)} ${(250 + 92 * Math.sin(a)).toFixed(1)} L${(180 + 132 * Math.cos(a)).toFixed(1)} ${(250 + 132 * Math.sin(a)).toFixed(1)}" stroke="oklch(58% .13 35 / .7)" stroke-width="2.4" stroke-linecap="round"/>`; }).join('')}</g>
         <circle class="a" cx="180" cy="250" r="72" fill="#000" stroke="var(--accent)" stroke-width="3" style="--d:.2s"/>
@@ -495,7 +495,7 @@
     },
     // 5b — invited to the Games for not conforming
     {
-      dur: 4.8, caps: [{ at: 0, text: 'But he won’t follow the local customs,' }, { at: 2.4, text: 'so he’s invited to *the Games.*' }],
+      dur: 4.4, caps: [{ at: 0, text: 'But he won’t follow the local customs,' }, { at: 2.4, text: 'so he’s invited to *the Games.*' }],
       svg: `
         ${pill(180, 112, 170, 26, 'oklch(55% .01 75)', 'WON’T CONFORM', { d: .2, pop: 1, fs: 11 })}
         <g class="a pop box" style="--d:.6s">
@@ -514,19 +514,19 @@
     },
     // 6 — all day and night in the hunt, then the arena in daylight
     {
-      dur: 10, caps: [{ at: 0, text: 'He hides from the hunters all day and night,' }, { at: 5.7, text: 'then he’s sent into the arena to *fight a robot.*' }],
+      dur: 6.4, caps: [{ at: 0, text: 'He hides from the hunters all day and night,' }, { at: 3.8, text: 'then he’s sent into the arena to *fight a robot.*' }],
       svg: (() => {
         const bl = [[150, 24], [210, 90], [120, 156], [180, 222], [140, 288]];
         const wins = (fill) => bl.map(([h, x]) => Array.from({ length: Math.floor(h / 32) }, (_, r) => `<rect x="${x + 10}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="${fill}"/><rect x="${x + 36}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="${fill}"/>`).join('')).join('');
         const stars = [[40, 90], [96, 140], [150, 70], [220, 120], [262, 84], [320, 150], [70, 200], [330, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('');
         return `
-        <g class="fadeTo" style="animation-duration:.8s;animation-delay:5.2s">
+        <g class="fadeTo" style="animation-duration:.8s;animation-delay:3.6s">
           <g class="squad" style="--tx:240px;--ty:150px"><circle cx="62" cy="178" r="28" fill="oklch(86% .12 80 / .5)"/><circle cx="62" cy="178" r="18" fill="#f1b83f"/></g>
           ${bl.map(([h, x], k) => `<g class="bld" style="--d:${.3 + k * .12}s"><rect x="${x}" y="${420 - h}" width="58" height="${h}" fill="oklch(${68 + k * 2}% .012 75)" stroke="var(--ink)" stroke-width="1.4"/></g>`).join('')}
           <g class="a" style="--d:.3s"><rect x="0" y="420" width="360" height="56" fill="oklch(70% .02 75)"/><line x1="0" y1="420" x2="360" y2="420" stroke="var(--ink)" stroke-width="2"/></g>
           <g class="a" style="--d:.5s">${wins('oklch(88% .02 85 / .9)')}</g>
-          <rect class="daynight" style="--t:5s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(20% .04 255)"/>
-          <g class="daynight" style="--t:5s;--d:0s;--pk:1">${stars}<circle cx="276" cy="150" r="16" fill="#ece6cf"/><circle cx="270" cy="146" r="16" fill="oklch(20% .04 255)"/>${wins('oklch(88% .13 85)')}</g>
+          <rect class="daynight" style="--t:3.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(20% .04 255)"/>
+          <g class="daynight" style="--t:3.4s;--d:0s;--pk:1">${stars}<circle cx="276" cy="150" r="16" fill="#ece6cf"/><circle cx="270" cy="146" r="16" fill="oklch(20% .04 255)"/>${wins('oklch(88% .13 85)')}</g>
           ${[[70, 1], [250, -1], [318, -1]].map(([x, dir], i) => `<g class="a" style="--d:${1 + i * .2}s"><g class="drift" style="--d:${i * 1.3}s">
             <polygon points="${x},440 ${x + dir * 78},${414 - i * 4} ${x + dir * 78},462" fill="var(--red)" opacity=".36"/>
             <circle cx="${x}" cy="436" r="7" fill="oklch(24% .012 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(24% .012 75)"/>
@@ -534,13 +534,13 @@
           <g class="a" style="--d:.9s"><circle cx="164" cy="436" r="7" fill="var(--accent)"/><path d="M154 466 Q154 446 164 446 Q174 446 174 466Z" fill="var(--accent)"/><rect x="146" y="452" width="36" height="18" rx="2" fill="oklch(58% .05 60)" stroke="var(--ink)" stroke-width="1.6"/></g>
           ${pill(180, 112, 120, 26, 'var(--red)', 'THE HUNT', { d: .4, pop: 1, fs: 11 })}
         </g>
-        <g class="a" style="--d:5.6s">
+        <g class="a" style="--d:3.9s">
           <rect x="20" y="250" width="320" height="150" rx="18" fill="oklch(84% .01 75)" stroke="var(--ink)" stroke-width="2"/>
           ${Array.from({ length: 19 }, (_, k) => `<line x1="${36 + k * 16.5}" y1="266" x2="${36 + k * 16.5}" y2="392" stroke="oklch(70% .012 75)" stroke-width="1.4"/>`).join('')}
           <ellipse cx="180" cy="436" rx="152" ry="34" fill="oklch(88% .05 80)" stroke="var(--ink)" stroke-width="2"/>
           <ellipse cx="180" cy="424" rx="38" ry="7" fill="var(--ink)" opacity=".2"/>
         </g>
-<g transform="translate(180 418) scale(.42) translate(-180 -418)"><g class="a" style="--d:6.10s"><g class="walk" style="--w:0s">
+<g transform="translate(180 418) scale(.42) translate(-180 -418)"><g class="a" style="--d:4.4s"><g class="walk" style="--w:0s">
           <g fill="#2c333b" stroke="#6b7885" stroke-width="1.6" stroke-linejoin="round">
             <rect x="148" y="300" width="26" height="110" rx="3"/><rect x="186" y="300" width="26" height="110" rx="3"/>
             <rect x="138" y="404" width="40" height="14" rx="3"/><rect x="182" y="404" width="40" height="14" rx="3"/>
@@ -557,16 +557,16 @@
         </g></g>
 
         </g>
-        <g class="a" style="--d:6.8s">
+        <g class="a" style="--d:5.1s">
           <circle cx="180" cy="438" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/>
           <path d="M169 466 Q169 448 180 448 Q191 448 191 466Z" fill="var(--accent)"/>
         </g>
-        ${pill(180, 100, 178, 26, 'var(--ink)', 'TRIAL BY ORDEAL', { d: 5.9, pop: 1, fs: 11 })}`;
+        ${pill(180, 100, 178, 26, 'var(--ink)', 'TRIAL BY ORDEAL', { d: 4.2, pop: 1, fs: 11 })}`;
       })(),
     },
     // 6b — the Black One appears (dark)
     {
-      dur: 4.8, dark: true, caps: [{ at: 0, text: 'Win, and something *darker* waits:' }, { at: 2.4, text: 'the *Black One.*' }],
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Win, and something *darker* waits:' }, { at: 2.4, text: 'the *Black One.*' }],
       svg: `
         <g transform="translate(0 36)">
           <circle class="halo" cx="180" cy="220" r="100" fill="none" stroke="var(--accent)" stroke-width="2"/>
@@ -586,7 +586,7 @@
     },
     // 7 — was he really guilty? (case file: GUILTY stamp, struck out, FRAMED?)
     {
-      dur: 5.4, caps: [{ at: 0, text: 'The deeper he digs,' }, { at: 2, text: 'the more it looks like he was *framed.*' }],
+      dur: 4.6, caps: [{ at: 0, text: 'The deeper he digs,' }, { at: 2, text: 'the more it looks like he was *framed.*' }],
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="70" y="150" width="220" height="290" rx="10" fill="#fbf8f1" stroke="var(--ink)" stroke-width="2"/>
@@ -612,7 +612,7 @@
     },
     // 8 — back to Earth
     {
-      dur: 5, caps: [{ at: 0, text: 'The answers are waiting back on *Earth,*' }, { at: 2.4, text: 'where everything looks *too calm.*' }],
+      dur: 4.4, caps: [{ at: 0, text: 'The answers are waiting back on *Earth,*' }, { at: 2.4, text: 'where everything looks *too calm.*' }],
       svg: `
         <circle class="a" cx="180" cy="190" r="70" fill="#4f86b8" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M132 168 C150 148 184 150 190 172 C192 188 170 196 150 192 C132 190 124 178 132 168Z M200 206 C220 198 240 210 236 226 C230 240 208 238 200 222Z" fill="#6fae6a" stroke="#3f7d45" stroke-width="1.4" style="--d:.3s"/>
@@ -621,7 +621,7 @@
     },
     // 9 — Earth: everyone moves in perfect step
     {
-      dur: 5.8, caps: [{ at: 0, text: 'Everyone moves in *perfect step.*' }, { at: 2.7, text: 'As if *someone* taught them how.' }],
+      dur: 4.8, caps: [{ at: 0, text: 'Everyone moves in *perfect step.*' }, { at: 2.7, text: 'As if *someone* taught them how.' }],
       svg: `
         ${[300, 392].map((y, row) => Array.from({ length: 7 }, (_, k) => { const odd = row === 1 && k === 3; const x = 48 + k * 44; const col = odd ? 'var(--accent)' : 'var(--ink)'; return `<g class="a" style="--d:${.3 + (row * 7 + k) * .07}s"><g class="walk" style="--w:${odd ? 1.1 : 0}s"><circle cx="${x}" cy="${y}" r="9" fill="${col}"/><path d="M${x - 13} ${y + 40} Q${x - 13} ${y + 16} ${x} ${y + 16} Q${x + 13} ${y + 16} ${x + 13} ${y + 40}Z" fill="${col}"/>${odd ? '' : `<rect class="glow" x="${x - 3}" y="${y - 24}" width="6" height="6" rx="1" fill="${ORANGE}" style="animation-delay:${(k * .2).toFixed(1)}s"/>`}</g></g>`; }).join('')).join('')}
         ${T(180, 168, 11, 'EARTH · EVERY DAY', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.2s', w: 700 })}
@@ -629,7 +629,7 @@
     },
     // 10 — wrap-up
     {
-      dur: 4.6, cap: 'Sharp satire wrapped in *pulp action.*',
+      dur: 4.2, cap: 'Sharp satire wrapped in *pulp action.*',
       svg: `
         ${T(180, 148, 13, 'A SATIRE OF STATUS', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 206, 40, 'THE STATUS', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
@@ -650,7 +650,7 @@
   const DEMOLISHED = [
     // 0 — title card
     {
-      dur: 3.4, cap: 'Alfred Bester’s *The Demolished Man.*',
+      dur: 2.2, cap: 'Alfred Bester’s *The Demolished Man.*',
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
@@ -665,7 +665,7 @@
     },
     // 1 — telepathy is common
     {
-      dur: 5, caps: [{ at: 0, text: 'In the 24th century,' }, { at: 2, text: '*telepaths* live among us.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'In the 24th century,' }, { at: 2, text: '*telepaths* live among us.' }],
       svg: `
         ${pill(180, 130, 176, 26, VIO, 'ESPERS · TELEPATHS', { d: .2, pop: 1, fs: 11 })}
         ${[0, 1, 2, 3].map((i) => { const x = 56 + i * 62; return `<path class="draw" style="--len:${62};--d:${1 + i * .3}s;--t:.7s" d="M${x + 12} 336 Q${x + 31} 316 ${x + 50} 336" fill="none" stroke="${VIO}" stroke-width="1.8" stroke-dasharray="3 4"/>`; }).join('')}
@@ -675,7 +675,7 @@
     },
     // 2 — minds are read, so murder is nearly impossible
     {
-      dur: 5.4, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
+      dur: 4.8, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
       svg: `
         <g class="a" style="--d:.1s">${[[20, 120], [70, 170], [120, 100], [170, 150], [220, 124], [270, 176], [312, 110]].map(([x, h]) => `<rect x="${x}" y="${436 - h}" width="44" height="${h}" fill="oklch(84% .012 75)" stroke="oklch(66% .012 75)"/>`).join('')}<line x1="0" y1="436" x2="360" y2="436" stroke="var(--ink)" stroke-width="2"/></g>
         <g class="a" style="--d:.2s">${person(62, 406, 1.25, VIO)}</g>
@@ -690,7 +690,7 @@
     },
     // 3 — demolition: a mind (a head built of blocks) crumbles, then is rebuilt calm
     {
-      dur: 6.4, caps: [{ at: 0, text: 'The punishment is *Demolition:*' }, { at: 2.9, text: 'a mind torn down and rebuilt.' }],
+      dur: 6.0, caps: [{ at: 0, text: 'The punishment is *Demolition:*' }, { at: 2.9, text: 'a mind torn down and rebuilt.' }],
       svg: (() => {
         const S = 20, cells = [];
         for (let y = 130; y < 450; y += S) for (let x = 60; x < 300; x += S) {
@@ -721,7 +721,7 @@
     },
     // 4 — Reich's company is failing; the rival is winning
     {
-      dur: 5.4, caps: [{ at: 0, text: 'Ben Reich’s company is *going under,*' }, { at: 2.6, text: 'while his rival keeps *winning.*' }],
+      dur: 4.6, caps: [{ at: 0, text: 'Ben Reich’s company is *going under,*' }, { at: 2.6, text: 'while his rival keeps *winning.*' }],
       svg: `
         <path class="a" d="M50 190 V400 H320" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" style="--d:.2s"/>
         <path class="draw" pathLength="100" style="--len:100;--d:.7s;--t:2.2s" d="M54 240 L130 268 L200 322 L262 360 L316 388" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -732,7 +732,7 @@
     },
     // 6 — the jingle shields his mind
     {
-      dur: 5.6, caps: [{ at: 0, text: 'To fool the telepaths, he hides his thoughts' }, { at: 3, text: 'behind *a catchy jingle.*' }],
+      dur: 4.8, caps: [{ at: 0, text: 'To fool the telepaths, he hides his thoughts' }, { at: 3, text: 'behind *a catchy jingle.*' }],
       svg: (() => {
         const note = (x, y, k) => `<g class="a pop box" style="--d:${1.4 + k * .16}s"><g class="glow" style="animation-delay:${k * .2}s"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-3" cy="6" rx="6.2" ry="4.4" fill="${VIO}" transform="rotate(-22 -3 6)"/><path d="M2.4 5 V-13 q9 2 8 11" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-linecap="round"/></g></g></g>`;
         return `
@@ -748,7 +748,7 @@
     },
     // 7 — the party: an elegant gala, lights on, then lights out
     {
-      dur: 5.8, caps: [{ at: 0, text: 'At a glittering gala, the lights go out,' }, { at: 2.9, text: 'and he commits *the perfect crime.*' }],
+      dur: 5.4, caps: [{ at: 0, text: 'At a glittering gala, the lights go out,' }, { at: 2.9, text: 'and he commits *the perfect crime.*' }],
       svg: (() => {
         const outfits = ['#1f2a44', '#7a1f3d', '#24473a', '#2b2b33', '#5a2e6b', '#1f2a44', '#7a1f3d', '#24473a', '#2b2b33'];
         const guests = outfits.map((c, k) => {
@@ -763,7 +763,7 @@
         <g class="a" style="--d:.3s"><circle cx="180" cy="168" r="66" fill="#ffe7a3" fill-opacity=".22"/><line x1="180" y1="110" x2="180" y2="150" stroke="#c9a24a" stroke-width="3"/><circle cx="180" cy="152" r="8" fill="#c9a24a"/>${arms}</g>
         ${guests}
         <g class="a" style="--d:.9s"><rect x="140" y="414" width="80" height="12" rx="3" fill="oklch(50% .08 60)"/><rect x="150" y="426" width="6" height="30" fill="oklch(50% .08 60)"/><rect x="204" y="426" width="6" height="30" fill="oklch(50% .08 60)"/></g>
-        <rect class="lightsout" style="--t:5.8s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/>
+        <rect class="lightsout" style="--t:5.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/>
         <g class="a" style="--d:3.2s">${[[60, 330], [100, 370], [150, 340], [210, 330], [250, 372], [300, 340], [90, 300], [270, 300]].map(([x, y], i) => `<circle class="glow" style="animation-delay:${i * .15}s" cx="${x}" cy="${y}" r="3" fill="oklch(92% .02 85)"/>`).join('')}</g>
         <g class="a pop box" style="--d:3.9s"><g class="fadeTo" style="animation-duration:.5s;animation-delay:4.5s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 24 : 58; return `${(180 + r * Math.cos(a)).toFixed(1)},${(300 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g></g>
         ${pill(180, 112, 150, 26, 'oklch(30% .02 280)', 'LIGHTS OUT', { d: 2.6, pop: 1, fs: 11, tf: '#fff' })}`;
@@ -771,7 +771,7 @@
     },
     // 8 — Powell reads Reich across an interrogation table
     {
-      dur: 5.2, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 3, text: 'knows exactly who did it.' }],
+      dur: 4.6, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 3, text: 'knows exactly who did it.' }],
       svg: `
         <line class="a" x1="180" y1="100" x2="180" y2="170" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M156 170 H204 L216 180 H144Z" fill="#46505a" stroke="var(--ink)" stroke-width="1.6" style="--d:.1s"/>
@@ -786,7 +786,7 @@
     },
     // 9 — telepathic evidence is rejected in court
     {
-      dur: 5.6, caps: [{ at: 0, text: 'But a mind-read is not proof:' }, { at: 2.2, text: 'telepathic evidence is *inadmissible* in court.' }],
+      dur: 4.8, caps: [{ at: 0, text: 'But a mind-read is not proof:' }, { at: 2.2, text: 'telepathic evidence is *inadmissible* in court.' }],
       svg: `
         <g class="a" style="--d:.2s"><rect x="30" y="410" width="300" height="60" rx="6" fill="oklch(48% .05 60)" stroke="var(--ink)" stroke-width="2"/><rect x="22" y="398" width="316" height="16" rx="4" fill="oklch(40% .05 60)" stroke="var(--ink)" stroke-width="2"/></g>
         <g class="a pop box" style="--d:.5s">
@@ -800,7 +800,7 @@
     },
     // 10 — the race
     {
-      dur: 5.6, caps: [{ at: 0, text: 'Both men race across the solar system' }, { at: 2.8, text: 'to find *the only witness.*' }],
+      dur: 4.8, caps: [{ at: 0, text: 'Both men race across the solar system' }, { at: 2.8, text: 'to find *the only witness.*' }],
       svg: `
         <circle class="a" cx="180" cy="300" r="9" fill="#f1b83f" style="--d:.1s"/>
         ${[50, 96, 142].map((r, i) => `<circle class="draw" pathLength="100" style="--len:100;--d:${.1 + i * .12}s;--t:1s" cx="180" cy="300" r="${r}" fill="none" stroke="oklch(45% .01 75 / .5)"/>`).join('')}
@@ -814,22 +814,22 @@
     },
     // 10b — the anti-hero, as Powell reads him
     {
-      dur: 8, caps: [{ at: 0, text: 'The story follows the killer,' }, { at: 2.6, text: 'a Byronic, Machiavellian *anti-hero.*' }, { at: 5.2, text: 'Powell’s reading: *an embryonic megalomaniac.*' }],
+      dur: 6.4, caps: [{ at: 0, text: 'The story follows the killer,' }, { at: 2.2, text: 'a Byronic, Machiavellian *anti-hero.*' }, { at: 4.4, text: 'Powell’s reading: *an embryonic megalomaniac.*' }],
       svg: `
         <defs><linearGradient id="dm-ahg" x1="0" x2="1"><stop offset="0" stop-color="${VIO}"/><stop offset=".5" stop-color="#8a8a93"/><stop offset="1" stop-color="#1c1c22"/></linearGradient></defs>
         <polygon class="a" points="150,120 210,120 270,372 90,372" fill="#ffe7a3" fill-opacity=".35" style="--d:.2s"/><ellipse class="a" cx="180" cy="374" rx="84" ry="9" fill="var(--ink)" fill-opacity=".18" style="--d:.3s"/>
         <g class="a" style="--d:.5s">${person(180, 310, 2.4, 'var(--red)')}</g>
-        ${pill(66, 180, 108, 26, 'var(--ink)', 'BYRONIC', { d: 1.2, pop: 1, fs: 11 })}
-        ${pill(278, 204, 148, 26, 'var(--ink)', 'MACHIAVELLIAN', { d: 1.6, pop: 1, fs: 11 })}
-        ${pill(66, 250, 108, 26, 'var(--ink)', 'PARANOID', { d: 2, pop: 1, fs: 11 })}
-        ${pill(294, 282, 108, 26, 'var(--ink)', 'RUTHLESS', { d: 2.4, pop: 1, fs: 11 })}
-        ${pill(66, 320, 108, 26, 'var(--ink)', 'FRACTURED', { d: 2.8, pop: 1, fs: 11 })}
-        <g class="a pop box" style="--d:5.4s"><rect x="56" y="386" width="248" height="32" rx="8" fill="var(--red)"/>${T(180, 407, 12, 'EMBRYONIC MEGALOMANIAC', { f: '#fff', w: 800, ls: 1.5 })}</g>
-        <g class="a" style="--d:3.2s"><rect x="40" y="466" width="280" height="12" rx="6" fill="url(#dm-ahg)"/>${T(44, 498, 10, 'HERO', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'start' })}${T(316, 498, 10, 'VILLAIN', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'end' })}</g>`,
+        ${pill(66, 180, 108, 26, 'var(--ink)', 'BYRONIC', { d: 1.0, pop: 1, fs: 11 })}
+        ${pill(278, 204, 148, 26, 'var(--ink)', 'MACHIAVELLIAN', { d: 1.3, pop: 1, fs: 11 })}
+        ${pill(66, 250, 108, 26, 'var(--ink)', 'PARANOID', { d: 1.6, pop: 1, fs: 11 })}
+        ${pill(294, 282, 108, 26, 'var(--ink)', 'RUTHLESS', { d: 1.9, pop: 1, fs: 11 })}
+        ${pill(66, 320, 108, 26, 'var(--ink)', 'FRACTURED', { d: 2.2, pop: 1, fs: 11 })}
+        <g class="a pop box" style="--d:4.6s"><rect x="56" y="386" width="248" height="32" rx="8" fill="var(--red)"/>${T(180, 407, 12, 'EMBRYONIC MEGALOMANIAC', { f: '#fff', w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:2.8s"><rect x="40" y="466" width="280" height="12" rx="6" fill="url(#dm-ahg)"/>${T(44, 498, 10, 'HERO', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'start' })}${T(316, 498, 10, 'VILLAIN', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'end' })}</g>`,
     },
     // 11 — wrap-up
     {
-      dur: 5.2, caps: [{ at: 0, text: 'A thriller where *the crime comes first,*' }, { at: 2.6, text: 'and *the mind is the battlefield.*' }],
+      dur: 4.6, caps: [{ at: 0, text: 'A thriller where *the crime comes first,*' }, { at: 2.6, text: 'and *the mind is the battlefield.*' }],
       svg: `
         ${T(180, 150, 13, 'A MURDER IN THE MIND', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 200, 28, 'THE DEMOLISHED', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
@@ -848,7 +848,7 @@
   const TIGER = [
     // 0 — title card
     {
-      dur: 3.4, cap: 'Alfred Bester’s *Tiger! Tiger!*',
+      dur: 2.2, cap: 'Alfred Bester’s *Tiger! Tiger!*',
       svg: `
         <g class="a pop box" style="--d:.2s">
           <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
@@ -863,7 +863,7 @@
     },
     // 1 — jaunting: hopping across rooftops by thought
     {
-      dur: 6.4, caps: [{ at: 0, text: 'In this future, people can *teleport,*' }, { at: 3.6, text: 'but never across *empty space.*' }],
+      dur: 6.0, caps: [{ at: 0, text: 'In this future, people can *teleport,*' }, { at: 3.6, text: 'but never across *empty space.*' }],
       svg: `
         ${pill(82, 112, 112, 26, 'var(--ink)', 'JAUNTING', { d: .3, pop: 1, fs: 11 })}
         <g class="a" style="--d:.2s"><line x1="20" y1="420" x2="340" y2="420" stroke="var(--ink)" stroke-width="2"/>
@@ -883,7 +883,7 @@
     },
     // 2 — meet Gully Foyle: the nobody
     {
-      dur: 5.2, caps: [{ at: 0, text: 'Meet Gully Foyle: crude, uneducated,' }, { at: 2.6, text: 'a crewman *nobody would miss.*' }],
+      dur: 4.6, caps: [{ at: 0, text: 'Meet Gully Foyle: crude, uneducated,' }, { at: 2.6, text: 'a crewman *nobody would miss.*' }],
       svg: `
         <g class="a pop box" style="--d:.2s"><rect x="50" y="150" width="260" height="190" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M50 164 a14 14 0 0 1 14 -14 H296 a14 14 0 0 1 14 14 V186 H50Z" fill="var(--ink)"/>${T(70, 174, 10, 'SPACE CREW · ID', { f: '#fff', w: 700, ls: 2, a: 'start' })}</g>
         <g class="a" style="--d:.7s"><rect x="68" y="204" width="76" height="92" rx="8" fill="oklch(90% .01 75)" stroke="var(--border)" stroke-width="1.5"/>${person(106, 244, 1.2, 'oklch(62% .02 60)')}</g>
