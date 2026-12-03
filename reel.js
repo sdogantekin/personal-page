@@ -125,40 +125,6 @@
   /* ---- scene helpers ---- */
   const MARS = 'oklch(84% .07 45)';
 
-  // Mars surface city: a big planet arc with a skyline following the curve.
-  function cityscape() {
-    const CX = 180, CY = 580, R = 320;
-    const sy = (x) => CY - Math.sqrt(R * R - (x - CX) ** 2);
-    const blds = [[48, 26], [70, 44], [92, 30], [114, 58], [138, 36], [160, 70], [200, 70], [222, 36], [246, 58], [268, 30], [290, 44], [312, 26]];
-    let out = '';
-    blds.forEach(([x, h], i) => {
-      const base = sy(x);
-      const w = 15;
-      const d = (0.5 + i * 0.1).toFixed(2);
-      let win = '';
-      for (let k = 0; k < Math.floor(h / 12); k++) win += `<rect x="${x - 3.5}" y="${base - h + 8 + k * 11}" width="2.6" height="3.4" fill="#fff6d6"/><rect x="${x + 1.5}" y="${base - h + 8 + k * 11}" width="2.6" height="3.4" fill="#fff6d6"/>`;
-      out += `<g class="bld" style="--d:${d}s"><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h + 3}" rx="2" fill="#e2b24a" stroke="#a97f22"/>${win}${i % 3 === 0 ? `<line x1="${x}" y1="${base - h}" x2="${x}" y2="${base - h - 12}" stroke="#a97f22" stroke-width="1.6"/>` : ''}</g>`;
-    });
-    // glass domes between towers
-    [[104, 12], [180, 17], [256, 12]].forEach(([x, r], i) => {
-      const base = sy(x);
-      out += `<g class="bld" style="--d:${1.5 + i * .15}s"><path d="M${x - r} ${base + 2} A${r} ${r} 0 0 1 ${x + r} ${base + 2} Z" fill="oklch(98% .02 200 / .55)" stroke="#a97f22" stroke-width="1.4"/><circle cx="${x}" cy="${base - r * .35}" r="2.2" fill="#6fae6a"/></g>`;
-    });
-    // trees / parks
-    [60, 128, 150, 210, 232, 300].forEach((x, i) => {
-      const base = sy(x);
-      out += `<circle class="bld" style="--d:${1.7 + i * .06}s" cx="${x}" cy="${base - 3}" r="3.4" fill="#6fae6a"/>`;
-    });
-    return `
-      <rect class="a" x="0" y="0" width="360" height="330" fill="url(#sky)"/>
-      <circle class="a" cx="290" cy="130" r="22" fill="#fbe6a2" style="--d:.2s"/>
-      <circle class="a halo" cx="290" cy="130" r="22" fill="#fbe6a2" style="--d:.2s"/>
-      <circle class="a" cx="${CX}" cy="${CY}" r="${R}" fill="${MARS}" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
-      ${out}
-      <g class="drift" style="--d:0s"><ellipse class="a" cx="90" cy="176" rx="12" ry="4" fill="#fff" stroke="var(--ink-soft)" style="--d:2s"/></g>
-      <g class="drift" style="--d:1.2s"><ellipse class="a" cx="250" cy="214" rx="10" ry="3.4" fill="#fff" stroke="var(--ink-soft)" style="--d:2.2s"/></g>`;
-  }
-
   // wobbly contour lines for the "proving ground" map
   function contours() {
     let out = '';
@@ -334,26 +300,33 @@
         <rect class="grow" x="70" y="452" width="220" height="9" rx="4.5" fill="#4f9a5b" style="--t:2.6s;--d:.9s"/>
         ${T(180, 486, 10, 'TERRAFORMING', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.4s', w: 700 })}`,
     },
-    // 4 — the surface is already full of cities; the Reds are working underneath
+    // 4 — the surface is already inhabited; the Reds work underneath (flat cross-section, same language as the "deep beneath Mars" scene)
     {
       dur: 4.6, caps: [{ at: 0, text: 'Except the surface' }, { at: 1.7, text: 'is *already inhabited.*' }],
       svg: (() => {
-        const person = (x, y, d) => `<g class="a" style="--d:${d}s"><g class="walk" style="--w:${d}s"><g transform="translate(${x} ${y}) scale(1.15)"><circle cy="-6.2" r="3" fill="var(--red)"/><path d="M-3.6 -6.8 A3.6 3.6 0 0 1 3.6 -6.8 Z" fill="var(--gold)" stroke="#a97f22" stroke-width=".6"/><path d="M-4.4 5 V0.6 Q-4.4 -2.4 0 -2.4 Q4.4 -2.4 4.4 0.6 V5 Z" fill="var(--red)"/><path d="M5.2 2.4 L9.2 -5.4 M7.2 -6.2 L11.2 -4.6" stroke="#2a2a32" stroke-width="1.3" stroke-linecap="round" fill="none"/></g></g></g>`;
-        let tunnels = '';
-        [[346, 70, 290], [398, 50, 310]].forEach(([y, x1, x2], r) => {
-          tunnels += `<rect class="a" x="${x1}" y="${y - 15}" width="${x2 - x1}" height="30" rx="15" fill="oklch(96% .01 75)" stroke="var(--ink-soft)" style="--d:${1.9 + r * .2}s"/>`;
-          for (let k = 0; k < 6; k++) tunnels += person(x1 + 26 + k * ((x2 - x1 - 52) / 5), y + 4, 2.3 + r * .2 + k * .12);
-        });
+        const G = 300, TY = 396;
+        // joined skyline: [left, width, height, cap] (cap: 's' setback, 'a' antenna), so it reads as a city, not a bar chart
+        const bl = [[34, 22, 34], [56, 18, 58, 'a'], [74, 26, 42], [100, 20, 76, 's'], [120, 24, 50], [144, 22, 98, 'a'], [166, 26, 84, 's'], [192, 20, 60], [212, 28, 44], [240, 20, 72, 'a'], [260, 24, 48], [284, 18, 64, 's'], [302, 24, 36]];
+        const towers = bl.map(([x, w, h, cap], i) => {
+          let win = '';
+          for (let y = G - h + 9; y < G - 8; y += 11) for (let c = x + 5; c < x + w - 6; c += 7) win += `<rect x="${c}" y="${y}" width="3" height="5" fill="#f6dc94"/>`;
+          const top = cap === 's' ? `<rect x="${x + 4}" y="${G - h - 12}" width="${w - 8}" height="13" fill="#e2b24a" stroke="#a97f22" stroke-width="1.4"/>` : cap === 'a' ? `<line x1="${x + w / 2}" y1="${G - h}" x2="${x + w / 2}" y2="${G - h - 16}" stroke="#a97f22" stroke-width="1.6"/>` : '';
+          return `<g class="bld" style="--d:${(.3 + i * .06).toFixed(2)}s">${top}<rect x="${x}" y="${G - h}" width="${w}" height="${h + 2}" fill="#e2b24a" stroke="#a97f22" stroke-width="1.4"/>${win}</g>`;
+        }).join('');
+        const reds = Array.from({ length: 8 }, (_, k) => `<circle class="a pop box" style="--d:${(2.4 + k * .1).toFixed(1)}s" cx="${76 + k * 29.7}" cy="${TY}" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.5"/>`).join('');
         return `
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(92% .05 80)"/><stop offset="1" stop-color="oklch(95% .02 80 / 0)"/></linearGradient></defs>
-        ${cityscape()}
-        <path class="a" d="M180 268 V400" stroke="var(--ink-soft)" stroke-width="10" stroke-linecap="round" opacity=".5" style="--d:1.8s"/>
-        <path class="a" d="M180 268 V400" stroke="oklch(96% .01 75)" stroke-width="6" stroke-linecap="round" style="--d:1.8s"/>
-        ${tunnels}
-        ${T(180, 446, 9.5, 'REDS WORK BELOW', { f: 'var(--ink)', ls: 2.5, c: 'a', st: '--d:2.8s', w: 700 })}
+        <rect class="a" x="0" y="${G}" width="360" height="${640 - G}" fill="${MARS}" style="--d:.1s"/>
+        ${towers}
+        <line class="a" x1="0" y1="${G}" x2="360" y2="${G}" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
+        ${T(30, G + 20, 10, 'SURFACE', { a: 'start', f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.3s' })}
+        <g class="a pop box" style="--d:1.7s">${T(180, 172, 26, 'INHABITED', { f: '#a97f22', w: 800, ls: 3 })}</g>
+        <path class="draw" style="--len:100;--d:1.9s;--t:.5s" pathLength="100" d="M180 ${G} V${TY}" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="draw" style="--len:100;--d:2.2s;--t:.7s" pathLength="100" d="M180 ${TY} H56 M180 ${TY} H304" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".45"/>
+        ${reds}
+        ${T(180, 440, 10, 'REDS WORK BELOW', { f: 'var(--ink)', ls: 2.5, c: 'a', st: '--d:2.8s', w: 700 })}
         ${T(104, 489, 20, 'PIONEERS', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:3.1s' })}
-        <rect class="strike" x="40" y="480" width="128" height="3" fill="var(--red)" style="animation-delay:4s"/>
-        <g class="a pop box" style="--d:4s">${T(256, 490, 26, 'SLAVES', { f: 'var(--red)', w: 800, ls: 2 })}</g>`;
+        <rect class="strike" x="40" y="480" width="128" height="3" fill="var(--red)" style="animation-delay:3.6s"/>
+        <g class="a pop box" style="--d:3.6s">${T(256, 490, 26, 'SLAVES', { f: 'var(--red)', w: 800, ls: 2 })}</g>`;
       })(),
     },
     // 5 — society split by colour
