@@ -949,3 +949,9 @@ body.lightbox-open { overflow: hidden; }
 .reel .daynight { opacity: 0; }
 .reel .active .daynight { animation: rr-daynight var(--t, 5s) ease-in-out both; animation-delay: var(--d, 0s); }
 @keyframes rr-daynight { 0%, 12% { opacity: 0; } 38%, 62% { opacity: var(--pk, .88); } 88%, 100% { opacity: 0; } }
+
+.book-quote { margin: 8px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); }
+.book-quote p { margin: 0 0 8px; font-size: 17px; line-height: 1.6; font-style: italic; color: var(--fg); }
+.book-quote cite { display: block; font-size: 13px; font-style: normal; letter-spacing: .02em; color: var(--fg-muted); }
+.book-quote cite em { font-style: italic; }
+.book-quote cite::before { content: "— "; }
