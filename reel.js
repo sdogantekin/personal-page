@@ -1085,6 +1085,18 @@
   const starPath = (x, y, r) => `M${x} ${y - r} L${x + r * .28} ${y - r * .28} L${x + r} ${y} L${x + r * .28} ${y + r * .28} L${x} ${y + r} L${x - r * .28} ${y + r * .28} L${x - r} ${y} L${x - r * .28} ${y - r * .28}Z`;
   const waveRows = (rows, color, op) => rows.map(([y, x0, n, d], i) => `<path class="a" style="--d:${d}s" d="M${x0} ${y} ${'q10 -7 20 0 t20 0 '.repeat(n)}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity="${op}"/>`).join('');
   const shade = (x, y, s, dark) => `<g transform="translate(${x} ${y}) scale(${s})"><g style="filter:drop-shadow(0 0 ${dark ? 7 : 4}px ${dark ? 'rgba(111,208,220,.8)' : 'rgba(0,0,0,.5)'})"><g class="drift" style="--d:0s"><g transform="translate(-16 0) scale(1.04 1)" opacity=".26"><circle cy="-30" r="8.5" fill="#06060a"/><path d="M-17 26 L-14 18 L-11 28 L-6 19 L-2 29 L3 19 L8 28 L12 18 L17 26 Q15 -18 0 -20 Q-15 -18 -17 26Z" fill="#06060a"/></g><g transform="translate(-7 0)" opacity=".45"><circle cy="-30" r="8.5" fill="#06060a"/><path d="M-17 26 L-14 18 L-11 28 L-6 19 L-2 29 L3 19 L8 28 L12 18 L17 26 Q15 -18 0 -20 Q-15 -18 -17 26Z" fill="#06060a"/></g><g opacity=".92"><circle cy="-30" r="8.5" fill="#06060a"/><path d="M-17 26 L-14 18 L-11 28 L-6 19 L-2 29 L3 19 L8 28 L12 18 L17 26 Q15 -18 0 -20 Q-15 -18 -17 26Z" fill="#06060a"/></g></g></g></g>`;
+  // map pieces shared by the islands map (scene 2) and the voyage to Roke (scene 4)
+  // organic coastline: 12 control points on a wobbly ellipse, smoothed with quadratic midpoints
+  const esBlob = (rx, ry, seed, k = 1) => {
+    const p = Array.from({ length: 12 }, (_, n) => { const a = n * Math.PI / 6, r = k * (1 + .17 * Math.sin(n * 1.9 + seed) + .1 * Math.cos(n * 3.1 + seed * 2)); return [rx * r * Math.cos(a), ry * r * Math.sin(a)]; });
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${mid(p[11], p[0]).map((v) => v.toFixed(1)).join(' ')}`;
+    p.forEach((pt, n) => { const m = mid(pt, p[(n + 1) % 12]); d += ` Q${pt[0].toFixed(1)} ${pt[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; });
+    return d + 'Z';
+  };
+  const esPeaks = (list) => list.map(([x, y, w, h]) => `<path d="M${x - w} ${y} L${x} ${y - h} L${x + w} ${y}Z" fill="oklch(62% .04 190)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x - w * .32} ${y - h * .68} L${x} ${y - h} L${x + w * .32} ${y - h * .68} L${x + w * .1} ${y - h * .76} L${x - w * .08} ${y - h * .64}Z" fill="#fff" stroke="var(--ink)" stroke-width=".9" stroke-linejoin="round"/>`).join('');
+  const esTrees = (list) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="oklch(52% .09 150)" stroke="var(--ink)" stroke-width="1"/>`).join('');
+  const esIsland = (x, y, rx, ry, rot, seed, det) => `<g transform="translate(${x} ${y})"><g transform="rotate(${rot})"><path d="${esBlob(rx, ry, seed, 1.16)}" fill="#efe3c0" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="${esBlob(rx, ry, seed)}" fill="oklch(76% .09 150)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/></g>${det}</g>`;
   const EARTHSEA = [
     // 0 — hook
     {
@@ -1114,16 +1126,7 @@
     {
       dur: 4.8, caps: [{ at: 0, text: 'In Earthsea, a world of islands,' }, { at: 2.4, text: 'magic runs on *true names.*' }],
       svg: (() => {
-        // organic coastline: 12 control points on a wobbly ellipse, smoothed with quadratic midpoints
-        const blob = (rx, ry, seed, k = 1) => {
-          const p = Array.from({ length: 12 }, (_, n) => { const a = n * Math.PI / 6, r = k * (1 + .17 * Math.sin(n * 1.9 + seed) + .1 * Math.cos(n * 3.1 + seed * 2)); return [rx * r * Math.cos(a), ry * r * Math.sin(a)]; });
-          const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-          let d = `M${mid(p[11], p[0]).map((v) => v.toFixed(1)).join(' ')}`;
-          p.forEach((pt, n) => { const m = mid(pt, p[(n + 1) % 12]); d += ` Q${pt[0].toFixed(1)} ${pt[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; });
-          return d + 'Z';
-        };
-        const peaks = (list) => list.map(([x, y, w, h]) => `<path d="M${x - w} ${y} L${x} ${y - h} L${x + w} ${y}Z" fill="oklch(62% .04 190)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x - w * .32} ${y - h * .68} L${x} ${y - h} L${x + w * .32} ${y - h * .68} L${x + w * .1} ${y - h * .76} L${x - w * .08} ${y - h * .64}Z" fill="#fff" stroke="var(--ink)" stroke-width=".9" stroke-linejoin="round"/>`).join('');
-        const trees = (list) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="oklch(52% .09 150)" stroke="var(--ink)" stroke-width="1"/>`).join('');
+        const blob = esBlob, peaks = esPeaks, trees = esTrees;
         const houses = (list) => list.map(([x, y]) => `<rect x="${x}" y="${y}" width="9" height="8" fill="#f1e8d6" stroke="var(--ink)" stroke-width="1"/><polygon points="${x - 1.5},${y} ${x + 4.5},${y - 6} ${x + 10.5},${y}" fill="oklch(58% .12 40)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/>`).join('');
         // [x, y, rx, ry, rot, seed, label, details]
         const isl = [
@@ -1154,44 +1157,26 @@
         <g class="a" style="--d:1.6s">${wiz(262, 410, 1.5, 'oklch(44% .03 250)')}</g>
         <g class="a pop box" style="--d:2.4s">${T(180, 516, 32, 'RARE POWER', { f: ESD, w: 800, ls: 3 })}</g>`,
     },
-    // 4 — Roke: the school for wizards, and a rival's taunt
+    // 4 — Roke: he sails from Gont to the wizard school (same map language as scene 2)
     {
       dur: 4.4, cap: 'He sails to the wizard school on *Roke* to learn magic.',
       svg: (() => {
-        const SKIN = '#e0b48a';
-        const win = (x, y, w = 9, h = 15, d = 1.4) => `<g class="a glow" style="--d:${d}s"><path d="M${x} ${y + h} V${y + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 V${y + h}Z" fill="#ffd98a" stroke="var(--ink)" stroke-width="1"/></g>`;
-        const roof = (x1, x2, yb, ya) => `<polygon points="${x1},${yb} ${(x1 + x2) / 2},${ya} ${x2},${yb}" fill="${ES}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>`;
-        const tree = (x, y, r, d) => `<g class="a" style="--d:${d}s"><rect x="${x - 2.5}" y="${y}" width="5" height="${r * .8}" fill="#5b4632"/><circle cx="${x}" cy="${y - 2}" r="${r}" fill="oklch(48% .09 150)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${x - r * .35}" cy="${y - r * .3}" r="${r * .45}" fill="oklch(58% .1 150)"/></g>`;
-        const mage = (x, y, s, cloak, trim, hair, d, face) => `<g class="a" style="--d:${d}s"><ellipse cx="${x}" cy="${y + 2}" rx="${22 * s}" ry="${5 * s}" fill="#000" opacity=".16"/><g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L-10 -48 Q0 -56 10 -48 L14 0Z" fill="${cloak}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3 -50 L-1 0 M3 -50 L1 0" stroke="${trim}" stroke-width="2" fill="none"/><circle cy="-60" r="8.5" fill="${SKIN}" stroke="var(--ink)" stroke-width="1.2"/><path d="M-9 -62 Q-8 -72 1 -71 Q10 -70 9 -62 Q4 -66 -2 -65 Q-6 -65 -9 -62Z" fill="${hair}"/>${face}</g></g>`;
+        const [P0, P1, P2] = [[134, 246], [184, 300], [130, 352]], route = `M${P0} Q${P1} ${P2}`;
+        const dots = Array.from({ length: 7 }, (_, k) => { const t = (k + .5) / 7, [x, y] = [0, 1].map((i) => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]); return `<circle class="a" style="--d:${(1.0 + k * .22).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${ESD}"/>`; }).join('');
+        const boat = `<g transform="scale(.5) translate(-61 -412)"><path d="M30 392 H92 L80 412 H42Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><line x1="62" y1="392" x2="62" y2="334" stroke="var(--ink)" stroke-width="3"/><path d="M64 338 L92 388 H64Z" fill="#fff" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="48" cy="382" r="6" fill="${ES}"/></g>`;
+        const tower = `<rect x="-17" y="-74" width="34" height="80" fill="#f1e8d6" stroke="var(--ink)" stroke-width="1.8"/><polygon points="-23,-74 0,-112 23,-74" fill="${ES}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 6 V-8 a7 7 0 0 1 14 0 V6Z" fill="var(--ink)"/>`;
+        const wins = [[-8, -58], [3, -58], [-8, -36], [3, -36]].map(([x, y], k) => `<g class="a glow" style="--d:${(2.7 + k * .1).toFixed(1)}s"><rect x="${x}" y="${y}" width="5" height="9" rx="2.5" fill="#ffd98a" stroke="var(--ink)" stroke-width=".9"/></g>`).join('');
         return `
-        <defs>
-          <linearGradient id="esr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d3ec"/><stop offset=".6" stop-color="#f6e2d0"/><stop offset="1" stop-color="#fbe9c4"/></linearGradient>
-          <linearGradient id="esr-stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dfd2"/><stop offset="1" stop-color="#c3baa9"/></linearGradient>
-          <linearGradient id="esr-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfbc"/><stop offset="1" stop-color="#bfb39b"/></linearGradient>
-        </defs>
-        <rect width="360" height="640" fill="url(#esr-sky)"/>
         ${T(180, 112, 44, 'ROKE', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
-        ${T(180, 138, 12, 'SCHOOL OF WIZARDS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.5s' })}
-        ${[[50, 200], [310, 190], [90, 250], [270, 238]].map(([x, y], i) => `<circle class="a glow" style="--d:${.5 + i * .2}s" cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}
-        <g class="a" style="--d:.4s"><path d="M0 440 Q90 420 180 432 T360 428 V470 H0Z" fill="oklch(70% .06 160)" stroke="var(--ink)" stroke-width="1.5"/></g>
-        ${tree(34, 408, 24, .6)}${tree(70, 420, 18, .7)}${tree(318, 410, 24, .6)}${tree(286, 424, 17, .7)}
-        <g class="a pop box" style="--d:.6s">
-          <rect x="52" y="338" width="94" height="108" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(44, 154, 338, 292)}
-          <rect x="214" y="320" width="94" height="126" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(206, 316, 320, 266)}
-          <rect x="145" y="234" width="70" height="212" fill="url(#esr-stone)" stroke="var(--ink)" stroke-width="1.8"/>${roof(135, 225, 234, 168)}
-          <rect x="136" y="228" width="88" height="10" fill="#b5ab99" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M145 446 L120 446 L132 380 L145 380Z M215 446 L240 446 L228 380 L215 380Z" fill="#c9c0af" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M180 168 V150" stroke="var(--ink)" stroke-width="2"/><path d="M180 150 L196 156 L180 162Z" fill="var(--red)"/>
-        </g>
-        <path class="a" style="--d:.9s" d="M150 262 H210 M150 296 H210 M150 330 H210 M150 364 H210" stroke="#a89e8b" stroke-width="1.2" fill="none"/>
-        ${win(172, 246, 16, 26, 1.2)}${win(163, 302, 9, 16, 1.4)}${win(188, 302, 9, 16, 1.5)}${win(163, 346, 9, 16, 1.6)}${win(188, 346, 9, 16, 1.7)}
-        ${win(66, 358, 9, 16, 1.5)}${win(94, 358, 9, 16, 1.6)}${win(122, 358, 9, 16, 1.7)}${win(70, 400, 9, 16, 1.8)}
-        ${win(226, 342, 9, 16, 1.5)}${win(254, 342, 9, 16, 1.6)}${win(282, 342, 9, 16, 1.7)}${win(240, 390, 9, 16, 1.8)}${win(268, 390, 9, 16, 1.9)}
-        <g class="a" style="--d:1.4s"><path d="M162 446 V408 a18 18 0 0 1 36 0 V446Z" fill="#3a2e24" stroke="var(--ink)" stroke-width="1.6"/><path d="M162 446 h36 M158 452 h44 M154 458 h52" stroke="var(--ink)" stroke-width="1.4"/></g>
-        <g class="a glow" style="--d:2s"><path d="${starPath(180, 190, 8)}" fill="#ffd98a"/></g>
-        <g class="a" style="--d:.5s"><g class="drift" style="--d:0s"><path d="M80 214 q6 -8 12 0 q6 -8 12 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M268 190 q5 -7 10 0 q5 -7 10 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></g></g>
-        <rect y="464" width="360" height="176" fill="url(#esr-ground)"/>
-        <path class="a" style="--d:.9s" d="M0 464 H360 M0 500 H360 M0 546 H360 M0 600 H360 M180 464 L40 640 M180 464 L320 640" stroke="#a89e8b" stroke-width="1.2" fill="none" opacity=".7"/>`;
+        ${T(180, 140, 12, 'SCHOOL OF WIZARDS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.5s' })}
+        ${waveRows([[196, 220, 3, .2], [322, 16, 3, .3], [330, 252, 3, .35], [494, 30, 5, .4], [516, 190, 4, .45]], ESD, .45)}
+        <g class="a pop box" style="--d:.4s">${esIsland(84, 232, 44, 26, -12, 1, esPeaks([[-14, 6, 12, 21], [6, 8, 16, 30], [22, 4, 10, 16]]) + esTrees([[-26, 10, 3.5], [28, 12, 3.5]]))}${T(84, 290, 12, 'GONT', { f: 'var(--ink-soft)', w: 800, ls: 2.5 })}</g>
+        <g class="a pop box" style="--d:.7s">${esIsland(192, 418, 112, 58, 4, 4, esTrees([[-76, 6, 7], [-58, 22, 5.5], [70, 10, 7], [54, 26, 5.5], [-38, 34, 4.5], [36, 36, 4.5]]))}</g>
+        <g class="a pop box" style="--d:1.0s"><g transform="translate(192 418)">${tower}</g></g>
+        ${wins.replace(/x="(-?\d+)"/g, (m, v) => `x="${192 + +v}"`).replace(/y="(-?\d+)"/g, (m, v) => `y="${418 + +v}"`)}
+        <g class="a glow" style="--d:3.0s"><path d="${starPath(192, 272, 9)}" fill="${ES}"/></g>
+        ${dots}
+        <g class="sunpath" style="offset-path:path('${route}');--t:1.7s;--d:.9s;animation-timing-function:ease-out"><g class="a" style="--d:.8s">${boat}</g></g>`;
       })(),
     },
     // 5 — the rival, and the wounded pride
