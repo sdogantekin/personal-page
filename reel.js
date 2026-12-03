@@ -2542,6 +2542,217 @@
     },
   ];
 
+  /* ---------- The Dispossessed (Ursula K. Le Guin, 1974) ---------- */
+  // palette: Anarres = dusty ochre (AN/ANL/AND), Urras = deep green (UR/URL/URD) with gold for its money
+  const AN = '#c48a46', ANL = '#e8c48c', AND = '#7d5320', UR = '#3f8a6a', URL = '#8fc9a8', URD = '#22533f', DS_GOLD = '#d9a441';
+  // the wall: a low stone wall seen from the side, bottom edge at y (one helper, same everywhere)
+  const dsWall = (x0, x1, y, h = 30, fill = '#b3a58c') => {
+    const rows = 2, rh = h / rows;
+    const joints = Array.from({ length: rows }, (_, r) => {
+      const yy = y - h + r * rh, off = r % 2 ? 11 : 0, xs = [];
+      for (let x = x0 + 22 - off; x < x1 - 4; x += 22) xs.push(`M${x} ${yy} V${yy + rh}`);
+      return xs.join(' ') + (r ? ` M${x0} ${yy} H${x1}` : '');
+    }).join(' ');
+    return `<rect x="${x0}" y="${y - h}" width="${x1 - x0}" height="${h}" fill="${fill}" stroke="var(--ink)" stroke-width="1.8"/><path d="${joints}" stroke="var(--ink)" stroke-width="1" opacity=".55" fill="none"/><rect x="${x0}" y="${y - h}" width="${x1 - x0}" height="4" fill="#fff" opacity=".25"/>`;
+  };
+  // the two worlds as flat discs (Urras green with a soft highlight, Anarres ochre, drier)
+  const dsUrras = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${UR}"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .45}" fill="#fff" opacity=".14"/><path d="M${x - r * .7} ${y + r * .1} q${r * .3} ${-r * .25} ${r * .6} 0 t${r * .5} ${r * .1}" fill="none" stroke="${URL}" stroke-width="${(r * .08).toFixed(1)}" stroke-linecap="round" opacity=".7"/>`;
+  const dsAnarres = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${AN}"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .4}" fill="#fff" opacity=".14"/><circle cx="${x + r * .3}" cy="${y + r * .25}" r="${r * .16}" fill="${AND}" opacity=".5"/>`;
+  // a stack of n coins, bottom at y (Urras money)
+  // the ship: the same flat freighter as Status Civilization, with an Anarres-ochre stern band; nose points right, origin mid-hull
+  const dsShip = (s) => spaceship(0, 0, s, { hull: '#e8e1d0', accent: AN, glow: '#ffb347' });
+  // a gold bar seen from the front (trapezoid, narrower top, a bright top edge), bottom-left at (x, y)
+  const dsBar = (x, y, w = 18, h = 10) => `<path d="M${x} ${y} H${x + w} L${x + w - 3} ${y - h} H${x + 3} Z" fill="${DS_GOLD}" stroke="${AND}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x + 4} ${y - h + 2} H${x + w - 4}" stroke="#fff3c4" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>`;
+  // a pyramid of gold bars centred on cx, base on y, rows rising one by one
+  const dsBars = (cx, y, rows, d, w = 18, h = 10) => Array.from({ length: rows }, (_, r) => { const n = rows - r, x0 = cx - n * w / 2; return `<g class="bld" style="--d:${(d + r * .18).toFixed(2)}s">${Array.from({ length: n }, (_, k) => dsBar(x0 + k * w, y - r * h, w, h)).join('')}</g>`; }).join('');
+
+  const DISPOSSESSED = [
+    // 0 — hook (Serkan's): one world has everything, the other chose to own nothing; what waits for the first to cross the wall?
+    {
+      dur: 5.4, dark: true, caps: [{ at: 0, text: 'One world has everything, the other *owns nothing.*' }, { at: 2.8, text: '*What waits for the first to cross the wall?*' }],
+      svg: `
+        ${T(180, 130, 16, 'TWO NEIGHBOURING WORLDS.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        ${T(180, 162, 16, 'ONE HAS EVERYTHING.', { f: URL, w: 800, ls: 1.5, c: 'a', st: '--d:.9s' })}
+        ${T(180, 194, 16, 'ONE CHOSE TO OWN NOTHING.', { f: ANL, w: 800, ls: 1.5, c: 'a', st: '--d:1.6s' })}
+        ${T(180, 262, 17, 'WHAT WAITS FOR THE FIRST', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:2.8s' })}
+        <g class="a pop box" style="--d:3.2s">${T(180, 298, 22, 'TO CROSS THE WALL?', { f: ANL, w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:.9s">${dsUrras(92, 440, 44)}</g>
+        <g class="a" style="--d:1.6s">${dsAnarres(276, 448, 28)}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Ursula K. Le Guin’s *The Dispossessed.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#2a2620"/>
+          ${T(180, 192, 10, 'THE', { f: ANL, w: 800, ls: 4 })}
+          ${T(180, 214, 17, 'DISPOSSESSED', { f: '#fff', w: 800, ls: 1.5 })}
+          ${dsUrras(146, 280, 26)}${dsAnarres(220, 284, 15)}
+          ${dsWall(110, 250, 336, 16, '#8c8170')}
+          ${T(180, 354, 8, 'URSULA K. LE GUIN', { f: ANL, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — twin worlds: each is the other's moon (orbit diagram)
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Two worlds, *Urras* and *Anarres,*' }, { at: 2.2, text: 'each circling the other *like a moon.*' }],
+      svg: `
+        ${T(180, 112, 12, 'TAU CETI', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 34, 'TWIN WORLDS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${ubDots('ds-m2', 'M82 320 A98 40 0 1 1 278 320 A98 40 0 1 1 82 320', .6, 1.4, '#7d868f', 2)}
+        <g class="a pop box" style="--d:.5s">${dsUrras(82, 320, 40)}</g>
+        <g class="a pop box" style="--d:.9s">${dsAnarres(278, 320, 26)}</g>
+        ${T(82, 388, 11, 'URRAS', { f: URL, w: 800, ls: 3, c: 'a', st: '--d:1.0s' })}
+        ${T(278, 374, 11, 'ANARRES', { f: ANL, w: 800, ls: 3, c: 'a', st: '--d:1.2s' })}
+        ${pill(180, 470, 0, 0, '#4a525b', 'EACH IS THE OTHER’S MOON', { d: 2.4, pop: 1 })}`,
+    },
+    // 3 — Urras: rich, green, run by money and states (one tall stack of coins, everyone else almost nothing)
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Urras is green and rich,' }, { at: 2.2, text: 'run by *money* and *states.*' }],
+      svg: `
+        ${T(180, 112, 12, 'URRAS', { f: URD, w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'PROPERTY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.2s" d="M0 452 Q90 404 180 420 T360 410 V452 Z" fill="${URL}" opacity=".45"/>
+        <path class="a" style="--d:.3s" d="M24 452 H336" stroke="var(--ink)" stroke-width="1.8"/>
+        ${[[36, 1], [80, 0], [276, 1], [322, 0]].map(([x, n], i) => `<g class="a" style="--d:${(.5 + i * .1).toFixed(2)}s"><g transform="translate(${x} 452)">${fig(2, 'var(--ink-soft)')}</g></g>${n ? dsBars(x + 22, 452, 1, 1.2 + i * .1) : ''}`).join('')}
+        <g class="a" style="--d:.6s"><g transform="translate(118 452)">${fig(2, URD)}</g></g>
+        ${dsBars(192, 452, 5, 1.4, 24, 13)}
+        ${pill(180, 500, 0, 0, URD, 'PROPERTY · PROFIT · STATES', { d: 2.4, pop: 1 })}`,
+    },
+    // 4 — Anarres: no money, no government; "mine" struck through, "ours" in its place
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'On barren Anarres, anarchists live' }, { at: 2.3, text: 'with *no money, no government, no “mine”.*' }],
+      svg: `
+        ${T(180, 112, 11, 'ANARRES: NO MONEY, NO GOVERNMENT', { f: AND, w: 800, ls: 2, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.4s">${T(180, 206, 56, 'MINE', { f: 'var(--ink)', w: 800, ls: 6 })}</g>
+        <line class="strike" style="animation-delay:2.4s" x1="96" y1="188" x2="264" y2="188" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:2.8s">${T(180, 280, 56, 'OURS', { f: AND, w: 800, ls: 6 })}</g>
+        <path class="a" style="--d:.2s" d="M0 452 Q120 432 220 440 T360 436 V470 H0 Z" fill="${ANL}" opacity=".55"/>
+        <path class="a" style="--d:.3s" d="M24 452 H336" stroke="var(--ink)" stroke-width="1.8"/>
+        ${[50, 102, 154, 206, 258, 310].map((x, i) => `<g class="a" style="--d:${(.6 + i * .1).toFixed(2)}s"><g transform="translate(${x} 452)">${fig(2, AND)}</g></g>`).join('')}
+`,
+    },
+    // 5 — the wall: one wall rings the spaceport, the only gate between the worlds
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'One wall rings the *spaceport:*' }, { at: 2.2, text: 'the *only gate* between the worlds.' }],
+      svg: `
+        ${T(180, 112, 12, 'THERE WAS A WALL.', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 162, 38, 'THE ONLY GATE', { f: AND, w: 800, ls: 2 })}</g>
+        <path class="a" style="--d:.2s" d="M0 440 H360 V470 H0 Z" fill="${ANL}" opacity=".5"/>
+        <g class="a" style="--d:.5s">
+          <path d="M186 412 H300" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <g fill="none" stroke="#6f6a60" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M264 412 V296 M282 412 V296 M264 296 H282"/>
+            <path d="M264 412 ${Array.from({ length: 6 }, (_, k) => `L${k % 2 ? 264 : 282} ${(392 - k * 19.3).toFixed(1)}`).join(' ')}"/>
+            <path d="M273 296 V280"/>
+          </g>
+          <path d="M264 330 H238 M264 372 H238" stroke="#6f6a60" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(222 352) rotate(-90)">${dsShip(.55)}</g>
+          ${T(240, 266, 10, 'SPACEPORT', { f: 'var(--ink)', w: 800, ls: 2 })}
+        </g>
+        <g class="a" style="--d:1.0s">${dsWall(140, 340, 440, 34)}</g>
+        <g class="a" style="--d:.7s"><g transform="translate(70 440)">${fig(2.2, AND)}</g>${T(70, 466, 10, 'ANARRES', { f: AND, w: 800, ls: 2 })}</g>
+        <path d="M24 440 H336" stroke="var(--ink)" stroke-width="1.8"/>`,
+    },
+    // 6 — Shevek's theory of time: sequence (an arrow) + simultaneity (a circle) = one coil
+    {
+      dur: 4.4, caps: [{ at: 0, text: '*Shevek,* a brilliant physicist,' }, { at: 2.0, text: 'is chasing *a theory of time.*' }],
+      svg: (() => {
+        const coil = Array.from({ length: 121 }, (_, k) => { const t = k / 120, a = t * Math.PI * 2 * 5; return `${(66 + 228 * t - 12 * Math.sin(a)).toFixed(1)} ${(420 - 20 * Math.cos(a) + 20).toFixed(1)}`; });
+        return `
+        ${T(180, 112, 12, 'SHEVEK, PHYSICIST', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 154, 24, 'A THEORY OF TIME', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.5s"><path d="M44 270 H150" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M140 262 L152 270 L140 278" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${T(98, 316, 10, 'SEQUENCE', { f: 'var(--ink-soft)', w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.8s">${T(180, 278, 22, '+', { f: 'var(--ink-soft)', w: 800 })}</g>
+        <g class="a" style="--d:1.0s"><circle cx="262" cy="270" r="26" fill="none" stroke="var(--ink)" stroke-width="2.4"/>${T(262, 316, 10, 'SIMULTANEITY', { f: 'var(--ink-soft)', w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:1.6s">${T(180, 368, 22, '=', { f: 'var(--ink-soft)', w: 800 })}</g>
+        <path class="draw" pathLength="100" style="--len:100;--d:2.0s;--t:1.2s" d="M${coil.join(' L')}" fill="none" stroke="${AN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${T(180, 486, 10, 'GENERAL TEMPORAL THEORY', { f: AND, w: 800, ls: 2, c: 'a', st: '--d:3.0s' })}`;
+      })(),
+    },
+    // 7 — even a free society builds walls: envy, habit, fear of the new (dashed walls close in around him)
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'But even a free society builds *walls:*' }, { at: 2.0, text: 'envy, habit, *fear of the new.*' }],
+      svg: `
+        ${T(180, 112, 12, 'EVEN ON ANARRES', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 164, 44, 'WALLS', { f: 'var(--ink)', w: 800, ls: 6 })}</g>
+        <path class="a" style="--d:.2s" d="M40 460 H320" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:.5s"><g transform="translate(180 460)">${fig(3, AND)}</g></g>
+        ${[['M96 460 V330', 106, 316, 'ENVY', 2.0], ['M124 288 H236', 180, 274, 'HABIT', 2.4], ['M264 460 V330', 254, 316, 'FEAR', 2.8]].map(([d, lx, ly, w, t]) => `<g class="a" style="--d:${t}s"><path d="${d}" stroke="${AN}" stroke-width="12" stroke-dasharray="14 5" opacity=".75"/>${T(lx, ly, 11, w, { f: AND, w: 800, ls: 3 })}</g>`).join('')}`,
+    },
+    // 8 — the invitation from Urras
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Then Urras *invites him*' }, { at: 2.0, text: 'to finish his work *there.*' }],
+      svg: `
+        ${T(180, 112, 12, 'FROM URRAS', { f: URD, w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:2.0s">${T(180, 160, 34, 'INVITATION', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        <g class="a" style="--d:.3s"><rect x="90" y="300" width="180" height="120" rx="6" fill="#efe6cf" stroke="var(--ink)" stroke-width="2"/></g>
+        <g class="squad" style="--tx:0px;--ty:-62px;animation-delay:1.0s;animation-duration:.9s;animation-timing-function:cubic-bezier(.3,.6,.4,1)"><g class="a" style="--d:.5s">
+          <rect x="106" y="290" width="148" height="110" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/>
+          ${T(180, 316, 9, 'UNIVERSITY OF IEU EUN', { f: URD, w: 800, ls: 1.5 })}
+          <path d="M122 332 H238 M122 346 H226 M122 360 H232" stroke="var(--ink-soft)" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </g></g>
+        <g class="a" style="--d:.3s"><path d="M90 340 L180 384 L270 340 V420 H90 Z" fill="#e6dbbf" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="180" cy="384" r="10" fill="${UR}" stroke="var(--ink)" stroke-width="1.4"/></g>
+        ${T(180, 452, 10, 'TO: SHEVEK, ANARRES', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}`,
+    },
+    // 9 — the crossing: the first from Anarres to go to Urras since the Settlement
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'He becomes the first from Anarres' }, { at: 2.0, text: 'to cross *since the Settlement.*' }],
+      svg: (() => {
+        const arc = 'M108 414 C126 346 172 302 226 290';
+        return `
+        ${T(180, 112, 12, 'THE CROSSING', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${[[40, 230], [320, 400], [70, 320], [210, 470], [306, 160], [140, 200], [334, 300]].map(([x, y], i) => `<circle class="a" style="--d:${(i * .08).toFixed(2)}s" cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".6"/>`).join('')}
+        <g class="a" style="--d:.3s">${dsAnarres(86, 436, 28)}${T(86, 484, 10, 'ANARRES', { f: ANL, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.4s">${dsUrras(282, 250, 46)}${T(282, 318, 10, 'URRAS', { f: URL, w: 800, ls: 2 })}</g>
+        ${ubDots('ds-m9', arc, .8, 1.6, ANL, 2.6)}
+        <g class="sunpath" style="offset-path:path('${arc}');offset-rotate:auto;--t:1.6s;--d:.8s"><g class="a" style="--d:.7s">${dsShip(.2)}</g></g>
+        <g class="a pop box" style="--d:2.2s">${T(180, 170, 34, 'FIRST TO', { f: '#fff', w: 800, ls: 3 })}${T(180, 208, 34, 'CROSS', { f: ANL, w: 800, ls: 4 })}</g>`;
+      })(),
+    },
+    // 10 — Urras dazzles him with plenty, until he sees who pays for it (shop window; poor figures in the shadow below)
+    {
+      dur: 4.8, caps: [{ at: 0, text: 'Urras dazzles him with *plenty,*' }, { at: 2.4, text: 'until he sees *who pays for it.*' }],
+      svg: `
+        ${T(180, 112, 12, 'URRAS', { f: URD, w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 36, 'PLENTY', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.4s">
+          <rect x="60" y="186" width="240" height="150" rx="4" fill="#fbf6e8" stroke="${DS_GOLD}" stroke-width="5"/>
+          <path d="M70 290 H290" stroke="var(--ink-soft)" stroke-width="1.4"/>
+          ${[[92, 'rect', UR], [130, 'bottle', DS_GOLD], [170, 'rect', '#c8556a'], [212, 'bottle', URL], [252, 'rect', DS_GOLD]].map(([x, k, c]) => k === 'rect' ? `<rect x="${x - 14}" y="252" width="28" height="38" rx="3" fill="${c}" stroke="var(--ink)" stroke-width="1.4"/>` : `<path d="M${x - 5} 236 H${x + 5} V246 Q${x + 12} 252 ${x + 12} 262 V290 H${x - 12} V262 Q${x - 12} 252 ${x - 5} 246 Z" fill="${c}" stroke="var(--ink)" stroke-width="1.4"/>`).join('')}
+          ${[[86, 210], [150, 204], [236, 214], [280, 206]].map(([x, y]) => `<circle class="glow" cx="${x}" cy="${y}" r="2.4" fill="${DS_GOLD}"/>`).join('')}
+          ${T(180, 322, 10, 'EVERYTHING FOR SALE', { f: URD, w: 800, ls: 2 })}
+        </g>
+        <path class="a" style="--d:.3s" d="M24 360 H336" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:2.4s"><rect x="24" y="372" width="312" height="92" rx="4" fill="var(--ink)" opacity=".14"/></g>
+        ${[66, 112, 160, 206, 254, 298].map((x, i) => `<g class="a" style="--d:${(2.5 + i * .1).toFixed(2)}s"><g transform="translate(${x} 452)">${fig(1.6, 'oklch(55% .01 75)')}</g></g>`).join('')}
+        ${T(180, 490, 10, 'OUT OF SIGHT', { f: 'var(--ink-soft)', w: 800, ls: 3, c: 'a', st: '--d:3.2s' })}`,
+    },
+    // 11 — open question: two worlds; which one is the utopia?
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Two worlds.' }, { at: 1.9, text: '*Which one is the utopia?*' }],
+      svg: `
+        ${T(180, 170, 24, 'TWO WORLDS.', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 250, 22, 'WHICH ONE IS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:1.9s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 302, 42, 'THE UTOPIA?', { f: ANL, w: 800, ls: 3 })}</g>
+        <g class="a" style="--d:.5s">${dsUrras(118, 430, 40)}</g>
+        <g class="a" style="--d:.7s">${dsAnarres(250, 436, 26)}</g>`,
+    },
+    // 12 — wrap-up and closing question (Serkan's)
+    {
+      dur: 4.6, cap: 'An *ambiguous utopia* about freedom and walls.',
+      svg: `
+        ${T(180, 140, 13, 'AN AMBIGUOUS UTOPIA', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 168, 14, 'THE', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.15s' })}
+        ${T(180, 204, 32, 'DISPOSSESSED', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 230, 12, 'URSULA K. LE GUIN · 1974', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 318, 20, 'IS TRUE FREEDOM', { f: AND, w: 800, ls: 1.5, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 348, 20, 'TEARING DOWN WALLS,', { f: AND, w: 800, ls: 1.5, c: 'a', st: '--d:1.6s' })}
+        ${T(180, 392, 22, 'OR NEVER BUILDING', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.2s' })}
+        <g class="a pop box" style="--d:2.6s">${T(180, 428, 28, 'NEW ONES?', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -2651,7 +2862,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
