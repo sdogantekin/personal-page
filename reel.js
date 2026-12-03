@@ -758,7 +758,7 @@
         <circle class="a" cx="258" cy="258" r="60" fill="#fff" stroke="var(--ink)" stroke-width="2.4" style="--d:.7s"/>
         <circle class="a" cx="276" cy="334" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
         <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
-        <g class="a pop box" style="--d:1.5s">${pistol(228, 267.5, .85)}
+        <g class="a pop box" style="--d:1.5s">${pistol(234, 265.6, .65)}
           <polygon class="glow" points="262,254 265,260 272,260 267,264 269,270 262,266 255,270 257,264 252,260 259,260" fill="var(--red)"/>
           <path d="M274 262 H284" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
           ${person(298, 257, .8, 'var(--ink)')}
