@@ -677,36 +677,46 @@
     {
       dur: 5.4, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
       svg: `
-        <g class="a" style="--d:.2s">${person(62, 408, 1.8, VIO)}</g>
-        ${waves(112, 380, 3, 16, 20, .9)}
-        <g class="a" style="--d:.5s">${person(280, 408, 1.8)}</g>
-        <circle class="a" cx="266" cy="268" r="62" fill="#fff" stroke="var(--ink)" stroke-width="2.4" style="--d:.7s"/>
-        <circle class="a" cx="274" cy="344" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
-        <circle class="a" cx="280" cy="360" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
-        <g class="a pop box" style="--d:1.5s">${pistol(262, 268, 1.55)}</g>
-        <circle class="halo" style="animation-delay:1.6s" cx="266" cy="268" r="62" fill="none" stroke="${VIO}" stroke-width="3"/>
+        <g class="a" style="--d:.1s">${[[20, 120], [70, 170], [120, 100], [170, 150], [220, 124], [270, 176], [312, 110]].map(([x, h]) => `<rect x="${x}" y="${436 - h}" width="44" height="${h}" fill="oklch(84% .012 75)" stroke="oklch(66% .012 75)"/>`).join('')}<line x1="0" y1="436" x2="360" y2="436" stroke="var(--ink)" stroke-width="2"/></g>
+        <g class="a" style="--d:.2s">${person(62, 406, 1.25, VIO)}</g>
+        ${waves(104, 392, 3, 14, 16, .9)}
+        <g class="a" style="--d:.5s">${person(286, 406, 1.25)}</g>
+        <circle class="a" cx="258" cy="258" r="60" fill="#fff" stroke="var(--ink)" stroke-width="2.4" style="--d:.7s"/>
+        <circle class="a" cx="276" cy="334" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
+        <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
+        <g class="a pop box" style="--d:1.5s">${pistol(254, 258, 1.5)}</g>
+        <circle class="halo" style="animation-delay:1.6s" cx="258" cy="258" r="60" fill="none" stroke="${VIO}" stroke-width="3"/>
         ${pill(180, 482, 176, 26, 'var(--red)', 'PLAN DETECTED', { d: 2.3, pop: 1, fs: 11 })}`,
     },
-    // 3 — demolition: memories are wiped one by one
+    // 3 — demolition: a mind (a head built of blocks) crumbles, then is rebuilt calm
     {
-      dur: 5.2, caps: [{ at: 0, text: 'The punishment is *Demolition:*' }, { at: 2.4, text: 'your mind, wiped clean.' }],
+      dur: 6.4, caps: [{ at: 0, text: 'The punishment is *Demolition:*' }, { at: 2.9, text: 'a mind torn down and rebuilt.' }],
       svg: (() => {
-        const icons = [
-          [148, 204, `<path d="M0 8 C-14 -2 -10 -14 0 -6 C10 -14 14 -2 0 8Z" fill="var(--red)"/>`],
-          [180, 204, `<polygon points="0,-11 3.2,-3.4 11,-3.4 4.8,1.6 7,9.4 0,4.8 -7,9.4 -4.8,1.6 -11,-3.4 -3.2,-3.4" fill="#e2b24a"/>`],
-          [212, 204, `<path d="M-10 0 L0 -10 L10 0 V10 H-10Z" fill="oklch(58% .05 60)"/><rect x="-3" y="2" width="6" height="8" fill="#fff"/>`],
-          [148, 256, `<ellipse cx="-3" cy="6" rx="5.4" ry="4" fill="${VIO}" transform="rotate(-20 -3 6)"/><path d="M1.6 5 V-10 q8 2 7 9" fill="none" stroke="${VIO}" stroke-width="2.2"/>`],
-          [180, 256, `<circle r="5.5" fill="#f1b83f"/><path d="M0 -12 V-8 M0 8 V12 M-12 0 H-8 M8 0 H12 M-8.5 -8.5 l3 3 M5.5 5.5 l3 3 M8.5 -8.5 l-3 3 M-5.5 5.5 l-3 3" stroke="#f1b83f" stroke-width="2" stroke-linecap="round"/>`],
-          [212, 256, `<rect x="-9" y="-8" width="18" height="16" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.8"/><path d="M-5 4 L-1 -1 L2 2 L5 -3" fill="none" stroke="#4f9a5b" stroke-width="2"/>`],
-        ];
+        const S = 20, cells = [];
+        for (let y = 130; y < 450; y += S) for (let x = 60; x < 300; x += S) {
+          const cx = x + S / 2, cy = y + S / 2;
+          const head = ((cx - 180) / 72) ** 2 + ((cy - 235) / 88) ** 2 <= 1;
+          const neck = Math.abs(cx - 180) <= 22 && cy > 300 && cy < 350;
+          const body = ((cx - 180) / 118) ** 2 + ((cy - 440) / 100) ** 2 <= 1 && cy >= 345 && cy < 450;
+          if (head || neck || body) cells.push([x, y, cx, cy]);
+        }
+        const rnd = (i) => { const v = Math.sin(i * 91.7) * 10000; return v - Math.floor(v); };
+        let old = '', neu = '';
+        cells.forEach(([x, y], i) => {
+          const r = rnd(i), r2 = rnd(i + 500);
+          const tone = ['oklch(62% .19 28)', 'oklch(68% .17 40)', 'oklch(56% .18 25)', 'oklch(74% .13 55)'][i % 4];
+          const appear = (0.2 + (y - 130) / 320 * .5).toFixed(2);
+          const fall = (1.7 + r * .9).toFixed(2), dy = Math.round(150 + r2 * 180), dx = Math.round((r - .5) * 90);
+          old += `<g class="bld" style="--d:${appear}s"><g class="squad" style="--tx:${dx}px;--ty:${dy}px;animation-delay:${fall}s;animation-duration:1.5s;animation-timing-function:cubic-bezier(.5,0,.9,.6)"><g class="fadeTo" style="animation-duration:.5s;animation-delay:${(+fall + 1).toFixed(2)}s"><rect x="${x + 1}" y="${y + 1}" width="${S - 2}" height="${S - 2}" rx="2" fill="${tone}"/></g></g></g>`;
+          const nd = (3.7 + (450 - y) / 320 * .9 + r * .15).toFixed(2);
+          const nt = ['oklch(72% .13 285)', 'oklch(78% .11 285)', 'oklch(66% .15 285)'][i % 3];
+          neu += `<g class="a pop box" style="--d:${nd}s"><rect x="${x + 1}" y="${y + 1}" width="${S - 2}" height="${S - 2}" rx="2" fill="${nt}"/></g>`;
+        });
         return `
-        <g class="a" style="--d:.2s">
-          <path d="M96 450 Q96 346 180 334 Q264 346 264 450Z" fill="oklch(90% .01 75)" stroke="var(--ink)" stroke-width="2.4"/>
-          <ellipse cx="180" cy="236" rx="66" ry="80" fill="oklch(96% .008 75)" stroke="var(--ink)" stroke-width="2.4"/>
-        </g>
-        ${icons.map(([x, y, g], k) => `<g class="a" style="--d:${.5 + k * .1}s"><g class="fadeTo" style="animation-duration:.5s;animation-delay:${(1.45 + (x - 148) / 64 * .38 + (y > 230 ? .05 : 0)).toFixed(2)}s"><g transform="translate(${x} ${y}) scale(1.25)">${g}</g></g></g>`).join('')}
-        <line class="scan" x1="100" y1="150" x2="100" y2="350" stroke="${VIO}" stroke-width="3.4" stroke-linecap="round" style="animation-duration:2s;animation-delay:1.25s"/>
-        ${pill(180, 112, 156, 28, 'var(--red)', 'DEMOLITION', { d: .5, pop: 1, fs: 12 })}`;
+        ${old}
+        ${neu}
+        ${pill(180, 96, 140, 28, 'var(--red)', 'DEMOLITION', { d: .5, pop: 1, fs: 11 })}
+        ${pill(180, 484, 130, 26, VIO, 'REBUILT', { d: 4.7, pop: 1, fs: 11 })}`;
       })(),
     },
     // 4 — Reich's company is failing; the rival is winning
@@ -720,75 +730,73 @@
         ${pill(262, 160, 140, 26, VIO, 'D’COURTNEY', { d: 1.1, pop: 1, fs: 11 })}
         <g class="a pop box" style="--d:3s"><circle cx="316" cy="388" r="7" fill="var(--red)" stroke="#fff" stroke-width="2"/></g>`,
     },
-    // 4b — an anti-hero story
-    {
-      dur: 6.4, caps: [{ at: 0, text: 'This is an *anti-hero* story,' }, { at: 3.2, text: 'and its hero is *the murderer.*' }],
-      svg: `
-        ${pill(180, 112, 150, 28, 'var(--ink)', 'ANTI-HERO', { d: .2, pop: 1, fs: 12 })}
-        <g class="a" style="--d:.4s">${person(180, 336, 3.4, 'var(--red)')}</g>
-        <g class="climb" style="--dy:150px;animation-delay:1.7s"><g class="fadeTo" style="animation-duration:.7s;animation-delay:3.7s"><g class="a" style="--d:.9s"><ellipse cx="180" cy="236" rx="34" ry="9" fill="none" stroke="#e2b24a" stroke-width="4.5"/></g></g></g>
-        ${pill(78, 300, 112, 26, 'oklch(55% .01 75)', 'PARANOID', { d: 1.1, pop: 1, fs: 11 })}
-        ${pill(286, 352, 124, 26, 'oklch(55% .01 75)', 'IMPETUOUS', { d: 1.5, pop: 1, fs: 11 })}
-        ${pill(180, 470, 128, 26, 'var(--red)', 'MURDERER', { d: 2, pop: 1, fs: 11 })}`,
-    },
-    // 5 — the man with no face (dark)
-    {
-      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Reich is haunted by dreams' }, { at: 2.1, text: 'of a *man with no face.*' }],
-      svg: `
-        <circle class="halo" cx="180" cy="236" r="84" fill="none" stroke="${VIO}" stroke-width="2"/>
-        <g class="a" style="--d:.3s">
-          <ellipse cx="180" cy="236" rx="68" ry="86" fill="oklch(94% .008 75)" stroke="oklch(100% 0 0 / .6)" stroke-width="2"/>
-          <path d="M60 470 Q60 340 180 322 Q300 340 300 470Z" fill="oklch(20% .02 280)" stroke="oklch(80% .02 280 / .5)" stroke-width="1.6"/>
-        </g>
-        <path class="a" d="M70 120 Q180 90 290 120 M50 160 Q180 118 310 160" fill="none" stroke="${VIO}" stroke-width="1.6" stroke-opacity=".5" style="--d:.9s"/>`,
-    },
     // 6 — the jingle shields his mind
     {
       dur: 5.6, caps: [{ at: 0, text: 'To fool the telepaths, he hides his thoughts' }, { at: 3, text: 'behind *a catchy jingle.*' }],
       svg: (() => {
         const note = (x, y, k) => `<g class="a pop box" style="--d:${1.4 + k * .16}s"><g class="glow" style="animation-delay:${k * .2}s"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-3" cy="6" rx="6.2" ry="4.4" fill="${VIO}" transform="rotate(-22 -3 6)"/><path d="M2.4 5 V-13 q9 2 8 11" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-linecap="round"/></g></g></g>`;
         return `
-        <g class="a" style="--d:.2s">${person(52, 372, 1.7, VIO)}</g>
+        <g class="a" style="--d:.2s">${person(52, 372, 1.3, VIO)}</g>
         ${waves(92, 346, 3, 17, 20, .8)}
         <circle class="a" cx="244" cy="348" r="86" fill="${VIO}" fill-opacity=".1" stroke="${VIO}" stroke-width="2.6" style="--d:1.2s"/>
         <circle class="halo" style="animation-delay:1.6s" cx="244" cy="348" r="86" fill="none" stroke="${VIO}" stroke-width="2.6"/>
-        <g class="a" style="--d:.5s">${person(244, 372, 2.1)}</g>
+        <g class="a" style="--d:.5s">${person(244, 366, 1.6)}</g>
         ${Array.from({ length: 6 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 3 + Math.PI / 6; return note(244 + 86 * Math.cos(a) - 3, 348 + 86 * Math.sin(a), k); }).join('')}
         <path class="a" d="M150 332 l-8 -6 M150 346 l-10 0 M150 360 l-8 6" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round" style="--d:2s"/>
         ${pill(180, 476, 170, 26, VIO, 'MIND BLOCKED', { d: 2.4, pop: 1, fs: 11 })}`;
       })(),
     },
-    // 7 — the crime in the dark (dark)
+    // 7 — the party: an elegant gala, lights on, then lights out
     {
-      dur: 4.8, dark: true, caps: [{ at: 0, text: 'At a party, in the dark,' }, { at: 2.2, text: 'he commits *the perfect crime.*' }],
-      svg: `
-        ${[[60, 200], [110, 260], [70, 330], [150, 380], [240, 360], [290, 300], [300, 220], [230, 190], [130, 190], [180, 440], [92, 420], [270, 420]].map(([x, y], i) => `<circle class="a glow" style="--d:${.3 + i * .1}s" cx="${x}" cy="${y}" r="5" fill="oklch(92% .02 85)"/>`).join('')}
-        <g class="a pop box" style="--d:2s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 26 : 62; return `${(180 + r * Math.cos(a)).toFixed(1)},${(290 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g>
-        ${pill(180, 112, 140, 26, 'oklch(30% .02 280)', 'LIGHTS OUT', { d: .3, pop: 1, fs: 11, tf: '#fff' })}`,
+      dur: 5.8, caps: [{ at: 0, text: 'At a glittering gala, the lights go out,' }, { at: 2.9, text: 'and he commits *the perfect crime.*' }],
+      svg: (() => {
+        const outfits = ['#1f2a44', '#7a1f3d', '#24473a', '#2b2b33', '#5a2e6b', '#1f2a44', '#7a1f3d', '#24473a', '#2b2b33'];
+        const guests = outfits.map((c, k) => {
+          const x = 36 + k * 36, y = 398 + (k % 2) * 4, tall = k % 2 ? 1.0 : 1.1;
+          return `<g class="a" style="--d:${.5 + k * .08}s">${person(x, y, tall, c)}<g transform="translate(${x + 13} ${y - 2})"><path d="M-3 -7 h6 l-1 6 q-2 2 -4 0z" fill="oklch(90% .06 85)" stroke="var(--ink)" stroke-width=".8"/><line y1="-1" y2="5" stroke="var(--ink)" stroke-width=".8"/></g></g>`;
+        }).join('');
+        const arms = [-120, -70, -30, 30, 70, 120].map((dx, k) => `<path d="M180 150 Q${180 + dx * .6} ${176} ${180 + dx} ${166}" fill="none" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle class="glow" style="animation-delay:${k * .2}s" cx="${180 + dx}" cy="160" r="6" fill="#ffe7a3"/>`).join('');
+        return `
+        <rect class="a" x="0" y="110" width="360" height="330" fill="oklch(30% .06 20)" style="--d:.1s"/>
+        <g class="a" style="--d:.2s">${[40, 150, 210, 320].map((x) => `<rect x="${x - 18}" y="200" width="36" height="170" rx="18" fill="oklch(40% .08 250)" stroke="#c9a24a" stroke-width="2.4"/>`).join('')}</g>
+        <rect class="a" x="0" y="400" width="360" height="76" fill="oklch(24% .03 50)" style="--d:.1s"/>
+        <g class="a" style="--d:.3s"><circle cx="180" cy="168" r="66" fill="#ffe7a3" fill-opacity=".22"/><line x1="180" y1="110" x2="180" y2="150" stroke="#c9a24a" stroke-width="3"/><circle cx="180" cy="152" r="8" fill="#c9a24a"/>${arms}</g>
+        ${guests}
+        <g class="a" style="--d:.9s"><rect x="140" y="414" width="80" height="12" rx="3" fill="oklch(50% .08 60)"/><rect x="150" y="426" width="6" height="30" fill="oklch(50% .08 60)"/><rect x="204" y="426" width="6" height="30" fill="oklch(50% .08 60)"/></g>
+        <rect class="lightsout" style="--t:5.8s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/>
+        <g class="a" style="--d:3.2s">${[[60, 330], [100, 370], [150, 340], [210, 330], [250, 372], [300, 340], [90, 300], [270, 300]].map(([x, y], i) => `<circle class="glow" style="animation-delay:${i * .15}s" cx="${x}" cy="${y}" r="3" fill="oklch(92% .02 85)"/>`).join('')}</g>
+        <g class="a pop box" style="--d:3.9s"><g class="fadeTo" style="animation-duration:.5s;animation-delay:4.5s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 24 : 58; return `${(180 + r * Math.cos(a)).toFixed(1)},${(300 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g></g>
+        ${pill(180, 112, 150, 26, 'oklch(30% .02 280)', 'LIGHTS OUT', { d: 2.6, pop: 1, fs: 11, tf: '#fff' })}`;
+      })(),
     },
-    // 8 — Powell, the telepath cop
+    // 8 — Powell reads Reich across an interrogation table
     {
       dur: 5.2, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 3, text: 'knows exactly who did it.' }],
       svg: `
-        <g class="a" style="--d:.2s">${person(88, 352, 2.2, VIO)}</g>
-        <g class="a" style="--d:.5s">${person(272, 352, 2.2, 'var(--red)')}</g>
-        ${waves(132, 336, 3, 16, 18, 1)}
-        <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:1s" d="M186 336 H234" fill="none" stroke="${VIO}" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>
-        ${pill(88, 450, 124, 26, VIO, 'POWELL', { d: .8, pop: 1, fs: 11 })}
-        ${pill(272, 450, 116, 26, 'var(--red)', 'REICH', { d: 1.1, pop: 1, fs: 11 })}`,
+        <line class="a" x1="180" y1="100" x2="180" y2="170" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
+        <path class="a" d="M156 170 H204 L216 180 H144Z" fill="#46505a" stroke="var(--ink)" stroke-width="1.6" style="--d:.1s"/>
+        <polygon class="a" points="150,180 210,180 290,400 70,400" fill="#f6d98a" fill-opacity=".28" style="--d:.5s"/>
+        <g class="a" style="--d:.3s">${person(96, 360, 1.3, VIO)}</g>
+        <g class="a" style="--d:.5s">${person(264, 360, 1.3, 'var(--red)')}</g>
+        <g class="a" style="--d:.2s"><rect x="50" y="388" width="260" height="14" rx="3" fill="oklch(56% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><rect x="66" y="402" width="8" height="48" fill="oklch(56% .05 60)"/><rect x="286" y="402" width="8" height="48" fill="oklch(56% .05 60)"/></g>
+        ${waves(130, 336, 3, 14, 16, 1)}
+        <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:1s" d="M178 336 H234" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+        ${pill(96, 440, 118, 26, VIO, 'POWELL', { d: .8, pop: 1, fs: 11 })}
+        ${pill(264, 440, 110, 26, 'var(--red)', 'REICH', { d: 1.1, pop: 1, fs: 11 })}`,
     },
-    // 9 — telepathic evidence isn't admissible
+    // 9 — telepathic evidence is rejected in court
     {
-      dur: 5.4, caps: [{ at: 0, text: 'But telepathic proof' }, { at: 1.8, text: '*isn’t admissible* in court.' }],
+      dur: 5.6, caps: [{ at: 0, text: 'But a mind-read is not proof:' }, { at: 2.2, text: 'telepathic evidence is *inadmissible* in court.' }],
       svg: `
-        <g class="a" style="--d:.2s"><path d="M180 170 V420 M130 420 H230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M70 214 H290" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="170" r="7" fill="var(--ink)"/></g>
-        <g class="a" style="--d:.5s">
-          <path d="M70 214 L40 290 H100Z" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M290 214 L260 290 H320Z" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
-          <path d="M28 290 Q70 322 112 290" fill="oklch(90% .01 75)" stroke="var(--ink)" stroke-width="2.4"/><path d="M248 290 Q290 322 332 290" fill="oklch(90% .01 75)" stroke="var(--ink)" stroke-width="2.4"/>
+        <g class="a" style="--d:.2s"><rect x="30" y="410" width="300" height="60" rx="6" fill="oklch(48% .05 60)" stroke="var(--ink)" stroke-width="2"/><rect x="22" y="398" width="316" height="16" rx="4" fill="oklch(40% .05 60)" stroke="var(--ink)" stroke-width="2"/></g>
+        <g class="a pop box" style="--d:.5s">
+          <rect x="84" y="130" width="192" height="250" rx="6" fill="#fbf8f1" stroke="var(--ink)" stroke-width="2"/>
+          ${T(180, 160, 9.5, 'TELEPATHIC EVIDENCE', { f: 'var(--ink-soft)', ls: 2, w: 700 })}
+          <circle cx="132" cy="214" r="8" fill="${VIO}"/><path d="M148 198 Q166 214 148 230 M160 188 Q186 214 160 240" fill="none" stroke="${VIO}" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="116" y="258" width="128" height="8" rx="4" fill="oklch(78% .012 75)"/><rect x="116" y="276" width="104" height="8" rx="4" fill="oklch(86% .012 75)"/><rect x="116" y="294" width="120" height="8" rx="4" fill="oklch(78% .012 75)"/>
         </g>
-        <g class="a pop box" style="--d:.9s"><circle cx="58" cy="268" r="5.5" fill="${VIO}"/><path d="M69 258 Q80 268 69 278 M78 250 Q96 268 78 286" fill="none" stroke="${VIO}" stroke-width="2.8" stroke-linecap="round"/></g>
-        <g class="a pop box" style="--d:1.2s"><rect x="268" y="250" width="44" height="36" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M276 262 H304 M276 272 H298" stroke="var(--ink-soft)" stroke-width="2"/></g>
-        <g class="a pop box" style="--d:2.2s"><g transform="rotate(-10 180 360)"><rect x="82" y="334" width="196" height="50" rx="6" fill="none" stroke="var(--red)" stroke-width="4"/>${T(180, 369, 22, 'INADMISSIBLE', { f: 'var(--red)', w: 800, ls: 2 })}</g></g>`,
+        <g class="a pop box" style="--d:2.4s"><g transform="rotate(-12 180 330)"><rect x="94" y="304" width="172" height="48" rx="6" fill="none" stroke="var(--red)" stroke-width="4"/>${T(180, 337, 20, 'INADMISSIBLE', { f: 'var(--red)', w: 800, ls: 2 })}</g></g>
+        <g class="shake" style="animation-delay:2.4s"><g transform="translate(298 392) rotate(-24)"><rect x="-5" y="-4" width="9" height="72" rx="3" fill="oklch(42% .06 60)" transform="translate(0 -62)"/><rect x="-24" y="-8" width="48" height="18" rx="3" fill="oklch(36% .06 60)" stroke="var(--ink)" stroke-width="1.6" transform="translate(0 -66)"/></g></g>`,
     },
     // 10 — the race
     {
@@ -804,9 +812,24 @@
         ${pill(70, 470, 100, 24, 'var(--red)', 'REICH', { d: 1.2, pop: 1, fs: 10 })}
         ${pill(70, 140, 112, 24, VIO, 'POWELL', { d: 1.4, pop: 1, fs: 10 })}`,
     },
+    // 10b — the anti-hero, as Powell reads him
+    {
+      dur: 8, caps: [{ at: 0, text: 'The story follows the killer,' }, { at: 2.6, text: 'a Byronic, Machiavellian *anti-hero.*' }, { at: 5.2, text: 'Powell’s reading: *an embryonic megalomaniac.*' }],
+      svg: `
+        <defs><linearGradient id="dm-ahg" x1="0" x2="1"><stop offset="0" stop-color="${VIO}"/><stop offset=".5" stop-color="#8a8a93"/><stop offset="1" stop-color="#1c1c22"/></linearGradient></defs>
+        <polygon class="a" points="150,120 210,120 270,372 90,372" fill="#ffe7a3" fill-opacity=".35" style="--d:.2s"/><ellipse class="a" cx="180" cy="374" rx="84" ry="9" fill="var(--ink)" fill-opacity=".18" style="--d:.3s"/>
+        <g class="a" style="--d:.5s">${person(180, 310, 2.4, 'var(--red)')}</g>
+        ${pill(66, 180, 108, 26, 'var(--ink)', 'BYRONIC', { d: 1.2, pop: 1, fs: 11 })}
+        ${pill(278, 204, 148, 26, 'var(--ink)', 'MACHIAVELLIAN', { d: 1.6, pop: 1, fs: 11 })}
+        ${pill(66, 250, 108, 26, 'var(--ink)', 'PARANOID', { d: 2, pop: 1, fs: 11 })}
+        ${pill(294, 282, 108, 26, 'var(--ink)', 'RUTHLESS', { d: 2.4, pop: 1, fs: 11 })}
+        ${pill(66, 320, 108, 26, 'var(--ink)', 'FRACTURED', { d: 2.8, pop: 1, fs: 11 })}
+        <g class="a pop box" style="--d:5.4s"><rect x="56" y="386" width="248" height="32" rx="8" fill="var(--red)"/>${T(180, 407, 12, 'EMBRYONIC MEGALOMANIAC', { f: '#fff', w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:3.2s"><rect x="40" y="466" width="280" height="12" rx="6" fill="url(#dm-ahg)"/>${T(44, 498, 10, 'HERO', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'start' })}${T(316, 498, 10, 'VILLAIN', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'end' })}</g>`,
+    },
     // 11 — wrap-up
     {
-      dur: 4.8, cap: 'A thriller where *the crime comes first.*',
+      dur: 5.2, caps: [{ at: 0, text: 'A thriller where *the crime comes first,*' }, { at: 2.6, text: 'and *the mind is the battlefield.*' }],
       svg: `
         ${T(180, 150, 13, 'A MURDER IN THE MIND', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 200, 28, 'THE DEMOLISHED', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}

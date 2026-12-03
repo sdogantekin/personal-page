@@ -955,3 +955,10 @@ body.lightbox-open { overflow: hidden; }
 .book-quote cite { display: block; font-size: 13px; font-style: normal; letter-spacing: .02em; color: var(--fg-muted); }
 .book-quote cite em { font-style: italic; }
 .book-quote cite::before { content: "— "; }
+
+.reel .swing { transform-box: view-box; transform-origin: 190px 120px; transform: rotate(28deg); }
+.reel .active .swing { animation: rr-swing 2.6s .9s ease-in-out both; }
+@keyframes rr-swing { 0% { transform: rotate(28deg); } 35% { transform: rotate(-58deg); } 60% { transform: rotate(-32deg); } 100% { transform: rotate(-3deg); } }
+.reel .lightsout { opacity: 0; }
+.reel .active .lightsout { animation: rr-lightsout var(--t, 5.8s) linear both; animation-delay: var(--d, 0s); }
+@keyframes rr-lightsout { 0%, 36% { opacity: 0; } 41%, 100% { opacity: .95; } }
