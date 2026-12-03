@@ -1564,6 +1564,258 @@
     },
   ];
 
+  // ---------------------------------------------------------------------------------------------------------------
+  // Rendezvous with Rama — amber (Rama itself) on deep space. Calm hard-SF mood; the reel stops before the ending.
+  // ---------------------------------------------------------------------------------------------------------------
+  const RA = '#f2b552', RAL = '#ffd88a', RAD = '#b8741a';
+  // Rama seen from the side: a long ribbed cylinder with an end cap (axis horizontal)
+  const ramaSide = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="rm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8581"/><stop offset=".28" stop-color="#3e4f4d"/><stop offset=".7" stop-color="#26322f"/><stop offset="1" stop-color="#151d1c"/></linearGradient><linearGradient id="rm-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".4"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-100 -26 H100 V26 H-100 A9 26 0 0 1 -100 -26Z" fill="${o.fill || 'url(#rm-body)'}" stroke="${o.stroke || '#10171a'}" stroke-width="1.8" stroke-linejoin="round"/><rect x="-96" y="-21" width="190" height="6" rx="3" fill="url(#rm-glint)"/><ellipse cx="100" cy="0" rx="9" ry="26" fill="${o.cap || '#0f1717'}" stroke="${o.stroke || '#10171a'}" stroke-width="1.8"/><ellipse cx="100" cy="0" rx="4.5" ry="14" fill="none" stroke="#6b8581" stroke-width="1" opacity=".7"/><circle cx="100" cy="0" r="1.8" fill="#9fb9b4"/></g>`;
+  // a flat, diagram-style ship (nose to the right), sized ~84 px wide at s=1
+  const rship = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="glow" d="M-30 -3 L-42 0 L-30 3Z" fill="${RAL}"/><g fill="#2b2f33"><rect x="-21" y="-27" width="18" height="19" rx="1.5"/><rect x="-21" y="8" width="18" height="19" rx="1.5"/></g><path d="M-12 -21 V-8 M-12 8 V21 M-21 -17.5 H-3 M-21 17.5 H-3" stroke="#6b8581" stroke-width="1"/><rect x="-14" y="-8" width="4" height="16" fill="#2b2f33"/><path d="M-30 -6 H18 Q28 -6 28 0 Q28 6 18 6 H-30Z" fill="#ece8e0" stroke="#2b2f33" stroke-width="1.6" stroke-linejoin="round"/><rect x="2" y="-6" width="6" height="12" fill="${RAD}"/></g>`;
+  // a full-body pictogram, feet at (0,0), head pointing to -y
+  const fig = (s, c = '#fff') => `<g transform="scale(${s})" fill="${c}" stroke="${c}" stroke-linecap="round"><path d="M-2.2 -1 V-10 M2.2 -1 V-10" stroke-width="3" fill="none"/><path d="M-4.6 -19 L-6 -10 M4.6 -19 L6 -10" stroke-width="2.2" fill="none"/><rect x="-4" y="-21" width="8" height="12" rx="2.5" stroke="none"/><circle cy="-25.5" r="3.9" stroke="none"/></g>`;
+  const RAMA = [
+    // 0 — hook
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'A giant, silent *cylinder* enters our solar system.' }, { at: 2.4, text: 'Where do we *even begin?*' }],
+      svg: `
+        ${[[50, 120], [300, 100], [320, 330], [60, 340], [250, 80], [150, 300]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        <g class="squad" style="--tx:270px;--ty:0px;animation-delay:.3s;animation-duration:3.6s;animation-timing-function:ease-out"><g class="a" style="--d:.2s">${ramaSide(-90, 480, .9, { stroke: RAL })}</g></g>
+        ${T(180, 130, 28, 'A GIANT, SILENT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.6s">${T(180, 176, 42, 'CYLINDER', { f: RA, w: 800, ls: 3 })}</g>
+        ${T(180, 216, 22, 'ENTERS OUR', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:1.0s' })}
+        ${T(180, 248, 26, 'SOLAR SYSTEM.', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 336, 26, 'WHERE DO WE', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:2.5s' })}
+        <g class="a pop box" style="--d:3.0s">${T(180, 382, 36, 'EVEN BEGIN?', { f: RAL, w: 800, ls: 2 })}</g>`,
+    },
+    // 1 — title card
+    {
+      dur: 2.2, cap: 'Arthur C. Clarke’s *Rendezvous with Rama.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="102" y="150" width="156" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="113" y="161" width="134" height="204" rx="3" fill="#17141f"/>
+          ${[[126, 176], [236, 175], [128, 304], [238, 300], [190, 318], [172, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}
+          ${ramaSide(180, 262, .55, { stroke: RAL })}
+          ${T(180, 200, 9, 'RENDEZVOUS WITH', { f: RAL, ls: 3 })}
+          ${T(180, 232, 24, 'RAMA', { f: '#fff', w: 800, ls: 4 })}
+          ${T(180, 340, 8, 'ARTHUR C. CLARKE', { f: RAL, ls: 3 })}
+        </g>`,
+    },
+    // 2 — Spaceguard: after a deadly meteor strike, a tracking net watches the sky
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'After a deadly *meteor strike,* Earth builds' }, { at: 2.2, text: '*Spaceguard,* to track every object in the sky.' }],
+      svg: (() => {
+        const CX = 180, CY = 360, R = 124;
+        const at = (deg, r) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
+        // corner-bracket tracking box
+        const box = (x, y, k, c, w) => `<path d="M${x - k} ${y - k + 4} V${y - k} H${x - k + 4} M${x + k - 4} ${y - k} H${x + k} V${y - k + 4} M${x + k} ${y + k - 4} V${y + k} H${x + k - 4} M${x - k + 4} ${y + k} H${x - k} V${y + k - 4}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+        const known = [[20, 92], [75, 54], [130, 100], [200, 70], [250, 40], [310, 104]];
+        const ticks = Array.from({ length: 24 }, (_, k) => { const [x1, y1] = at(k * 15, R), [x2, y2] = at(k * 15, R - (k % 2 ? 5 : 10)); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
+        const [e0x, e0y] = at(-34, R), [nx, ny] = at(-136, 104);
+        return `
+        ${T(180, 130, 12, 'AFTER THE 2077 IMPACT', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 176, 36, 'SPACEGUARD', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.4s">
+          <circle cx="${CX}" cy="${CY}" r="${R}" fill="#fff" fill-opacity=".3" stroke="var(--ink)" stroke-width="2"/>
+          <g fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="2 4">${[93, 62, 31].map((r) => `<circle cx="${CX}" cy="${CY}" r="${r}"/>`).join('')}</g>
+          <g stroke="var(--ink-soft)" stroke-width=".8" opacity=".7"><line x1="${CX - R}" y1="${CY}" x2="${CX + R}" y2="${CY}"/><line x1="${CX}" y1="${CY - R}" x2="${CX}" y2="${CY + R}"/></g>
+          <g stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round">${ticks}</g>
+        </g>
+        <g class="a" style="--d:.7s"><g class="orb2" style="--s:2.4s;transform-box:view-box;transform-origin:${CX}px ${CY}px">
+          <circle cx="${CX}" cy="${CY}" r="${R}" fill="none"/>
+          <path d="M${CX} ${CY} L${CX + R} ${CY} A${R} ${R} 0 0 0 ${e0x.toFixed(1)} ${e0y.toFixed(1)}Z" fill="var(--ink)" opacity=".1"/>
+          <line x1="${CX}" y1="${CY}" x2="${CX + R}" y2="${CY}" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+        </g></g>
+        <g class="a" style="--d:.5s"><circle cx="${CX}" cy="${CY}" r="10" fill="#3f7f8c"/><circle cx="${CX - 3}" cy="${CY - 3}" r="3.5" fill="#fff" opacity=".35"/></g>
+        <g class="a" style="--d:.5s"><text x="${CX}" y="${CY + 27}" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="2" fill="var(--ink)" style="paint-order:stroke;stroke:#e9e6e1;stroke-width:4px;stroke-linejoin:round">EARTH</text></g>
+        ${known.map(([deg, r], i) => { const [x, y] = at(deg, r), d = (1.0 + i * .22).toFixed(2); return `<g class="a pop box" style="--d:${d}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--ink)"/>${box(x, y, 9, 'var(--ink-soft)', 1.4)}</g>`; }).join('')}
+        <g class="a pop box" style="--d:3.0s"><circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="4.5" fill="${RAD}"/>${box(nx, ny, 12, RAD, 2.2)}</g>
+        <g class="a" style="--d:3.0s"><circle class="halo" style="animation-delay:3.1s" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="8" fill="none" stroke="${RAD}" stroke-width="2"/></g>
+        ${pill(nx, ny - 32, 0, 0, RAD, 'NEW OBJECT', { d: 3.2, pop: 1 })}`;
+      })(),
+    },
+    // 3 — discovery: 2130, a 50 km spinning cylinder
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'In 2130, it appears: a cylinder' }, { at: 2.2, text: '*50 km long,* spinning in silence.' }],
+      svg: `
+        ${T(180, 150, 13, 'IN THE YEAR', { f: 'var(--ink-soft)', ls: 4, w: 700, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 214, 58, '2130', { f: 'var(--ink)', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.8s">${ramaSide(180, 316, 1.4)}</g>
+        
+        <path class="draw" pathLength="100" style="--len:100;--d:1.4s;--t:.9s" d="M40 384 H320 M40 374 V394 M320 374 V394" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+        ${pill(180, 384, 0, 0, RAD, '50 KM', { d: 2.0, pop: 1 })}
+        <path class="draw" pathLength="100" style="--len:100;--d:1.6s;--t:.7s" d="M338 280 V352 M330 280 H346 M330 352 H346" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        ${T(336, 268, 11, '20 KM', { f: 'var(--ink-soft)', w: 800, ls: 1, c: 'a', st: '--d:2.2s' })}
+        <g class="a pop box" style="--d:2.8s">${T(180, 470, 24, 'A SPINNING WORLD', { f: RAD, w: 800, ls: 3 })}</g>`,
+    },
+    // 4 — the name: Greek and Roman names ran out
+    {
+      dur: 4.2, cap: 'Out of Greek and Roman names, astronomers call it *Rama.*',
+      svg: `
+        ${[['JUPITER', 180], ['APOLLO', 226], ['HERMES', 272]].map(([n, y], i) => `${T(180, y, 32, n, { f: 'var(--ink-soft)', w: 800, ls: 5, c: 'a', st: `--d:${(.2 + i * .2).toFixed(1)}s` })}<line class="strike" style="animation-delay:${(.9 + i * .35).toFixed(2)}s" x1="76" y1="${y - 11}" x2="284" y2="${y - 11}" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>`).join('')}
+        <g class="a pop box" style="--d:2.3s">${T(180, 408, 72, 'RAMA', { f: RAD, w: 800, ls: 4 })}</g>
+        ${T(180, 444, 12, 'A NAME FROM HINDU EPICS', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:2.9s' })}`,
+    },
+    // 5 — Endeavour flies out from Earth's orbit to cross Rama's path toward the Sun
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Only one ship is close enough:' }, { at: 2.0, text: '*Endeavour* flies out to cross Rama’s path.' }],
+      svg: (() => {
+        const SX = 170, SY = 400;
+        const ramaIn = 'M350 120 C310 170 281.5 215 263.3 257.5';
+        const ramaOut = 'M263.3 257.5 C245 300 237 340 238 380 C240 450 280 520 340 580';
+        const ship = 'M85 340 C108 262 186 230 247 251';
+        const ticks = Array.from({ length: 36 }, (_, k) => { const a = k * 10 * Math.PI / 180, r1 = 150, r2 = k % 3 ? 146 : 141; return `<line x1="${(SX + r1 * Math.cos(a)).toFixed(1)}" y1="${(SY + r1 * Math.sin(a)).toFixed(1)}" x2="${(SX + r2 * Math.cos(a)).toFixed(1)}" y2="${(SY + r2 * Math.sin(a)).toFixed(1)}"/>`; }).join('');
+        return `
+        ${T(180, 130, 36, 'ENDEAVOUR', { f: RAD, w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 158, 12, 'THE ONLY SHIP CLOSE ENOUGH', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.2s">
+          <circle cx="${SX}" cy="${SY}" r="150" fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="2 4"/>
+          <g stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" opacity=".6">${ticks}</g>
+          <circle cx="${SX}" cy="${SY}" r="62" fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="2 4"/>
+          <circle cx="${SX}" cy="${SY}" r="104" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+          <circle cx="${SX}" cy="${SY}" r="16" fill="#ffb347" opacity=".25"/><circle cx="${SX}" cy="${SY}" r="9" fill="#ffb347"/>
+          <circle cx="85" cy="340" r="7" fill="#3f7f8c"/>
+        </g>
+        ${T(SX, SY + 30, 9, 'SUN', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+        ${T(85, 362, 9, 'EARTH', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.3s"><path d="${ramaIn}" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 5" opacity=".55"/><path d="${ramaOut}" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 5" opacity=".3"/></g>
+        ${T(254, 340, 9, 'RAMA’S PATH', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.4s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:2.3s;animation-timing-function:ease-in-out" d="${ship}" fill="none" stroke="${RAD}" stroke-width="2" stroke-linecap="round"/>
+        <g class="sunpath" style="offset-path:path('${ramaIn}');offset-rotate:auto;--t:2.9s;--d:.2s;animation-timing-function:linear">${ramaSide(0, 0, .2)}</g>
+        <g class="sunpath" style="offset-path:path('${ship}');offset-rotate:auto;--t:2.3s;--d:.8s;animation-timing-function:ease-in-out"><g class="a" style="--d:.7s">${rship(0, 0, .5)}</g></g>
+        <g class="a" style="--d:3.1s"><circle class="halo" cx="256" cy="254" r="22" fill="none" stroke="${RAD}" stroke-width="2"/></g>
+        ${pill(250, 212, 0, 0, RAD, 'RENDEZVOUS', { d: 3.2, pop: 1 })}`;
+      })(),
+    },
+    // 6 — inside: looking down the length of the cylinder; the lights come on
+    {
+      dur: 4.8, dark: true, caps: [{ at: 0, text: 'Inside, a hollow world wakes up:' }, { at: 1.9, text: '*the lights come on,* and the ground *curves up* all around.' }],
+      svg: (() => {
+        const CX = 180, CY = 362, R = 150, RF = 14;
+        const pt = (deg, r) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
+        const f = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+        const band = (d0, d1, r1, r2) => `M${f(pt(d0, r2))} A${r2} ${r2} 0 0 1 ${f(pt(d1, r2))} L${f(pt(d1, r1))} A${r1} ${r1} 0 0 0 ${f(pt(d0, r1))}Z`;
+        const lights = [30, 150, 270], lands = [90, 210, 330];
+        const rings = [1.15, 1.4, 1.75, 2.2, 2.9, 3.9, 5.4, 7.6].map((z, i) => `<circle class="a" style="--d:${(.9 - i * .08).toFixed(2)}s" cx="${CX}" cy="${CY}" r="${(R / z).toFixed(1)}" fill="none" stroke="#0c0f10" stroke-width="${(1.6 / Math.sqrt(z)).toFixed(2)}" opacity=".45"/>`).join('');
+        const blds = lands.map((m, li) => [1.3, 1.9, 2.8, 4.2].map((z, zi) => [-30, -14, 12, 28].map((o, oi) => {
+          const n = li * 37 + zi * 7 + oi; if (nrnd(n + 300) < .35 || (m === 90 && z < 1.5 && Math.abs(o) < 20)) return '';
+          const [x, y] = pt(m + o, R / z - 2), w = 15 / z, h = (12 + nrnd(n + 500) * 22) / z;
+          return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${m + o - 90})"><rect x="${(-w / 2).toFixed(1)}" y="${(-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#8aa29e"/></g>`;
+        }).join('')).join('')).join('');
+        return `
+        ${T(180, 112, 24, 'A WORLD INSIDE', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.1s' })}
+        ${T(180, 148, 30, 'A CYLINDER', { f: RA, w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <defs>
+          <clipPath id="rm-tube"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath>
+          <radialGradient id="rm-depth" cx="${CX}" cy="${CY}" r="${R}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#050707" stop-opacity=".95"/><stop offset=".35" stop-color="#050707" stop-opacity=".55"/><stop offset="1" stop-color="#050707" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#rm-tube)">
+          <g class="a" style="--d:.3s"><circle cx="${CX}" cy="${CY}" r="${R}" fill="#4f6663"/>${lights.map((m) => `<path d="${band(m - 11, m + 11, RF, R)}" fill="#2c2b24"/>`).join('')}${blds}</g>
+          <g class="a" style="--d:1.5s">${lights.map((m) => `<path d="${band(m - 11, m + 11, RF, R)}" fill="${RAL}"/>`).join('')}</g>
+          <circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#rm-depth)"/>
+          ${rings}
+          <circle class="a" style="--d:.3s" cx="${CX}" cy="${CY}" r="${RF}" fill="#0c0f10"/>
+        </g>
+        <circle class="a" style="--d:.3s" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#26322f" stroke-width="10"/>
+        <g class="a pop box" style="--d:1.0s"><g transform="translate(180 ${CY + R - 20})">${fig(1.5)}</g></g>
+        <g class="a pop box" style="--d:2.6s"><g transform="translate(${f(pt(330, R / 1.9 - 2)).replace(' ', ' ')}) rotate(240)">${fig(.55)}</g></g>
+        <g class="a pop box" style="--d:3.0s"><g transform="translate(${f(pt(210, R / 1.6 - 2))}) rotate(120)">${fig(.7)}</g></g>`;
+      })(),
+    },
+    // 7 — a giant stairway down the curved end wall, from the hub to the plain
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'From the hub, *giant stairways* lead down' }, { at: 2.2, text: 'to the plain, *kilometres* below.' }],
+      svg: (() => {
+        const P = [[86, 184], [92, 384], [196, 500], [330, 512]];
+        const bz = (t) => [0, 1].map((k) => (1 - t) ** 3 * P[0][k] + 3 * (1 - t) ** 2 * t * P[1][k] + 3 * (1 - t) * t * t * P[2][k] + t ** 3 * P[3][k]);
+        // even spacing along the curve
+        const fine = Array.from({ length: 401 }, (_, i) => bz(i / 400)); const L = [0];
+        for (let i = 1; i < fine.length; i++) L.push(L[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
+        const N = 22, pts = Array.from({ length: N + 1 }, (_, k) => fine[L.findIndex((l) => l >= L[L.length - 1] * k / N)] || fine[400]);
+        const stair = pts.slice(1).map(([x, y]) => `H${x.toFixed(1)} V${y.toFixed(1)}`).join(' ');
+        const nrm = (i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy); return [dy / m, -dx / m]; };
+        const rail = pts.map(([x, y], i) => { const [nx, ny] = nrm(i); return [x + nx * 20, y + ny * 20]; });
+        const back = pts.slice().reverse().map(([x, y], j) => { const [nx, ny] = nrm(N - j); return `L${(x - nx * 10).toFixed(1)} ${(y - ny * 10).toFixed(1)}`; }).join(' ');
+        const walk = `M${pts.map(([x, y], i) => { const [nx, ny] = nrm(i); return `${(x + nx * 3).toFixed(1)} ${(y + ny * 3).toFixed(1)}`; }).join(' L')}`;
+        return `
+        ${T(180, 116, 26, 'A GIANT STAIRWAY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><path d="M24 184 H${P[0][0]} C${P[1][0]} ${P[1][1]} ${P[2][0]} ${P[2][1]} ${P[3][0]} ${P[3][1]} H336 V566 H24Z" fill="#c9cecb"/><path d="M24 184 H${P[0][0]} C${P[1][0]} ${P[1][1]} ${P[2][0]} ${P[2][1]} ${P[3][0]} ${P[3][1]} H336" fill="none" stroke="var(--ink-soft)" stroke-width="1.4"/></g>
+        <g class="a" style="--d:.5s"><path d="M${P[0][0]} ${P[0][1]} ${stair} ${back}Z" fill="#3e4f4d" stroke="#1b2423" stroke-width="1.4" stroke-linejoin="round"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1.2s" d="M${rail.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}" fill="none" stroke="var(--ink-soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${T(54, 172, 11, 'HUB', { f: 'var(--ink-soft)', w: 800, ls: 3, c: 'a', st: '--d:.4s' })}
+        ${T(292, 548, 11, 'PLAIN', { f: 'var(--ink-soft)', w: 800, ls: 3, c: 'a', st: '--d:1.6s' })}
+        <g class="sunpath" style="offset-path:path('${walk}');--t:2.6s;--d:1.4s;animation-timing-function:ease-in-out"><g class="a" style="--d:.9s">${fig(.55, RAD)}</g></g>`;
+      })(),
+    },
+    // 8 — the Cylindrical Sea, a frozen ring around the middle
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Around its middle runs *a frozen sea,*' }, { at: 2.2, text: 'a ring of ice that *circles the whole world.*' }],
+      svg: (() => {
+        const X0 = 28, X1 = 322, Y0 = 268, Y1 = 412, SX = 158, SW = 44;
+        return `
+        ${T(180, 146, 30, 'A SEA INSIDE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 172, 12, 'THE CYLINDRICAL SEA', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M${X0} ${Y0} H${X1} V${Y1} H${X0} A14 ${(Y1 - Y0) / 2} 0 0 1 ${X0} ${Y0}Z" fill="#26322f" stroke="#10171a" stroke-width="2"/>
+          <ellipse cx="${X1}" cy="${(Y0 + Y1) / 2}" rx="14" ry="${(Y1 - Y0) / 2}" fill="#0f1717" stroke="#10171a" stroke-width="2"/>
+          <rect x="${X0 + 10}" y="${Y0 + 12}" width="${X1 - X0 - 22}" height="${Y1 - Y0 - 24}" rx="6" fill="#4f6663"/>
+          ${[0, 1, 2].map((k) => `<rect x="${X0 + 10}" y="${Y0 + 26 + k * 40}" width="${X1 - X0 - 22}" height="12" fill="${RAL}" opacity=".55"/>`).join('')}
+        </g>
+        <g class="bld" style="--d:.9s"><rect x="${SX}" y="${Y0 + 12}" width="${SW}" height="${Y1 - Y0 - 24}" fill="#3f7f8c"/>${[0, 1, 2, 3, 4].map((k) => `<path d="M${SX + 4} ${Y0 + 22 + k * 24} q5 -4 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#bfe3e8" stroke-width="1.4" opacity=".6"/>`).join('')}</g>`;
+      })(),
+    },
+    // 9 — Rama dives at the Sun
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Rama swings toward the *Sun,*' }, { at: 2.2, text: 'perhaps to *refuel,* then slingshot onward.' }],
+      svg: (() => {
+        const route = 'M350 110 C250 200 170 250 172 330 C174 420 250 500 350 560';
+        return `
+        ${[[50, 140], [300, 90], [40, 530], [320, 400], [230, 60]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 128, 24, 'A DIVE TOWARD', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 168, 36, 'THE SUN', { f: RA, w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        <g class="a pop box" style="--d:.3s"><circle class="glow" cx="100" cy="340" r="98" fill="#ffb347" opacity=".14"/><circle cx="100" cy="340" r="74" fill="#ffb347" opacity=".22"/><circle cx="100" cy="340" r="52" fill="#ffd27a"/><circle cx="86" cy="326" r="20" fill="#fff" opacity=".25"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:3.2s;animation-timing-function:linear" d="${route}" fill="none" stroke="${RA}" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+        <g class="sunpath" style="offset-path:path('${route}');offset-rotate:auto;--t:3.2s;--d:.8s;animation-timing-function:linear">${ramaSide(0, 0, .2, { stroke: RAL })}</g>`;
+      })(),
+    },
+    // 10 — only weeks before Rama reaches the Sun
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'They have only *weeks* before Rama' }, { at: 2.1, text: 'reaches *the Sun.*' }],
+      svg: `
+        <g class="a pop box" style="--d:.2s">${T(180, 214, 64, 'WEEKS', { f: 'var(--ink)', w: 800, ls: 4 })}</g>
+        ${T(180, 246, 14, 'NOT YEARS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.6s' })}
+        <rect class="a" style="--d:.5s" x="40" y="352" width="280" height="20" rx="10" fill="#e4dccb" stroke="var(--ink)" stroke-width="2"/>
+        <rect class="grow" style="--t:2.6s;--d:.9s" x="42" y="354" width="276" height="16" rx="8" fill="${RA}"/>
+        <rect class="a" style="--d:.7s" x="262" y="352" width="58" height="20" rx="10" fill="var(--red)" opacity=".85"/>
+        <g class="squad" style="--tx:190px;--ty:0px;animation-delay:.9s;animation-duration:2.6s;animation-timing-function:linear"><g class="a" style="--d:.6s">${rship(66, 326, .7)}</g></g>
+        ${T(48, 402, 12, 'ARRIVAL', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.8s' })}
+        ${T(312, 402, 12, 'THE SUN', { f: 'var(--red)', w: 800, ls: 2, a: 'end', c: 'a', st: '--d:.8s' })}`,
+    },
+    // 11 — who built it, and why? (no answer on purpose)
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Who built it?' }, { at: 1.8, text: 'And *what does it want?*' }],
+      svg: `
+        ${[[50, 130], [300, 110], [320, 460], [40, 440], [200, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 160, 36, 'WHO BUILT IT?', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.7s">${ramaSide(180, 310, 1.3, { stroke: RA })}</g>
+        <g class="a pop box" style="--d:1.9s">${T(180, 470, 34, 'AND WHY?', { f: RAL, w: 800, ls: 3 })}</g>`,
+    },
+    // 12 — wrap-up
+    {
+      dur: 4.6, cap: 'A hard-SF classic about *first contact* and *our place in space.*',
+      svg: `
+        ${T(180, 150, 13, 'FIRST CONTACT', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 200, 34, 'RENDEZVOUS', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 240, 34, 'WITH RAMA', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.35s' })}
+        ${T(180, 272, 12, 'ARTHUR C. CLARKE · 1973', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 350, 19, 'FACING AN UNKNOWN', { f: RAD, w: 800, ls: 1.2, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 378, 19, 'THAT NEVER ANSWERS,', { f: RAD, w: 800, ls: 1.2, c: 'a', st: '--d:1.6s' })}
+        ${T(180, 424, 27, 'DO WE ONLY MEET', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.2s' })}
+        ${T(180, 458, 27, 'OUR OWN FEARS?', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.5s' })}`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -1671,7 +1923,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
