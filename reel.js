@@ -1767,7 +1767,20 @@
   // Steel greys + one signal red. Hero: a geometric steel rat emblem. Covers the first third only (no Angelina, no ending).
   const SR = '#d8463a', SRL = '#ff8a72', SRD = '#9e2f25';
   const ST = { hi: '#dfe5e8', lt: '#a9b4bb', md: '#6c7880', dk: '#46525a', ol: '#20282d' };
-  const srRat = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="sr-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ST.hi}"/><stop offset=".38" stop-color="${ST.lt}"/><stop offset=".8" stop-color="${ST.md}"/><stop offset="1" stop-color="#4f5a61"/></linearGradient></defs><path d="M-34 3 C-58 11 -80 13 -96 3 C-80 9 -58 9 -33 8 Z" fill="${ST.dk}"/><path d="M-26 9 C-28 13 -18 13 -16 10 M22 9 L26 12" stroke="${ST.ol}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-30 10 C-46 8 -44 -20 -22 -23 C-6 -26 8 -21 18 -15 C28 -10 40 -4 54 2 C48 7 38 9 26 9 Z" fill="url(#sr-steel)" stroke="${ST.ol}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-32 -10 C-24 -20 -10 -22 4 -19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="-17" r="5.6" fill="${ST.lt}" stroke="${ST.ol}" stroke-width="1.6"/><circle cx="14" cy="-17" r="2.6" fill="${ST.md}"/><circle cx="34" cy="-5" r="1.7" fill="${ST.ol}"/><circle cx="54" cy="2.5" r="2" fill="${ST.ol}"/><path d="M50 2 L64 -2 M50 3 L64 6" stroke="${ST.dk}" stroke-width=".8" stroke-linecap="round"/></g>`;
+  // flat, faceted steel rat emblem, nose to +x, feet at y ≈ 12.5; ≈150 px long (curled tail included) at s = 1.
+  // Flat fills only (no gradient), pointed snout, round ear with a steel inner ear (a pointed ear read as a little house; a red inner ear read as an eye), a riveted steel band, feet, a curled tail:
+  // the old rounded, shaded body with a straight tail read as a computer mouse.
+  const srRat = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke-linejoin="round" stroke-linecap="round">`
+    + `<path d="M-36 4 C-56 8 -64 -8 -78 -8 C-90 -8 -92 4 -84 8" fill="none" stroke="${ST.md}" stroke-width="3.4"/>`
+    + `<path d="M-26 8 L-28 12.5 H-16 L-15 8 M20 8 L19 12.5 H30 L30 8" fill="${ST.md}" stroke="${ST.md}" stroke-width="1.6"/>`
+    + `<path d="M-38 8 L-37 -5 L-27 -18 L-10 -24 L8 -22 L26 -13 L45 -3 L57 4 L46 8 Z" fill="${ST.lt}" stroke="${ST.ol}" stroke-width="1.8"/>`
+    + `<path d="M-37 2 H32 L46 8 H-38 Z" fill="${ST.md}"/>`
+    + `<path d="M-37 -5 L-27 -18 L-10 -24 L8 -22" fill="none" stroke="${ST.hi}" stroke-width="2"/>`
+    + `<path d="M-4 -23 V2" stroke="${ST.ol}" stroke-width="1" opacity=".55"/>`
+    + [-28, -14, 2, 18].map((rx) => `<circle cx="${rx}" cy="5" r="1.4" fill="${ST.hi}"/>`).join('')
+    + `<ellipse cx="19" cy="-26" rx="8.5" ry="10" transform="rotate(-18 19 -26)" fill="${ST.hi}" stroke="${ST.ol}" stroke-width="1.6"/><ellipse cx="20.5" cy="-24.5" rx="4.2" ry="6" transform="rotate(-18 20.5 -24.5)" fill="${ST.md}"/>`
+    + `<circle cx="37" cy="-6" r="2.3" fill="${ST.ol}"/><circle cx="56.5" cy="4" r="2.6" fill="${ST.ol}"/>`
+    + `<path d="M50 2 L64 -3 M50 4.5 L64 8" stroke="${ST.lt}" stroke-width="1"/></g>`;
   // side-view spaceship, nose to +x, ≈ 290 px wide at s = 1. mode: 'plan' (blueprint lines), 'solid' (silhouette)
   const srShip = (x, y, s, o = {}) => {
     const solid = o.mode === 'solid', fill = solid ? ST.lt : '#f6f1e4', sk = o.stroke || (solid ? ST.ol : 'var(--ink)');
