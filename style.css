@@ -807,6 +807,7 @@ body.lightbox-open { overflow: hidden; }
     radial-gradient(oklch(52% 0.01 75 / .3) .7px, transparent 1.3px) 0 0 / 23px 19px,
     var(--stage-bg);
   box-shadow: 0 14px 34px oklch(20% 0.02 85 / .16);
+  isolation: isolate;
   user-select: none; }
 .reel .progress {
   position: absolute; z-index: 10; top: 2.2cqw; left: 3cqw; right: 3cqw;
