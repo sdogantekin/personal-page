@@ -728,7 +728,8 @@
         <circle class="halo" style="animation-delay:1.6s" cx="258" cy="258" r="60" fill="none" stroke="${VIO}" stroke-width="3"/>
         <g class="a pop box" style="--d:2.3s">${T(180, 492, 30, 'PLAN DETECTED', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
-    // 3 — demolition: a mind (a head built of blocks) crumbles, then is rebuilt calm
+    // 3 — demolition: a mind (a head built of blocks) crumbles, then is rebuilt calm. Neutral colours on purpose:
+    // red = Reich and violet = Powell elsewhere, so red-to-violet blocks spoiled the ending (Reich demolished)
     {
       dur: 6.0, caps: [{ at: 0, text: 'The punishment is *Demolition:*' }, { at: 2.9, text: 'a mind torn down and rebuilt.' }],
       svg: (() => {
@@ -744,19 +745,19 @@
         let old = '', neu = '';
         cells.forEach(([x, y], i) => {
           const r = rnd(i), r2 = rnd(i + 500);
-          const tone = ['oklch(62% .19 28)', 'oklch(68% .17 40)', 'oklch(56% .18 25)', 'oklch(74% .13 55)'][i % 4];
+          const tone = ['oklch(46% .012 240)', 'oklch(54% .012 240)', 'oklch(40% .012 240)', 'oklch(60% .01 240)'][i % 4];
           const appear = (0.2 + (y - 130) / 320 * .5).toFixed(2);
           const fall = (1.7 + r * .9).toFixed(2), dy = Math.round(150 + r2 * 180), dx = Math.round((r - .5) * 90);
           old += `<g class="bld" style="--d:${appear}s"><g class="squad" style="--tx:${dx}px;--ty:${dy}px;animation-delay:${fall}s;animation-duration:1.5s;animation-timing-function:cubic-bezier(.5,0,.9,.6)"><g class="fadeTo" style="animation-duration:.5s;animation-delay:${(+fall + 1).toFixed(2)}s"><rect x="${x + 1}" y="${y + 1}" width="${S - 2}" height="${S - 2}" rx="2" fill="${tone}"/></g></g></g>`;
           const nd = (3.7 + (450 - y) / 320 * .9 + r * .15).toFixed(2);
-          const nt = ['oklch(72% .13 285)', 'oklch(78% .11 285)', 'oklch(66% .15 285)'][i % 3];
-          neu += `<g class="a pop box" style="--d:${nd}s"><rect x="${x + 1}" y="${y + 1}" width="${S - 2}" height="${S - 2}" rx="2" fill="${nt}"/></g>`;
+          const nt = ['#fff', 'oklch(97% .006 80)', 'oklch(93% .012 80)'][i % 3];
+          neu += `<g class="a pop box" style="--d:${nd}s"><rect x="${x + 1}" y="${y + 1}" width="${S - 2}" height="${S - 2}" rx="2" fill="${nt}" stroke="oklch(62% .012 240)" stroke-width="1"/></g>`;
         });
         return `
         ${old}
         ${neu}
         ${T(180, 104, 30, 'DEMOLITION', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
-        <g class="a pop box" style="--d:4.7s">${T(180, 490, 32, 'REBUILT', { f: VIO, w: 800, ls: 3 })}</g>`;
+        <g class="a pop box" style="--d:4.7s">${T(180, 490, 32, 'REBUILT', { f: 'var(--ink)', w: 800, ls: 3 })}</g>`;
       })(),
     },
     // 4 — Reich's company is failing; the rival is winning
