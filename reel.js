@@ -655,7 +655,17 @@
   const waves = (x, y, n, gap = 15, h = 22, delay = 0, extra = '') => Array.from({ length: n }, (_, k) => `<path class="a" style="--d:${(delay + k * .25).toFixed(2)}s" d="M${x + k * gap} ${y - h - k * 8} Q${x + k * gap + 15} ${y} ${x + k * gap} ${y + h + k * 8}" fill="none" stroke="${VIO}" stroke-width="2.8" stroke-linecap="round" ${extra}/>`).join('');
   const person = (x, y, s = 1, fill = 'var(--ink)') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="9" fill="${fill}"/><path d="M-15 24 Q-15 0 0 0 Q15 0 15 24Z" fill="${fill}"/></g>`;
   const DEMOLISHED = [
-    // 0 — title card
+    // 0 — hook: a question the whole reel answers
+    {
+      dur: 3.6, dark: true, caps: [{ at: 0, text: 'Can you commit *the perfect murder*' }, { at: 1.8, text: 'in a world where *everyone reads minds?*' }],
+      svg: `
+        ${[[50, 150], [300, 120], [320, 340], [60, 450], [250, 470], [180, 90]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 200, 36, 'THE PERFECT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 246, 36, 'MURDER?', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:1.9s">${T(180, 346, 26, 'IN A WORLD OF', { f: '#a58bff', w: 800, ls: 2 })}${T(180, 380, 26, 'MIND READERS.', { f: '#a58bff', w: 800, ls: 2 })}</g>
+        ${[0, 1, 2, 3, 4].map((k) => `<path class="a" style="--d:${(2.2 + k * .2).toFixed(1)}s" d="M${100 + k * 40} 450 q20 -24 40 0" fill="none" stroke="#a58bff" stroke-width="2.4" stroke-linecap="round"/>`).join('')}`,
+    },
+    // 1 — title card
     {
       dur: 2.2, cap: 'Alfred Bester’s *The Demolished Man.*',
       svg: `
@@ -672,9 +682,9 @@
     },
     // 1 — telepathy is common
     {
-      dur: 4.4, caps: [{ at: 0, text: 'In the 24th century,' }, { at: 2, text: '*telepaths* live among us.' }],
+      dur: 4.0, caps: [{ at: 0, text: 'In the 24th century,' }, { at: 2, text: '*telepaths* live among us.' }],
       svg: `
-        ${pill(180, 130, 176, 26, VIO, 'ESPERS · TELEPATHS', { d: .2, pop: 1, fs: 11 })}
+        ${T(180, 134, 22, 'ESPERS · TELEPATHS', { f: VIO, w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${[0, 1, 2, 3].map((i) => { const x = 56 + i * 62; return `<path class="draw" style="--len:${62};--d:${1 + i * .3}s;--t:.7s" d="M${x + 12} 336 Q${x + 31} 316 ${x + 50} 336" fill="none" stroke="${VIO}" stroke-width="1.8" stroke-dasharray="3 4"/>`; }).join('')}
         ${[0, 1, 2, 3, 4].map((i) => { const x = 56 + i * 62; return `<g class="a" style="--d:${.4 + i * .12}s">${person(x, 360, 1.3, i % 2 ? 'var(--ink)' : 'oklch(38% .012 75)')}</g>
           <circle class="halo" style="animation-delay:${i * .45}s" cx="${x}" cy="${342}" r="16" fill="none" stroke="${VIO}" stroke-width="2"/>`; }).join('')}
@@ -682,7 +692,7 @@
     },
     // 2 — minds are read, so murder is nearly impossible
     {
-      dur: 4.8, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'They read minds, so planning' }, { at: 2.2, text: 'a *murder* is almost impossible.' }],
       svg: `
         <g class="a" style="--d:.1s">${[[20, 120], [70, 170], [120, 100], [170, 150], [220, 124], [270, 176], [312, 110]].map(([x, h]) => `<rect x="${x}" y="${436 - h}" width="44" height="${h}" fill="oklch(84% .012 75)" stroke="oklch(66% .012 75)"/>`).join('')}<line x1="0" y1="436" x2="360" y2="436" stroke="var(--ink)" stroke-width="2"/></g>
         <g class="a" style="--d:.2s">${person(62, 406, 1.25, VIO)}</g>
@@ -693,7 +703,7 @@
         <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
         <g class="a pop box" style="--d:1.5s">${pistol(254, 258, 1.5)}</g>
         <circle class="halo" style="animation-delay:1.6s" cx="258" cy="258" r="60" fill="none" stroke="${VIO}" stroke-width="3"/>
-        ${pill(180, 482, 176, 26, 'var(--red)', 'PLAN DETECTED', { d: 2.3, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:2.3s">${T(180, 492, 30, 'PLAN DETECTED', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
     // 3 — demolition: a mind (a head built of blocks) crumbles, then is rebuilt calm
     {
@@ -722,24 +732,24 @@
         return `
         ${old}
         ${neu}
-        ${pill(180, 96, 140, 28, 'var(--red)', 'DEMOLITION', { d: .5, pop: 1, fs: 11 })}
-        ${pill(180, 484, 130, 26, VIO, 'REBUILT', { d: 4.7, pop: 1, fs: 11 })}`;
+        ${T(180, 104, 30, 'DEMOLITION', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        <g class="a pop box" style="--d:4.7s">${T(180, 490, 32, 'REBUILT', { f: VIO, w: 800, ls: 3 })}</g>`;
       })(),
     },
     // 4 — Reich's company is failing; the rival is winning
     {
-      dur: 4.6, caps: [{ at: 0, text: 'Ben Reich’s company is *going under,*' }, { at: 2.6, text: 'while his rival keeps *winning.*' }],
+      dur: 4.0, caps: [{ at: 0, text: 'Ben Reich’s company is *going under,*' }, { at: 2.4, text: 'while his rival keeps *winning.*' }],
       svg: `
         <path class="a" d="M50 190 V400 H320" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" style="--d:.2s"/>
         <path class="draw" pathLength="100" style="--len:100;--d:.7s;--t:2.2s" d="M54 240 L130 268 L200 322 L262 360 L316 388" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <path class="draw" pathLength="100" style="--len:100;--d:1.2s;--t:2.2s" d="M54 386 L130 350 L200 292 L262 246 L316 208" fill="none" stroke="${VIO}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        ${pill(110, 160, 130, 26, 'var(--red)', 'MONARCH', { d: .5, pop: 1, fs: 11 })}
-        ${pill(262, 160, 140, 26, VIO, 'D’COURTNEY', { d: 1.1, pop: 1, fs: 11 })}
+        ${T(110, 164, 20, 'MONARCH', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:.5s' })}
+        ${T(262, 164, 20, 'D’COURTNEY', { f: VIO, w: 800, ls: 2, c: 'a', st: '--d:1.1s' })}
         <g class="a pop box" style="--d:3s"><circle cx="316" cy="388" r="7" fill="var(--red)" stroke="#fff" stroke-width="2"/></g>`,
     },
     // 6 — the jingle shields his mind
     {
-      dur: 4.8, caps: [{ at: 0, text: 'To fool the telepaths, he hides his thoughts' }, { at: 3, text: 'behind *a catchy jingle.*' }],
+      dur: 4.4, caps: [{ at: 0, text: 'To fool the telepaths, he hides his thoughts' }, { at: 2.8, text: 'behind *a catchy jingle.*' }],
       svg: (() => {
         const note = (x, y, k) => `<g class="a pop box" style="--d:${1.4 + k * .16}s"><g class="glow" style="animation-delay:${k * .2}s"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-3" cy="6" rx="6.2" ry="4.4" fill="${VIO}" transform="rotate(-22 -3 6)"/><path d="M2.4 5 V-13 q9 2 8 11" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-linecap="round"/></g></g></g>`;
         return `
@@ -750,7 +760,7 @@
         <g class="a" style="--d:.5s">${person(244, 366, 1.6)}</g>
         ${Array.from({ length: 6 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 3 + Math.PI / 6; return note(244 + 86 * Math.cos(a) - 3, 348 + 86 * Math.sin(a), k); }).join('')}
         <path class="a" d="M150 332 l-8 -6 M150 346 l-10 0 M150 360 l-8 6" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round" style="--d:2s"/>
-        ${pill(180, 476, 170, 26, VIO, 'MIND BLOCKED', { d: 2.4, pop: 1, fs: 11 })}`;
+        <g class="a pop box" style="--d:2.4s">${T(180, 484, 30, 'MIND BLOCKED', { f: VIO, w: 800, ls: 2 })}</g>`;
       })(),
     },
     // 7 — the party: an elegant gala, lights on, then lights out
@@ -773,12 +783,12 @@
         <rect class="lightsout" style="--t:5.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/>
         <g class="a" style="--d:3.2s">${[[60, 330], [100, 370], [150, 340], [210, 330], [250, 372], [300, 340], [90, 300], [270, 300]].map(([x, y], i) => `<circle class="glow" style="animation-delay:${i * .15}s" cx="${x}" cy="${y}" r="3" fill="oklch(92% .02 85)"/>`).join('')}</g>
         <g class="a pop box" style="--d:3.9s"><g class="fadeTo" style="animation-duration:.5s;animation-delay:4.5s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 24 : 58; return `${(180 + r * Math.cos(a)).toFixed(1)},${(300 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g></g>
-        ${pill(180, 112, 150, 26, 'oklch(30% .02 280)', 'LIGHTS OUT', { d: 2.6, pop: 1, fs: 11, tf: '#fff' })}`;
+        <g class="a pop box" style="--d:2.6s">${T(180, 130, 34, 'LIGHTS OUT', { f: '#fff', w: 800, ls: 3 })}</g>`;
       })(),
     },
     // 8 — Powell reads Reich across an interrogation table
     {
-      dur: 4.6, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 3, text: 'knows exactly who did it.' }],
+      dur: 4.2, caps: [{ at: 0, text: 'Police chief *Lincoln Powell,* a telepath himself,' }, { at: 2.8, text: 'knows exactly who did it.' }],
       svg: `
         <line class="a" x1="180" y1="100" x2="180" y2="170" stroke="var(--ink)" stroke-width="2" style="--d:.1s"/>
         <path class="a" d="M156 170 H204 L216 180 H144Z" fill="#46505a" stroke="var(--ink)" stroke-width="1.6" style="--d:.1s"/>
@@ -788,12 +798,12 @@
         <g class="a" style="--d:.2s"><rect x="50" y="388" width="260" height="14" rx="3" fill="oklch(56% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><rect x="66" y="402" width="8" height="48" fill="oklch(56% .05 60)"/><rect x="286" y="402" width="8" height="48" fill="oklch(56% .05 60)"/></g>
         ${waves(130, 336, 3, 14, 16, 1)}
         <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:1s" d="M178 336 H234" fill="none" stroke="${VIO}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
-        ${pill(96, 440, 118, 26, VIO, 'POWELL', { d: .8, pop: 1, fs: 11 })}
-        ${pill(264, 440, 110, 26, 'var(--red)', 'REICH', { d: 1.1, pop: 1, fs: 11 })}`,
+        <g class="a pop box" style="--d:0.8s">${T(96, 448, 22, 'POWELL', { f: VIO, w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:1.1s">${T(264, 448, 22, 'REICH', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
     },
     // 9 — telepathic evidence is rejected in court
     {
-      dur: 4.8, caps: [{ at: 0, text: 'But a mind-read is not proof:' }, { at: 2.2, text: 'telepathic evidence is *inadmissible* in court.' }],
+      dur: 4.4, caps: [{ at: 0, text: 'But a mind-read is not proof:' }, { at: 2.2, text: 'telepathic evidence is *inadmissible* in court.' }],
       svg: `
         <g class="a" style="--d:.2s"><rect x="30" y="410" width="300" height="60" rx="6" fill="oklch(48% .05 60)" stroke="var(--ink)" stroke-width="2"/><rect x="22" y="398" width="316" height="16" rx="4" fill="oklch(40% .05 60)" stroke="var(--ink)" stroke-width="2"/></g>
         <g class="a pop box" style="--d:.5s">
@@ -807,7 +817,7 @@
     },
     // 10 — the race
     {
-      dur: 4.8, caps: [{ at: 0, text: 'Both men race across the solar system' }, { at: 2.8, text: 'to find *the only witness.*' }],
+      dur: 4.4, caps: [{ at: 0, text: 'Both men race across the solar system' }, { at: 2.6, text: 'to find *the only witness.*' }],
       svg: `
         <circle class="a" cx="180" cy="300" r="9" fill="#f1b83f" style="--d:.1s"/>
         ${[50, 96, 142].map((r, i) => `<circle class="draw" pathLength="100" style="--len:100;--d:${.1 + i * .12}s;--t:1s" cx="180" cy="300" r="${r}" fill="none" stroke="oklch(45% .01 75 / .5)"/>`).join('')}
@@ -816,36 +826,35 @@
         <path class="draw" pathLength="100" style="--len:100;--d:1.1s;--t:2.4s" d="M50 150 Q250 440 296 220" fill="none" stroke="${VIO}" stroke-width="2.6" stroke-linecap="round"/>
         <path class="trailhead" pathLength="100" style="--d:1.1s;--t:2.4s" d="M50 150 Q250 440 296 220" fill="none" stroke="${VIO}" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.01 300"/>
         <g class="a pop box" style="--d:3.4s"><circle class="halo" cx="296" cy="220" r="12" fill="var(--accent)"/><circle cx="296" cy="220" r="12" fill="var(--accent)" stroke="#fff" stroke-width="2.4"/>${T(296, 226, 16, '?', { f: '#fff', w: 800 })}</g>
-        ${pill(70, 470, 100, 24, 'var(--red)', 'REICH', { d: 1.2, pop: 1, fs: 10 })}
-        ${pill(70, 140, 112, 24, VIO, 'POWELL', { d: 1.4, pop: 1, fs: 10 })}`,
+        ${T(26, 480, 18, 'REICH', { a: 'start', f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:1.2s' })}
+        ${T(26, 148, 18, 'POWELL', { a: 'start', f: VIO, w: 800, ls: 2, c: 'a', st: '--d:1.4s' })}`,
     },
     // 10b — the anti-hero, as Powell reads him
     {
-      dur: 6.4, caps: [{ at: 0, text: 'The story follows the killer,' }, { at: 2.2, text: 'a Byronic, Machiavellian *anti-hero.*' }, { at: 4.4, text: 'Powell’s reading: *an embryonic megalomaniac.*' }],
+      dur: 6.2, caps: [{ at: 0, text: 'The story follows the killer,' }, { at: 2.2, text: 'a Byronic, Machiavellian *anti-hero.*' }, { at: 4.4, text: 'Powell’s reading: *an embryonic megalomaniac.*' }],
       svg: `
         <defs><linearGradient id="dm-ahg" x1="0" x2="1"><stop offset="0" stop-color="${VIO}"/><stop offset=".5" stop-color="#8a8a93"/><stop offset="1" stop-color="#1c1c22"/></linearGradient></defs>
         <polygon class="a" points="150,120 210,120 270,372 90,372" fill="#ffe7a3" fill-opacity=".35" style="--d:.2s"/><ellipse class="a" cx="180" cy="374" rx="84" ry="9" fill="var(--ink)" fill-opacity=".18" style="--d:.3s"/>
         <g class="a" style="--d:.5s">${person(180, 310, 2.4, 'var(--red)')}</g>
-        ${pill(66, 180, 108, 26, 'var(--ink)', 'BYRONIC', { d: 1.0, pop: 1, fs: 11 })}
-        ${pill(278, 204, 148, 26, 'var(--ink)', 'MACHIAVELLIAN', { d: 1.3, pop: 1, fs: 11 })}
-        ${pill(66, 250, 108, 26, 'var(--ink)', 'PARANOID', { d: 1.6, pop: 1, fs: 11 })}
-        ${pill(294, 282, 108, 26, 'var(--ink)', 'RUTHLESS', { d: 1.9, pop: 1, fs: 11 })}
-        ${pill(66, 320, 108, 26, 'var(--ink)', 'FRACTURED', { d: 2.2, pop: 1, fs: 11 })}
+        <g class="a pop box" style="--d:1.0s">${T(30, 188, 17, 'BYRONIC', { a: 'start', f: 'var(--ink)', w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:1.3s">${T(330, 212, 17, 'MACHIAVELLIAN', { a: 'end', f: 'var(--ink)', w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:1.6s">${T(30, 258, 17, 'PARANOID', { a: 'start', f: 'var(--ink)', w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:1.9s">${T(330, 290, 17, 'RUTHLESS', { a: 'end', f: 'var(--ink)', w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:2.2s">${T(30, 328, 17, 'FRACTURED', { a: 'start', f: 'var(--ink)', w: 800, ls: 2 })}</g>
         <g class="a pop box" style="--d:4.6s"><rect x="56" y="386" width="248" height="32" rx="8" fill="var(--red)"/>${T(180, 407, 12, 'EMBRYONIC MEGALOMANIAC', { f: '#fff', w: 800, ls: 1.5 })}</g>
         <g class="a" style="--d:2.8s"><rect x="40" y="466" width="280" height="12" rx="6" fill="url(#dm-ahg)"/>${T(44, 498, 10, 'HERO', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'start' })}${T(316, 498, 10, 'VILLAIN', { f: 'var(--ink-soft)', ls: 2, w: 700, a: 'end' })}</g>`,
     },
     // 11 — wrap-up
     {
-      dur: 4.6, caps: [{ at: 0, text: 'A thriller where *the crime comes first,*' }, { at: 2.6, text: 'and *the mind is the battlefield.*' }],
+      dur: 4.2, caps: [{ at: 0, text: 'A thriller where *the crime comes first,*' }, { at: 2.4, text: 'and *the mind is the battlefield.*' }],
       svg: `
         ${T(180, 150, 13, 'A MURDER IN THE MIND', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
         ${T(180, 200, 28, 'THE DEMOLISHED', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 252, 44, 'MAN', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.35s' })}
         ${T(180, 286, 12, 'ALFRED BESTER · 1953', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        ${pill(180, 336, 172, 28, 'var(--ink)', 'INVERTED MYSTERY', { d: .8, pop: 1, fs: 11 })}
-        ${pill(180, 374, 140, 28, 'var(--red)', 'ANTI-HERO', { d: 1, pop: 1, fs: 11 })}
-        ${pill(180, 412, 150, 28, VIO, 'TELEPATHY', { d: 1.2, pop: 1, fs: 11 })}
-        ${pill(180, 450, 178, 28, 'oklch(55% .01 75)', 'HUGO WINNER · 1953', { d: 1.4, pop: 1, fs: 11 })}`,
+        ${T(180, 350, 14, 'THE PERFECT MURDER?', { f: 'var(--ink-soft)', ls: 3, w: 700, c: 'a', st: '--d:.9s' })}
+        <g class="a pop box" style="--d:1.6s">${T(180, 394, 21, 'NOT WITH A TELEPATH', { f: VIO, w: 800, ls: 2 })}${T(180, 424, 21, 'ON YOUR TRAIL.', { f: VIO, w: 800, ls: 2 })}</g>
+        ${T(180, 490, 12, 'INVERTED MYSTERY · HUGO WINNER', { f: 'var(--ink-soft)', ls: 2.5, w: 700, c: 'a', st: '--d:2.6s' })}`,
     },
   ];
 
