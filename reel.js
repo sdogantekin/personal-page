@@ -2753,6 +2753,208 @@
     },
   ];
 
+  /* ---------- The Three-Body Problem (Liu Cixin, 2008) ---------- */
+  // palette: three suns (amber, red, white), cold science blue, revolution red, chalkboard green
+  const TB_A = '#f2a33a', TB_R = '#e2553f', TB_W = '#f3ede0', TB_B = '#4f8fd6', TB_BL = '#a9cdf2', TB_RED = '#c8323a', TB_CH = '#2f4a3f';
+  // a sun: soft halo + disc
+  const tbSun = (x, y, r, c) => `<circle class="glow" cx="${x}" cy="${y}" r="${(r * 1.7).toFixed(1)}" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  // countdown digits (monospace, so every tick lines up exactly)
+  const tbMono = (x, y, size, txt, col) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" letter-spacing="1">${txt}</text>`;
+  // a ticking countdown: prefix + seconds s0, s0-1, ... (n ticks, one per second from t0)
+  const tbTick = (x, y, size, prefix, s0, n, t0, col) => Array.from({ length: n }, (_, k) => {
+    const txt = `${prefix}${String(s0 - k).padStart(2, '0')}`;
+    const inner = k < n - 1 ? `<g class="fadeTo" style="animation-delay:${(t0 + k + 1).toFixed(2)}s;animation-duration:.01s">${tbMono(x, y, size, txt, col)}</g>` : tbMono(x, y, size, txt, col);
+    return `<g class="a" style="--d:${(t0 + k).toFixed(2)}s;animation-duration:.01s">${inner}</g>`;
+  }).join('');
+  // three tangled orbits (smooth, never-repeating-looking loops) inside a box; same curve family everywhere
+  const TB_ORB = [[3, 5, 4, 7, .2, 1.3, .7, 2.1], [4, 7, 3, 5, 2.4, .4, 1.9, .9], [5, 3, 7, 4, 4.1, 2.8, 3.3, 5.0]].map(([a, b, c, d, p1, p2, p3, p4]) => {
+    const pts = Array.from({ length: 181 }, (_, k) => { const t = k / 180 * Math.PI * 2; return `${(180 + 112 * (.62 * Math.sin(a * t / 2 + p1) + .38 * Math.sin(b * t / 2 + p2))).toFixed(1)} ${(330 + 118 * (.62 * Math.cos(c * t / 2 + p3) + .38 * Math.sin(d * t / 2 + p4))).toFixed(1)}`; });
+    return `M${pts.join(' L')}`;
+  });
+  // a flag-bearer for the human computer: tiny fig + flag (dark = 1, light = 0)
+  const tbFlag = (x, y, on, d) => `<g transform="translate(${x} ${y})">${fig(.8, 'var(--ink-soft)')}<g class="a" style="--d:${d}s"><path d="M5 -9 V-34" stroke="var(--ink)" stroke-width="1.4"/><rect x="5" y="-34" width="12" height="8" fill="${on ? 'var(--ink)' : '#fff'}" stroke="var(--ink)" stroke-width="1"/></g></g>`;
+
+  const THREEBODY = [
+    // 0 — hook (picked by Serkan): a countdown appears in your eyes; what happens at zero?
+    {
+      dur: 5.4, dark: true, caps: [{ at: 0, text: 'A countdown appears *in your eyes.*' }, { at: 2.8, text: '*What happens at zero?*' }],
+      svg: `
+        ${T(180, 140, 20, 'A COUNTDOWN APPEARS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        ${T(180, 172, 20, 'IN YOUR EYES.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.8s' })}
+        <g class="a" style="--d:1.0s"><rect x="40" y="262" width="280" height="64" rx="10" fill="none" stroke="#4a525b" stroke-width="1.5"/></g>
+        ${tbTick(180, 307, 34, '1194:16:', 47, 5, 1.1, TB_W)}
+        ${T(180, 420, 22, 'WHAT HAPPENS', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:2.8s' })}
+        <g class="a pop box" style="--d:3.2s">${T(180, 462, 32, 'AT ZERO?', { f: TB_A, w: 800, ls: 2 })}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Liu Cixin’s *The Three-Body Problem.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#15171c"/>
+          ${T(180, 188, 10, 'THE', { f: TB_A, w: 800, ls: 4 })}
+          ${T(180, 210, 18, 'THREE-BODY', { f: '#fff', w: 800, ls: 1.5 })}
+          ${T(180, 232, 18, 'PROBLEM', { f: '#fff', w: 800, ls: 1.5 })}
+          ${tbSun(150, 286, 13, TB_A)}${tbSun(214, 272, 9, TB_R)}${tbSun(200, 318, 7, TB_W)}
+          ${T(180, 354, 8, 'LIU CIXIN', { f: TB_A, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — 1967, Cultural Revolution: a lone physicist under the crowd's placards; his daughter watches
+    {
+      dur: 4.4, caps: [{ at: 0, text: '*1967,* China’s Cultural Revolution.' }, { at: 2.2, text: 'Young astrophysicist *Ye Wenjie* loses her father.' }],
+      svg: `
+        ${T(180, 112, 12, 'CHINA', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 166, 50, '1967', { f: TB_RED, w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M24 420 H336" stroke="var(--ink)" stroke-width="1.8"/>
+        <g class="a" style="--d:.5s"><rect x="140" y="400" width="80" height="20" fill="#cfc6b4" stroke="var(--ink)" stroke-width="1.4"/><g transform="translate(180 400)">${fig(2.2, 'var(--ink)')}</g></g>
+        ${[40, 78, 282, 320].map((x, i) => `<g class="a" style="--d:${(.7 + i * .1).toFixed(2)}s"><g transform="translate(${x} 420)">${fig(1.9, 'oklch(58% .01 75)')}</g><path d="M${x + 7} 404 V330" stroke="var(--ink-soft)" stroke-width="1.6"/><rect x="${x - 8}" y="300" width="30" height="34" rx="2" fill="${TB_RED}"/></g>`).join('')}
+        ${T(180, 262, 11, 'HER FATHER, A PHYSICIST', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:1.4s' })}
+        <path class="a" style="--d:1.4s" d="M180 270 V330" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <g class="a" style="--d:2.2s"><g transform="translate(180 500)">${fig(1.6, TB_B)}</g>${T(222, 494, 10, 'YE WENJIE', { f: TB_B, w: 800, ls: 2, a: 'start' })}</g>`,
+    },
+    // 3 — Red Coast: a secret military base with a giant radar dish on a mountain
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'Years later, she is sent to *Red Coast,*' }, { at: 2.2, text: 'a secret base with a giant *radar dish.*' }],
+      svg: `
+        ${T(180, 116, 12, 'TOP SECRET', { f: TB_R, w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 160, 34, 'RED COAST', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M0 520 L60 478 L118 430 H242 L300 478 L360 520 Z" fill="#2a3038"/>
+        <g class="a" style="--d:.5s" fill="#3b434d">${[[128, 20, 14], [214, 26, 18], [244, 0, 0]].filter(([, w]) => w).map(([x, w, h]) => `<rect x="${x}" y="${430 - h}" width="${w}" height="${h}"/>`).join('')}<rect x="131" y="420" width="4" height="4" fill="${TB_A}" opacity=".8"/><rect x="219" y="417" width="4" height="4" fill="${TB_A}" opacity=".8"/></g>
+        <g class="a" style="--d:.8s">
+          <path d="M152 430 L161 366 H171 L180 430 Z" fill="#9aa4ad"/>
+          <circle cx="166" cy="366" r="6" fill="#9aa4ad"/>
+          <g transform="translate(180 340) rotate(35)">
+            <path d="M-70 0 Q0 54 70 0 Z" fill="#cfd5da" stroke="#9aa4ad" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M-46 12 L0 -50 L46 12" fill="none" stroke="#9aa4ad" stroke-width="2"/>
+            <circle cy="-50" r="4" fill="${TB_R}"/>
+          </g>
+        </g>
+        <g transform="translate(180 340) rotate(35)">${[0, 1, 2].map((k) => `<path class="draw" pathLength="100" style="--len:100;--d:${(2.0 + k * .35).toFixed(2)}s;--t:.6s" d="M${-(14 + k * 9)} ${-80 - k * 20} Q0 ${-92 - k * 22} ${14 + k * 9} ${-80 - k * 20}" fill="none" stroke="${TB_BL}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>
+        ${pill(180, 478, 0, 0, '#4a525b', 'GIANT RADAR DISH', { d: 2.2, pop: 1 })}`,
+    },
+    // 4 — present day: top physicists give up; their formulas are struck out; a note says physics never existed
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Today, top physicists are *giving up,*' }, { at: 2.2, text: 'one after another.' }],
+      svg: `
+        ${T(180, 112, 12, 'TODAY', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><rect x="40" y="140" width="280" height="200" rx="6" fill="${TB_CH}" stroke="#6b5a3e" stroke-width="6"/></g>
+        ${[[180, 186, 'E = mc²'], [180, 230, 'F = ma'], [180, 274, 'Δx·Δp ≥ ħ/2'], [180, 318, '∇·E = ρ/ε₀']].map(([x, y, f], i) => `${T(x, y, 22, f, { f: '#eef2ea', w: 600, c: 'a', st: `--d:${(.4 + i * .15).toFixed(2)}s` })}<line class="strike" style="animation-delay:${(1.4 + i * .3).toFixed(1)}s" x1="76" y1="${y - 7}" x2="284" y2="${y - 7}" stroke="${TB_R}" stroke-width="4" stroke-linecap="round"/>`).join('')}
+        <g class="a pop box" style="--d:2.8s"><g transform="rotate(-3 180 420)"><rect x="56" y="384" width="248" height="72" rx="3" fill="#fbf8f0" stroke="var(--ink)" stroke-width="1.4"/>${T(180, 414, 15, 'PHYSICS HAS', { f: 'var(--ink)', w: 800, ls: 1.5 })}${T(180, 438, 15, 'NEVER EXISTED.', { f: 'var(--ink)', w: 800, ls: 1.5 })}</g></g>
+        ${T(180, 490, 10, 'A NOTE LEFT BEHIND', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:3.1s' })}`,
+    },
+    // 5 — Wang Miao, nanomaterials scientist: a countdown in every photo he takes
+    {
+      dur: 4.4, caps: [{ at: 0, text: '*Wang Miao,* a nanomaterials scientist,' }, { at: 2.2, text: 'sees a *countdown* in every photo he takes.' }],
+      svg: `
+        ${T(180, 112, 12, 'NANOMATERIALS SCIENTIST', { f: TB_B, w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 34, 'WANG MIAO', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${[[30, -4], [134, 2], [238, -2]].map(([x, r], i) => `<g class="a" style="--d:${(.6 + i * .25).toFixed(2)}s"><g transform="rotate(${r} ${x + 46} 270)">
+          <rect x="${x}" y="200" width="92" height="112" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="${x + 7}" y="207" width="78" height="76" fill="${TB_BL}"/>
+          <path d="M${x + 7} 283 L${x + 30} 254 L${x + 48} 270 L${x + 64} 248 L${x + 85} 283 Z" fill="#5c8a5a"/>
+          <circle cx="${x + 66}" cy="224" r="7" fill="#fff" opacity=".9"/>
+          <g class="a" style="--d:${(2.2 + i * .2).toFixed(1)}s">${tbMono(x + 46, 300, 10, `1194:16:${37 - i * 5}`, TB_R)}</g>
+        </g></g>`).join('')}
+        <g class="a" style="--d:.4s"><g transform="translate(180 444)">${fig(2.6, 'var(--ink)')}</g><rect x="168" y="394" width="26" height="17" rx="3" fill="var(--ink-soft)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="181" cy="402.5" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/></g>
+        ${pill(180, 488, 0, 0, TB_R, 'COUNTING DOWN', { d: 2.8, pop: 1 })}`,
+    },
+    // 6 — then the countdown floats in his vision over the city, ticking down
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Then it floats *before his eyes,*' }, { at: 2.0, text: 'ticking down, *wherever he looks.*' }],
+      svg: `
+        ${T(180, 130, 12, 'IN HIS VISION', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><path d="M0 520 V470 H30 V440 H58 V470 H80 V420 H112 V470 H130 V450 H160 V400 H190 V470 H214 V436 H246 V470 H262 V410 H296 V470 H320 V446 H344 V470 H360 V520 Z" fill="#2a3038"/>
+          ${[[44, 452], [92, 440], [176, 420], [176, 440], [230, 452], [276, 430], [280, 452], [330, 460]].map(([x, y]) => `<rect x="${x}" y="${y}" width="5" height="6" fill="${TB_A}" opacity=".7"/>`).join('')}</g>
+        <g class="a" style="--d:.4s"><rect x="40" y="226" width="280" height="64" rx="10" fill="none" stroke="#4a525b" stroke-width="1.5"/></g>
+        ${tbTick(180, 271, 34, '1185:02:', 14, 4, .5, TB_W)}
+        <g class="a pop box" style="--d:2.2s">${T(180, 352, 20, 'WHAT HAPPENS AT ZERO?', { f: TB_A, w: 800, ls: 1.5 })}</g>`,
+    },
+    // 7 — the VR game "Three Body": a screen with a desert under three suns, and the headset that takes him there
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'He logs into a strange *VR game*' }, { at: 2.2, text: 'called *Three Body.*' }],
+      svg: `
+        ${T(180, 112, 12, 'VIRTUAL REALITY', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">
+          <rect x="44" y="140" width="272" height="196" rx="8" fill="#15171c" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M52 290 Q120 274 180 284 T308 278 V328 H52 Z" fill="#8a6a3e"/>
+          ${tbSun(110, 230, 12, TB_A)}${tbSun(196, 204, 8, TB_R)}${tbSun(262, 246, 6, TB_W)}
+        </g>
+        <g class="a pop box" style="--d:2.2s">${T(180, 182, 26, 'THREE BODY', { f: '#fff', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.9s">
+          <rect x="86" y="408" width="188" height="16" rx="8" fill="var(--ink-soft)"/>
+          <rect x="112" y="386" width="136" height="60" rx="18" fill="var(--ink)"/>
+          <rect x="122" y="396" width="116" height="40" rx="12" fill="#2f3a48"/>
+          <path d="M132 408 Q160 400 192 404" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/>
+        </g>
+        ${T(180, 484, 10, 'HEADSET', { f: 'var(--ink-soft)', w: 800, ls: 3, c: 'a', st: '--d:1.1s' })}`,
+    },
+    // 8 — the game world: calm Stable Eras (even days) break into Chaotic Eras (days that burn or freeze)
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Its world swings from calm *Stable Eras*' }, { at: 2.4, text: 'to *Chaotic Eras* that burn or freeze it.' }],
+      svg: `
+        ${T(180, 112, 12, 'INSIDE THE GAME', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 28, 'SUNRISE?', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(40, 206, 11, 'STABLE ERA', { f: TB_B, w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.4s' })}
+        <path class="a" style="--d:.4s" d="M40 290 H320" stroke="var(--ink)" stroke-width="1.8"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:.6s;--t:1.4s" d="M40 290 Q75 226 110 290 Q145 226 180 290 Q215 226 250 290 Q285 226 320 290" fill="none" stroke="${TB_A}" stroke-width="3" stroke-linecap="round"/>
+        ${[75, 145, 215, 285].map((x, i) => `<circle class="a" style="--d:${(.8 + i * .3).toFixed(1)}s" cx="${x}" cy="258" r="6" fill="${TB_A}"/>`).join('')}
+        ${T(40, 366, 11, 'CHAOTIC ERA', { f: TB_R, w: 800, ls: 2, a: 'start', c: 'a', st: '--d:2.4s' })}
+        <path class="a" style="--d:2.4s" d="M40 456 H320" stroke="var(--ink)" stroke-width="1.8"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:2.6s;--t:1.2s" d="M40 456 Q66 376 92 456 Q104 446 116 456 L196 456 Q240 330 284 456 Q302 444 320 456" fill="none" stroke="${TB_R}" stroke-width="3" stroke-linecap="round"/>
+        <circle class="a" style="--d:3.0s" cx="66" cy="420" r="9" fill="${TB_R}"/>
+        ${pill(84, 494, 0, 0, TB_R, 'BURN', { d: 3.0, pop: 1, sm: 1 })}
+        ${pill(156, 494, 0, 0, TB_B, 'FREEZE', { d: 3.2, pop: 1, sm: 1 })}
+        <path class="a" style="--d:3.2s" d="M120 446 H192" stroke="${TB_B}" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>
+        <circle class="a" style="--d:3.4s" cx="240" cy="396" r="12" fill="${TB_R}"/>`,
+    },
+    // 9 — the three-body problem itself: three suns on tangled paths no formula can predict
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Three suns pulling on each other.' }, { at: 2.2, text: '*No formula* can predict their paths.' }],
+      svg: `
+        ${T(180, 116, 12, 'THE', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 24, 'THREE-BODY PROBLEM', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        ${TB_ORB.map((d, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(.4 + i * .1).toFixed(1)}s;--t:3.4s" d="${d}" fill="none" stroke="${[TB_A, TB_R, TB_W][i]}" stroke-width="1.6" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+        ${TB_ORB.map((d, i) => `<g class="sunpath" style="offset-path:path('${d}');--t:3.4s;--d:${(.4 + i * .1).toFixed(1)}s"><g class="a" style="--d:.3s">${tbSun(0, 0, [10, 8, 6][i], [TB_A, TB_R, TB_W][i])}</g></g>`).join('')}
+        ${pill(180, 500, 0, 0, '#4a525b', 'NO FORMULA CAN PREDICT IT', { d: 2.4, pop: 1 })}`,
+    },
+    // 10 — the human computer: an emperor's army holding black (1) and white (0) flags
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'In the game, an emperor’s army' }, { at: 2.2, text: 'becomes a *human computer* to solve it.' }],
+      svg: `
+        ${T(180, 112, 12, 'MILLIONS OF SOLDIERS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 26, 'HUMAN COMPUTER', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => tbFlag(54 + c * 36, 236 + r * 50, ((r * 3 + c * 5 + r * c) % 3) !== 0, (2.2 + (r * 8 + c) * .02).toFixed(2))).join('')).join('')}</g>
+        <g class="a" style="--d:3.2s">
+          <rect x="96" y="478" width="22" height="15" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.4"/>${T(126, 492, 16, '= 1', { f: 'var(--ink)', w: 800, a: 'start' })}
+          <rect x="206" y="478" width="22" height="15" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>${T(236, 492, 16, '= 0', { f: 'var(--ink)', w: 800, a: 'start' })}
+        </g>`,
+    },
+    // 11 — open question: who built the game? who is on the other end?
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'Someone built this game.' }, { at: 1.9, text: '*Who is on the other end?*' }],
+      svg: `
+        ${T(180, 170, 22, 'WHO BUILT', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 204, 22, 'THE GAME?', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 286, 22, 'WHO IS ON', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:1.9s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 334, 34, 'THE OTHER END?', { f: TB_A, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.7s" opacity=".7">${tbSun(130, 440, 14, TB_A)}${tbSun(216, 418, 10, TB_R)}${tbSun(198, 476, 7, TB_W)}</g>`,
+    },
+    // 12 — wrap-up and closing question (picked by Serkan)
+    {
+      dur: 4.6, cap: 'A *hard sci-fi* mystery of physics, history and first contact.',
+      svg: `
+        ${T(180, 134, 13, 'HUGO AWARD · 2015', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 162, 14, 'THE', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.15s' })}
+        ${T(180, 196, 30, 'THREE-BODY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 230, 30, 'PROBLEM', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.25s' })}
+        ${T(180, 256, 12, 'LIU CIXIN · 2008', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 330, 20, 'IF SOMEONE OUT THERE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 360, 20, 'HEARD US,', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.6s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 402, 25, 'WOULD YOU ANSWER?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -2862,7 +3064,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
