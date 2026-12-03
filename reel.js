@@ -1816,6 +1816,239 @@
     },
   ];
 
+  /* ================= The Stainless Steel Rat (Harry Harrison, 1961) ================= */
+  // Steel greys + one signal red. Hero: a geometric steel rat emblem. Covers the first third only (no Angelina, no ending).
+  const SR = '#d8463a', SRL = '#ff8a72', SRD = '#9e2f25';
+  const ST = { hi: '#dfe5e8', lt: '#a9b4bb', md: '#6c7880', dk: '#46525a', ol: '#20282d' };
+  const srRat = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="sr-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ST.hi}"/><stop offset=".38" stop-color="${ST.lt}"/><stop offset=".8" stop-color="${ST.md}"/><stop offset="1" stop-color="#4f5a61"/></linearGradient></defs><path d="M-34 3 C-58 11 -80 13 -96 3 C-80 9 -58 9 -33 8 Z" fill="${ST.dk}"/><path d="M-26 9 C-28 13 -18 13 -16 10 M22 9 L26 12" stroke="${ST.ol}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-30 10 C-46 8 -44 -20 -22 -23 C-6 -26 8 -21 18 -15 C28 -10 40 -4 54 2 C48 7 38 9 26 9 Z" fill="url(#sr-steel)" stroke="${ST.ol}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-32 -10 C-24 -20 -10 -22 4 -19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="-17" r="5.6" fill="${ST.lt}" stroke="${ST.ol}" stroke-width="1.6"/><circle cx="14" cy="-17" r="2.6" fill="${ST.md}"/><circle cx="34" cy="-5" r="1.7" fill="${ST.ol}"/><circle cx="54" cy="2.5" r="2" fill="${ST.ol}"/><path d="M50 2 L64 -2 M50 3 L64 6" stroke="${ST.dk}" stroke-width=".8" stroke-linecap="round"/></g>`;
+  // side-view spaceship, nose to +x, ≈ 290 px wide at s = 1. mode: 'plan' (blueprint lines), 'solid' (silhouette)
+  const srShip = (x, y, s, o = {}) => {
+    const solid = o.mode === 'solid', fill = solid ? ST.lt : '#f6f1e4', sk = o.stroke || (solid ? ST.ol : 'var(--ink)');
+    const hull = 'M-128 -20 H70 Q118 -20 130 0 Q118 20 70 20 H-128 Q-138 20 -138 0 Q-138 -20 -128 -20Z';
+    const cabins = `<rect x="-96" y="-36" width="150" height="16" rx="3" fill="${fill}" stroke="${sk}" stroke-width="1.6"/>${solid ? '' : Array.from({ length: 12 }, (_, k) => `<rect x="${-90 + k * 12}" y="-31" width="5" height="5" rx="1" fill="var(--ink-soft)"/>`).join('')}`;
+    const pods = `<rect x="-92" y="20" width="56" height="10" rx="2" fill="${fill}" stroke="${sk}" stroke-width="1.4"/><rect x="-24" y="20" width="56" height="10" rx="2" fill="${fill}" stroke="${sk}" stroke-width="1.4"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${o.cabins === false ? '' : o.cabinsWrap ? o.cabinsWrap(cabins + pods) : cabins + pods}<rect x="-150" y="-14" width="13" height="9" rx="2" fill="${solid ? ST.md : fill}" stroke="${sk}" stroke-width="1.4"/><rect x="-150" y="5" width="13" height="9" rx="2" fill="${solid ? ST.md : fill}" stroke="${sk}" stroke-width="1.4"/><path d="${hull}" fill="${fill}" stroke="${sk}" stroke-width="${solid ? 1.6 : 2}" stroke-linejoin="round"/>${solid ? '' : '<path d="M-110 0 H96" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="3 6"/>'}${o.extra || ''}</g>`;
+  };
+  const SR_HULL = 'M-128 -20 H70 Q118 -20 130 0 Q118 20 70 20 H-128 Q-138 20 -138 0 Q-138 -20 -128 -20Z';
+  const srStars = (pts) => pts.map(([x, y], i) => `<circle class="a glow" style="--d:${(i * .2).toFixed(1)}s" cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('');
+  const STEEL_RAT = [
+    // 0 — hook
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'A perfect society has one problem left:' }, { at: 2.3, text: '*its last thief.*' }],
+      svg: `
+        ${srStars([[46, 96], [306, 84], [322, 300], [40, 330], [250, 410]])}
+        ${T(180, 150, 22, 'WHAT DOES A', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 190, 26, 'PERFECT SOCIETY', { f: ST.hi, w: 800, ls: 2, c: 'a', st: '--d:.5s' })}
+        ${T(180, 228, 22, 'DO WITH ITS', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
+        <g class="a pop box" style="--d:2.4s">${T(180, 286, 36, 'LAST THIEF?', { f: SRL, w: 800, ls: 2 })}</g>
+        <path class="a" style="--d:.4s" d="M24 470 H336" stroke="${ST.dk}" stroke-width="1.4"/>
+        <g class="squad" style="--tx:260px;--ty:0px;animation-delay:.6s;animation-duration:3s;animation-timing-function:ease-out">${srRat(-80, 460, .8)}</g>`,
+    },
+    // 1 — title card
+    {
+      dur: 2.2, cap: 'Harry Harrison’s *The Stainless Steel Rat.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="92" y="150" width="176" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="103" y="161" width="154" height="204" rx="3" fill="#1d2428"/>
+          ${T(180, 200, 9, 'THE STAINLESS', { f: SRL, ls: 3, w: 700 })}
+          ${T(180, 228, 20, 'STEEL RAT', { f: '#fff', w: 800, ls: 2 })}
+          ${srRat(186, 290, .9)}
+          ${T(180, 344, 8, 'HARRY HARRISON', { f: SRL, ls: 3 })}
+        </g>`,
+    },
+    // 2 — the world: crime is 99 % gone
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'The far future: crime is all but *extinct.*' }, { at: 2.2, text: 'Only *one percent* is left.' }],
+      svg: (() => {
+        const RR = 6, RC = 6;
+        const dots = Array.from({ length: 100 }, (_, i) => { const r = Math.floor(i / 10), c = i % 10; return `<circle class="a" style="--d:${(.5 + r * .07).toFixed(2)}s" cx="${90 + c * 20}" cy="${236 + r * 20}" r="5" fill="${ST.lt}"/>`; }).join('');
+        const rx = 90 + RC * 20, ry = 236 + RR * 20;
+        return `
+        ${T(180, 112, 12, 'IN THE FAR FUTURE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 170, 56, '99%', { f: 'var(--ink)', w: 800, ls: 3 })}</g>
+        ${T(180, 198, 12, 'OF ALL CRIME IS GONE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.5s' })}
+        ${dots}
+        <g class="a pop box" style="--d:2.3s"><circle cx="${rx}" cy="${ry}" r="6" fill="${SR}"/></g>
+        <g class="a" style="--d:2.4s"><circle class="halo" style="animation-delay:2.5s" cx="${rx}" cy="${ry}" r="9" fill="none" stroke="${SR}" stroke-width="2"/></g>
+        ${pill(180, 462, 0, 0, SR, 'ONE PERCENT LEFT', { d: 2.7, pop: 1 })}`;
+      })(),
+    },
+    // 3 — a society of steel with almost no gaps; the rat slips into the only one
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'A society of *ferroconcrete and stainless steel,*' }, { at: 2.2, text: 'where only *a steel rat* finds the gaps.' }],
+      svg: (() => {
+        const X0 = 40, PW = 70, Y0 = 200, PH = 45, YF = 470, GX = 168, GW = 24, GH = 15;
+        const plates = Array.from({ length: 24 }, (_, i) => { const c = i % 4, r = Math.floor(i / 4), x = X0 + c * PW, y = Y0 + r * PH; return `<rect x="${x}" y="${y}" width="${PW}" height="${PH}" fill="#4f5a61" stroke="${ST.ol}" stroke-width="1.4"/><path d="M${x + 3} ${y + PH - 3} V${y + 3} H${x + PW - 3}" fill="none" stroke="${ST.lt}" stroke-width="1" opacity=".35"/>${[[6, 6], [PW - 6, 6], [6, PH - 6], [PW - 6, PH - 6]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="1.5" fill="${ST.lt}" opacity=".55"/>`).join('')}`; }).join('');
+        return `
+        ${T(180, 118, 13, 'A SOCIETY OF', { f: ST.lt, w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 160, 26, 'STAINLESS STEEL', { f: ST.hi, w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.4s">${plates}<rect x="${GX}" y="${YF - GH}" width="${GW}" height="${GH}" fill="#0b0e10"/><path d="M24 ${YF} H336" stroke="${ST.lt}" stroke-width="1.6"/></g>
+        <g class="squad" style="--tx:220px;--ty:0px;animation-delay:.9s;animation-duration:2.2s;animation-timing-function:ease-out"><g class="fadeTo" style="animation-delay:3.1s;animation-duration:.4s">${srRat(-62, YF - 12.5 * .42, .42)}</g></g>
+        <g class="a" style="--d:1.8s"><path d="M${GX + GW / 2} ${YF + 4} V${YF + 18}" stroke="${SRL}" stroke-width="1.4" stroke-linecap="round"/></g>
+        ${T(GX + GW / 2, 502, 10, 'THE ONLY GAP', { f: SRL, w: 800, ls: 2, c: 'a', st: '--d:1.9s' })}`;
+      })(),
+    },
+    // 4 — Slippery Jim, master of disguise
+    {
+      dur: 4.6, caps: [{ at: 0, text: '*Slippery Jim* diGriz: thief, con man,' }, { at: 2.2, text: 'and a *master of disguise.*' }],
+      svg: (() => {
+        const card = (rot, dx, dy, d, name, bg, extra) => `<g transform="translate(${180 + dx} ${300 + dy}) rotate(${rot})"><g class="a pop box" style="--d:${d}s">
+          <rect x="-75" y="-48" width="150" height="96" rx="6" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="-64" y="-36" width="44" height="72" rx="2" fill="${bg}"/>
+          <g transform="translate(-42 34)">${fig(2, ST.md)}${extra}</g>
+          ${T(-12, -26, name.length > 10 ? 9 : 10, name, { f: 'var(--ink)', w: 800, ls: .5, a: 'start' })}
+          <rect x="-12" y="-14" width="70" height="3" rx="1.5" fill="var(--ink-soft)" opacity=".5"/><rect x="-12" y="0" width="50" height="3" rx="1.5" fill="var(--ink-soft)" opacity=".5"/><rect x="-12" y="14" width="60" height="3" rx="1.5" fill="var(--ink-soft)" opacity=".5"/>
+        </g></g>`;
+        const glasses = `<g fill="none" stroke="${ST.ol}" stroke-width="1.3"><circle cx="-3.4" cy="-51" r="3"/><circle cx="3.4" cy="-51" r="3"/><path d="M-.4 -51 H.4"/></g>`;
+        const cap = `<path d="M-9 -58 H9 V-62 Q0 -67 -9 -62Z" fill="${ST.ol}"/><rect x="-9" y="-59.5" width="18" height="2.2" fill="${SR}"/><path d="M7 -58 H13" stroke="${ST.ol}" stroke-width="2" stroke-linecap="round"/>`;
+        return `
+        ${T(180, 112, 12, 'JAMES BOLIVAR DIGRIZ', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 30, 'SLIPPERY JIM', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        ${card(-5, -12, -44, .6, 'J. DIGRIZ', '#d9d2c2', '')}
+        ${card(0, 0, 0, 1.0, 'GRAND DUKE', '#cfd8dc', glasses)}
+        ${card(5, 12, 44, 1.4, 'ADMIRAL THAR', '#e3d3c8', cap)}
+        ${pill(180, 466, 0, 0, SR, 'MASTER OF DISGUISE', { d: 2.3, pop: 1 })}`;
+      })(),
+    },
+    // 5 — job one: tunnel into a government warehouse, relabel the goods, sell them legally
+    {
+      dur: 5.0, caps: [{ at: 0, text: 'Job one: a tunnel into a *government warehouse,*' }, { at: 2.4, text: '*new labels* on the goods, then sell them *legally.*' }],
+      svg: (() => {
+        const can = (lab) => `<rect x="-5" y="-6.5" width="10" height="13" rx="1.5" fill="${ST.hi}" stroke="var(--ink)" stroke-width="1"/><rect x="-5" y="-2" width="10" height="5" fill="${lab}"/>`;
+        const route = 'M240 323 V398 H120 V323';
+        const bld = (x, l1, l2) => `<rect x="${x}" y="250" width="100" height="80" fill="#fff" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.8"/><rect x="${x - 4}" y="246" width="108" height="5" fill="var(--ink)"/>${T(x + 50, 278, 9, l1, { f: 'var(--ink)', w: 800, ls: 1.5 })}${T(x + 50, 291, 9, l2, { f: 'var(--ink-soft)', w: 800, ls: 1.5 })}`;
+        return `
+        ${T(180, 112, 12, 'JOB ONE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 34, 'THE HEIST', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.3s">
+          <rect x="24" y="190" width="312" height="272" rx="6" fill="#efe9dc" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <path d="M24 330 H336" stroke="var(--ink)" stroke-width="1.6"/>
+          <g stroke="var(--ink-soft)" stroke-width="1" opacity=".45">${Array.from({ length: 14 }, (_, k) => `<path d="M${36 + k * 22} 346 l-8 8 M${46 + k * 22} 380 l-8 8 M${32 + k * 22} 428 l-8 8"/>`).join('')}</g>
+        </g>
+        <g class="a" style="--d:.5s">${bld(44, 'HIS', 'WAREHOUSE')}${bld(216, 'GOVERNMENT', 'WAREHOUSE')}</g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1.1s" d="M120 330 V398 H240 V330" fill="none" stroke="${SR}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${T(180, 418, 9, 'TUNNEL', { f: SRD, w: 800, ls: 2, c: 'a', st: '--d:1.6s' })}
+        ${[0, 1, 2].map((k) => { const d = 2.0 + k * .3; return `<g class="sunpath" style="offset-path:path('${route}');--t:1.3s;--d:${d.toFixed(1)}s;animation-timing-function:ease-in-out"><g class="a" style="--d:${(d - .2).toFixed(1)}s"><g class="fadeTo" style="animation-delay:${(d + 1.3).toFixed(1)}s;animation-duration:.3s">${can(ST.md)}</g></g></g>`; }).join('')}
+        ${[0, 1, 2].map((k) => `<g class="a pop box" style="--d:${(3.4 + k * .15).toFixed(2)}s"><g transform="translate(${66 + k * 15} 323)">${can(SR)}</g></g>`).join('')}
+        ${pill(94, 206, 0, 0, SR, 'SOLD LEGALLY', { d: 3.8, pop: 1 })}`;
+      })(),
+    },
+    // 6 — job two: an armoured money truck, and every exit is covered
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Job two: an armoured *money truck…*' }, { at: 2.2, text: '…and every exit is *already covered.*' }],
+      svg: (() => {
+        const car = `<rect x="-12" y="-7" width="24" height="14" rx="3" fill="${ST.hi}" stroke="${ST.ol}" stroke-width="1.2"/><rect x="-3" y="-7" width="5" height="14" fill="${SR}"/>`;
+        const truck = `<rect x="-18" y="-9" width="26" height="18" rx="2" fill="${ST.lt}" stroke="${ST.ol}" stroke-width="1.4"/><rect x="9" y="-8" width="9" height="16" rx="2.5" fill="${ST.md}" stroke="${ST.ol}" stroke-width="1.2"/>`;
+        return `
+        ${T(180, 118, 12, 'JOB TWO', { f: ST.lt, w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 30, 'ONE MORE JOB', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.3s">
+          <rect x="285" y="186" width="30" height="300" fill="#2b3338"/><rect x="250" y="305" width="110" height="30" fill="#2b3338"/>
+          <path d="M285 186 V486 M315 186 V305 M315 335 V486" stroke="${ST.dk}" stroke-width="1" stroke-dasharray="4 6"/>
+          <path d="M250 305 V230 H60 V410 H250 V335" fill="#20282d" stroke="${ST.lt}" stroke-width="2" stroke-linejoin="round"/>
+          ${T(155, 254, 9, 'MORAIO’S STORE', { f: ST.lt, w: 800, ls: 2 })}
+          ${T(232, 296, 8, 'GATE', { f: ST.lt, w: 800, ls: 2, a: 'end' })}
+        </g>
+        <g class="squad" style="--tx:118px;--ty:0px;animation-delay:.7s;animation-duration:1.5s;animation-timing-function:ease-in-out"><g class="a" style="--d:.4s"><g transform="translate(118 320)">${truck}</g></g></g>
+        <g class="squad" style="--tx:-70px;--ty:0px;animation-delay:2.0s;animation-duration:.9s;animation-timing-function:ease-out"><g transform="translate(400 320)">${car}</g></g>
+        <g class="squad" style="--tx:0px;--ty:110px;animation-delay:2.2s;animation-duration:.9s;animation-timing-function:ease-out"><g transform="translate(300 160) rotate(90)">${car}</g></g>
+        <g class="squad" style="--tx:0px;--ty:-280px;animation-delay:2.4s;animation-duration:1.0s;animation-timing-function:ease-out"><g transform="translate(300 660) rotate(90)">${car}</g></g>
+        ${pill(155, 470, 0, 0, SR, 'TRAPPED', { d: 3.3, pop: 1 })}`;
+      })(),
+    },
+    // 7 — caught by the Special Corps (Inskipp offers him a cigar)
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Caught, but not by the police:' }, { at: 2.2, text: 'by the secret *Special Corps.*' }],
+      svg: `
+        ${T(180, 150, 44, 'CAUGHT', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 180, 12, 'BUT NOT BY THE POLICE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.4s' })}
+        <path class="a" style="--d:.3s" d="M30 470 H330" stroke="var(--ink-soft)" stroke-width="1.4"/>
+        <g class="a" style="--d:.5s"><g transform="translate(262 436)">${fig(2.8, ST.dk)}</g><rect x="168" y="390" width="156" height="9" rx="2" fill="${ST.dk}"/><rect x="178" y="399" width="136" height="71" fill="${ST.md}"/><rect x="178" y="399" width="136" height="4" fill="${ST.ol}" opacity=".3"/></g>
+        <g class="a" style="--d:.8s"><g transform="translate(96 470)">${fig(2.8, 'var(--ink)')}</g></g>
+        <g class="a" style="--d:1.4s"><rect x="186" y="383" width="20" height="5.5" rx="2.7" fill="#8a5a3a"/><circle class="glow" cx="206" cy="385.7" r="1.8" fill="${SR}"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:1.6s;--t:1.4s" d="M207 380 q-5 -8 0 -15 t0 -15" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+        ${pill(180, 260, 0, 0, SR, 'SPECIAL CORPS', { d: 2.3, pop: 1 })}`,
+    },
+    // 8 — Inskipp the Uncatchable: from wanted man to head of the Corps
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Its chief: *Inskipp the Uncatchable,*' }, { at: 2.2, text: 'once the *greatest crook* in the galaxy.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE CORPS CHIEF', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 40, 'INSKIPP', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.5s">
+          <rect x="96" y="206" width="168" height="226" rx="3" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.6"/>
+          ${T(180, 252, 30, 'WANTED', { f: 'var(--ink)', w: 800, ls: 3 })}
+          <rect x="140" y="266" width="80" height="88" rx="2" fill="#d9d2c2"/>
+          <g transform="translate(180 352)">${fig(2.5, ST.dk)}</g>
+          ${T(180, 382, 12, 'THE UNCATCHABLE', { f: 'var(--ink)', w: 800, ls: 1.5 })}
+          <rect x="128" y="396" width="104" height="3" rx="1.5" fill="var(--ink-soft)" opacity=".5"/><rect x="146" y="406" width="68" height="3" rx="1.5" fill="var(--ink-soft)" opacity=".5"/>
+        </g>
+        <line class="strike" style="animation-delay:1.4s" x1="108" y1="241" x2="252" y2="241" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+        ${pill(180, 470, 0, 0, SR, 'NOW HEAD OF THE CORPS', { d: 2.3, pop: 1 })}`,
+    },
+    // 9 — the offer: who catches a thief? another thief.
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'His offer: who better to catch a thief' }, { at: 2.0, text: 'than *another thief?*' }],
+      svg: `
+        ${T(180, 196, 28, 'WHO CATCHES', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 240, 36, 'A THIEF?', { f: ST.hi, w: 800, ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 330, 26, 'ANOTHER', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.3s">${T(180, 392, 58, 'THIEF.', { f: SRL, w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:2.8s">${srRat(180, 470, .5)}</g>`,
+    },
+    // 10 — in the Corps records: a cargo liner's plans share the hull of a battleship
+    {
+      dur: 5.0, caps: [{ at: 0, text: 'In the Corps records: plans for a *cargo liner…*' }, { at: 2.4, text: '…built on the hull of a *battleship.*' }],
+      svg: (() => {
+        const S = .78, CX = 190, YA = 300, YB = 412, BOW = CX + 130 * S, STERN = CX - 138 * S;
+        const guns = [-84, -22, 40].map((x, i) => `<g class="a pop box" style="--d:${(2.7 + i * .15).toFixed(2)}s"><rect x="${x - 10}" y="-33" width="20" height="13" rx="3" fill="${SR}" stroke="${SRD}" stroke-width="1.4"/><path d="M${x + 10} -29 H${x + 32} M${x + 10} -24 H${x + 32}" stroke="${SRD}" stroke-width="2.6" stroke-linecap="round"/></g>`).join('');
+        return `
+        ${T(180, 112, 12, 'IN THE CORPS RECORDS', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 160, 32, 'CARGO LINER', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+        <line class="strike" style="animation-delay:2.9s" x1="54" y1="149" x2="306" y2="149" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:3.2s">${T(180, 206, 34, 'BATTLESHIP', { f: SR, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.3s">
+          <rect x="22" y="236" width="316" height="226" rx="6" fill="#e3e9ec" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <g stroke="#9aa6ae" stroke-width=".8" opacity=".5">${Array.from({ length: 15 }, (_, k) => `<path d="M${38 + k * 20} 240 V458"/>`).join('')}${Array.from({ length: 11 }, (_, k) => `<path d="M26 ${250 + k * 20} H334"/>`).join('')}</g>
+        </g>
+        <g class="a" style="--d:.6s">${srShip(CX, YA, S)}</g>
+        <g transform="translate(${CX} ${YA}) scale(${S})"><path class="draw" pathLength="100" style="--len:100;--d:1.2s;--t:.9s" d="${SR_HULL}" fill="none" stroke="${SR}" stroke-width="3" stroke-linejoin="round"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:1.9s;--t:.5s" d="M${STERN.toFixed(1)} ${YA + 20 * S} V${YB - 20 * S}" fill="none" stroke="${SR}" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:1.9s;--t:.5s" d="M${BOW.toFixed(1)} ${YA} V${YB}" fill="none" stroke="${SR}" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <g class="a" style="--d:2.4s">${srShip(CX, YB, S, { cabins: false, stroke: SRD })}</g>
+        <g transform="translate(${CX} ${YB}) scale(${S})">${guns}</g>
+        ${pill(CX, (YA + YB) / 2 + 4, 0, 0, SR, 'SAME HULL', { d: 2.5, pop: 1 })}`;
+      })(),
+    },
+    // 11 — someone is building a warship on peaceful Cittanuvo. Who? (no answer)
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'On peaceful *Cittanuvo,* someone is building a warship.' }, { at: 2.2, text: '*Who?* That’s Jim’s first job.' }],
+      svg: (() => {
+        const orbit = 'M196 254 A200 200 0 0 1 258 458';
+        return `
+        ${srStars([[300, 90], [40, 150], [326, 250], [230, 520], [120, 210]])}
+        ${T(180, 124, 26, 'WHO IS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:2.2s">${T(180, 170, 34, 'BUILDING IT?', { f: SRL, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.3s"><circle cx="60" cy="420" r="200" fill="none" stroke="${ST.dk}" stroke-width="1" stroke-dasharray="2 4"/><circle cx="60" cy="420" r="112" fill="#5d7464"/><circle cx="30" cy="388" r="44" fill="#fff" opacity=".08"/><path d="M-52 430 Q20 410 172 436" stroke="#4b5f52" stroke-width="10" fill="none" opacity=".7"/></g>
+        ${T(60, 420, 10, 'CITTANUVO', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.5s' })}
+        <g class="sunpath" style="offset-path:path('${orbit}');offset-rotate:auto;--t:3.4s;--d:.5s;animation-timing-function:linear"><g class="a" style="--d:.4s">${srShip(0, 0, .24, { mode: 'solid' })}</g></g>`;
+      })(),
+    },
+    // 12 — wrap-up
+    {
+      dur: 4.6, cap: 'A witty sci-fi caper about *freedom* and *order.*',
+      svg: `
+        ${T(180, 150, 13, 'A SCI-FI CAPER', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 196, 30, 'THE STAINLESS', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 236, 34, 'STEEL RAT', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.35s' })}
+        ${T(180, 268, 12, 'HARRY HARRISON · 1961', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
+        ${T(180, 346, 18, 'IF A PERFECT SOCIETY', { f: SRD, w: 800, ls: 1.2, c: 'a', st: '--d:1.2s' })}
+        ${T(180, 374, 18, 'HAS NO ROOM FOR A RAT,', { f: SRD, w: 800, ls: 1.2, c: 'a', st: '--d:1.6s' })}
+        ${T(180, 422, 27, 'IS IT PERFECT?', { f: 'var(--red)', w: 800, ls: 1.5, c: 'a', st: '--d:2.3s' })}`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -1923,7 +2156,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
