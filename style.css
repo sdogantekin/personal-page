@@ -945,3 +945,7 @@ body.lightbox-open { overflow: hidden; }
 @keyframes rr-trailhead { 0% { opacity: 0; stroke-dashoffset: 0; } 1% { opacity: 1; } 100% { opacity: 1; stroke-dashoffset: -100; } }
 
 .book + .book { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
+
+.reel .daynight { opacity: 0; }
+.reel .active .daynight { animation: rr-daynight var(--t, 5s) ease-in-out both; animation-delay: var(--d, 0s); }
+@keyframes rr-daynight { 0%, 12% { opacity: 0; } 38%, 62% { opacity: var(--pk, .88); } 88%, 100% { opacity: 0; } }

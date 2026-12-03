@@ -512,27 +512,35 @@
           ${T(180, 302, 28, 'Ω', { f: '#fff', w: 800 })}
         </g>`,
     },
-    // 6 — hide from the hunters all day, then the arena (dark)
+    // 6 — all day and night in the hunt, then the arena in daylight
     {
-      dur: 8, dark: true, caps: [{ at: 0, text: 'On day one, he hides from the hunters.' }, { at: 3.8, text: 'Then he’s sent into the arena to *fight a robot.*' }],
-      svg: `
-        <g class="fadeTo" style="animation-duration:.8s;animation-delay:3.1s">
-          ${[[150, 24], [210, 90], [120, 156], [180, 222], [140, 288]].map(([h, x], k) => `<g class="bld" style="--d:${.3 + k * .12}s"><rect x="${x}" y="${420 - h}" width="58" height="${h}" fill="oklch(${28 + k * 2}% .012 75)" stroke="oklch(60% .012 75)" stroke-width="1.4"/>${Array.from({ length: Math.floor(h / 32) }, (_, r) => `<rect x="${x + 10}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="oklch(86% .1 85 / .8)"/><rect x="${x + 36}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="oklch(86% .1 85 / .8)"/>`).join('')}</g>`).join('')}
-          <rect class="a" x="0" y="420" width="360" height="56" fill="oklch(22% .012 75)" style="--d:.3s"/>
-          <line class="a" x1="0" y1="420" x2="360" y2="420" stroke="oklch(60% .012 75)" stroke-width="2" style="--d:.3s"/>
+      dur: 10, caps: [{ at: 0, text: 'He hides from the hunters all day and night,' }, { at: 5.7, text: 'then he’s sent into the arena to *fight a robot.*' }],
+      svg: (() => {
+        const bl = [[150, 24], [210, 90], [120, 156], [180, 222], [140, 288]];
+        const wins = (fill) => bl.map(([h, x]) => Array.from({ length: Math.floor(h / 32) }, (_, r) => `<rect x="${x + 10}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="${fill}"/><rect x="${x + 36}" y="${420 - h + 12 + r * 32}" width="9" height="12" fill="${fill}"/>`).join('')).join('');
+        const stars = [[40, 90], [96, 140], [150, 70], [220, 120], [262, 84], [320, 150], [70, 200], [330, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('');
+        return `
+        <g class="fadeTo" style="animation-duration:.8s;animation-delay:5.2s">
+          <g class="squad" style="--tx:240px;--ty:150px"><circle cx="62" cy="178" r="28" fill="oklch(86% .12 80 / .5)"/><circle cx="62" cy="178" r="18" fill="#f1b83f"/></g>
+          ${bl.map(([h, x], k) => `<g class="bld" style="--d:${.3 + k * .12}s"><rect x="${x}" y="${420 - h}" width="58" height="${h}" fill="oklch(${68 + k * 2}% .012 75)" stroke="var(--ink)" stroke-width="1.4"/></g>`).join('')}
+          <g class="a" style="--d:.3s"><rect x="0" y="420" width="360" height="56" fill="oklch(70% .02 75)"/><line x1="0" y1="420" x2="360" y2="420" stroke="var(--ink)" stroke-width="2"/></g>
+          <g class="a" style="--d:.5s">${wins('oklch(88% .02 85 / .9)')}</g>
+          <rect class="daynight" style="--t:5s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(20% .04 255)"/>
+          <g class="daynight" style="--t:5s;--d:0s;--pk:1">${stars}<circle cx="276" cy="150" r="16" fill="#ece6cf"/><circle cx="270" cy="146" r="16" fill="oklch(20% .04 255)"/>${wins('oklch(88% .13 85)')}</g>
           ${[[70, 1], [250, -1], [318, -1]].map(([x, dir], i) => `<g class="a" style="--d:${1 + i * .2}s"><g class="drift" style="--d:${i * 1.3}s">
-            <polygon points="${x},440 ${x + dir * 78},${414 - i * 4} ${x + dir * 78},462" fill="var(--red)" opacity=".34"/>
-            <circle cx="${x}" cy="436" r="7" fill="oklch(86% .01 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(86% .01 75)"/>
+            <polygon points="${x},440 ${x + dir * 78},${414 - i * 4} ${x + dir * 78},462" fill="var(--red)" opacity=".36"/>
+            <circle cx="${x}" cy="436" r="7" fill="oklch(24% .012 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(24% .012 75)"/>
           </g></g>`).join('')}
-          <g class="a" style="--d:.9s"><rect x="146" y="444" width="36" height="26" rx="2" fill="oklch(40% .04 60)" stroke="oklch(70% .02 75)" stroke-width="1.4"/><circle cx="164" cy="438" r="7" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/></g>
+          <g class="a" style="--d:.9s"><rect x="146" y="444" width="36" height="26" rx="2" fill="oklch(58% .05 60)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="164" cy="438" r="7" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/></g>
           ${pill(180, 112, 120, 26, 'var(--red)', 'THE HUNT', { d: .4, pop: 1, fs: 11 })}
         </g>
-
-        <defs><linearGradient id="ms-spot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient></defs>
-        <polygon class="a" points="160,190 200,190 280,452 80,452" fill="url(#ms-spot)" style="--d:3.50s"/>
-        <ellipse class="a" cx="180" cy="446" rx="140" ry="26" fill="oklch(96% .01 75 / .07)" stroke="oklch(96% .01 75 / .35)" stroke-width="1.5" style="--d:3.60s"/>
-        <ellipse class="a" cx="180" cy="446" rx="96" ry="17" fill="none" stroke="oklch(96% .01 75 / .22)" stroke-dasharray="3 5" style="--d:3.70s"/>
-        <g transform="translate(180 418) scale(.58) translate(-180 -418)"><g class="a" style="--d:3.90s"><g class="walk" style="--w:0s">
+        <g class="a" style="--d:5.6s">
+          <rect x="20" y="250" width="320" height="150" rx="18" fill="oklch(84% .01 75)" stroke="var(--ink)" stroke-width="2"/>
+          ${Array.from({ length: 19 }, (_, k) => `<line x1="${36 + k * 16.5}" y1="266" x2="${36 + k * 16.5}" y2="392" stroke="oklch(70% .012 75)" stroke-width="1.4"/>`).join('')}
+          <ellipse cx="180" cy="436" rx="152" ry="34" fill="oklch(88% .05 80)" stroke="var(--ink)" stroke-width="2"/>
+          <ellipse cx="180" cy="424" rx="38" ry="7" fill="var(--ink)" opacity=".2"/>
+        </g>
+<g transform="translate(180 418) scale(.42) translate(-180 -418)"><g class="a" style="--d:6.10s"><g class="walk" style="--w:0s">
           <g fill="#2c333b" stroke="#6b7885" stroke-width="1.6" stroke-linejoin="round">
             <rect x="148" y="300" width="26" height="110" rx="3"/><rect x="186" y="300" width="26" height="110" rx="3"/>
             <rect x="138" y="404" width="40" height="14" rx="3"/><rect x="182" y="404" width="40" height="14" rx="3"/>
@@ -547,12 +555,14 @@
           <path d="M168 214 H192 M168 224 H192 M168 234 H192" stroke="#6b7885" stroke-width="1.6"/>
           <rect class="glow" x="156" y="130" width="48" height="9" rx="2" fill="var(--red)"/>
         </g></g>
+
         </g>
-        <g class="a" style="--d:4.60s">
-          <circle cx="180" cy="428" r="6.5" fill="oklch(96% .01 75)"/>
-          <path d="M169 456 Q169 438 180 438 Q191 438 191 456Z" fill="oklch(96% .01 75)"/>
+        <g class="a" style="--d:6.8s">
+          <circle cx="180" cy="438" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/>
+          <path d="M169 466 Q169 448 180 448 Q191 448 191 466Z" fill="var(--accent)"/>
         </g>
-        ${pill(180, 100, 178, 26, 'var(--red)', 'TRIAL BY ORDEAL', { d: 3.70, pop: 1, fs: 11 })}`,
+        ${pill(180, 100, 178, 26, 'var(--ink)', 'TRIAL BY ORDEAL', { d: 5.9, pop: 1, fs: 11 })}`;
+      })(),
     },
     // 6b — the Black One appears (dark)
     {
