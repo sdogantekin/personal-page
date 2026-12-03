@@ -611,24 +611,16 @@
         <g class="a pop box" style="--d:4.2s">${T(180, 104, 26, 'TRIAL BY ORDEAL', { f: 'var(--ink)', w: 800, ls: 2 })}</g>`;
       })(),
     },
-    // 6b — the Black One appears (dark)
+    // 6b — the Black One appears (dark): darkness closes in around him, no face
     {
       dur: 4.2, dark: true, caps: [{ at: 0, text: 'Win, and something *darker* waits:' }, { at: 2.4, text: 'the *Black One.*' }],
       svg: `
-        <g transform="translate(0 36)">
-          <circle class="halo" cx="180" cy="220" r="100" fill="none" stroke="var(--accent)" stroke-width="2"/>
-          <g class="a pop box" style="--d:.4s">
-            <path d="M126 150 Q84 110 108 56 Q112 118 150 138Z" fill="#000" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M234 150 Q276 110 252 56 Q248 118 210 138Z" fill="#000" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
-            <ellipse cx="180" cy="220" rx="82" ry="102" fill="#000" stroke="var(--accent)" stroke-width="3"/>
-            <path class="glow" d="M128 200 L168 216 L128 220Z" fill="var(--red)"/>
-            <path class="glow" d="M232 200 L192 216 L232 220Z" fill="var(--red)"/>
-            <path d="M148 276 Q180 292 212 276" stroke="var(--accent)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-          </g>
-        </g>
-        <g class="a" style="--d:1.3s">
-          <circle cx="180" cy="448" r="6.5" fill="oklch(96% .01 75)"/>
-          <path d="M169 476 Q169 458 180 458 Q191 458 191 476Z" fill="oklch(96% .01 75)"/>
+        ${T(180, 118, 28, 'THE BLACK ONE', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:1.6s' })}
+        ${[[156, .35, .3], [118, .6, .7], [82, .9, 1.1]].map(([r, o, d]) => `<g class="a" style="--d:${d}s"><circle cx="180" cy="320" r="${r}" fill="#000" fill-opacity="${o}" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.6"/></g>`).join('')}
+        <g class="a" style="--d:2.4s"><circle class="halo" style="animation-delay:2.5s" cx="180" cy="320" r="82" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+        <g class="a" style="--d:.2s">
+          <circle cx="180" cy="320" r="6.5" fill="oklch(96% .01 75)"/>
+          <path d="M169 348 Q169 330 180 330 Q191 330 191 348Z" fill="oklch(96% .01 75)"/>
         </g>`,
     },
     // 7 — was he really guilty? (case file: GUILTY stamp, struck out, FRAMED?)
@@ -1048,29 +1040,29 @@
         <path class="draw" pathLength="100" style="--len:100;--d:2.2s;--t:.8s" d="M224 290 L290 290" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 6" stroke-linecap="round"/>
         <g class="a pop box" style="--d:1s">${T(180, 392, 44, 'PyrE', { f: TG, w: 800, ls: 3 })}</g>`,
     },
-    // 8 — the mind breaks through: jaunting through time (dark)
+    // 8 — the hunter is hunted: both sides of the war want PyrE, only Foyle knows where the Nomad is
     {
-      dur: 5.0, dark: true, caps: [{ at: 0, text: 'Cornered, Foyle’s mind breaks through:' }, { at: 2.6, text: 'he can jaunt through *time itself.*' }],
+      dur: 5.0, caps: [{ at: 0, text: 'Now *everyone* hunts him,' }, { at: 2.6, text: 'because only *Foyle* knows where the *PyrE* is.' }],
       svg: `
-        ${[[50, 150], [300, 130], [320, 400], [50, 430]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
-        <g class="a" style="--d:.2s"><circle cx="180" cy="290" r="112" fill="oklch(22% .02 50)" stroke="${TG}" stroke-width="4"/>
-          ${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${(180 + 98 * Math.sin(a)).toFixed(1)}" y1="${(290 - 98 * Math.cos(a)).toFixed(1)}" x2="${(180 + 106 * Math.sin(a)).toFixed(1)}" y2="${(290 - 106 * Math.cos(a)).toFixed(1)}" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/>`; }).join('')}</g>
-        <g class="a" style="--d:.6s"><g class="spin" style="animation-duration:3s"><line x1="180" y1="210" x2="180" y2="370" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity="0"/><line x1="180" y1="290" x2="180" y2="214" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
-        <g class="a" style="--d:.6s"><g class="spin" style="animation-duration:18s"><line x1="180" y1="230" x2="180" y2="350" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity="0"/><line x1="180" y1="290" x2="180" y2="240" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g>
-        <circle class="a" cx="180" cy="290" r="6" fill="${TG}" style="--d:.6s"/>
-        ${[[180, 172, .5], [263, 207, .38], [298, 290, .28], [263, 373, .2]].map(([x, y, o], i) => `<g class="a pop box" style="--d:${1.4 + i * .45}s">${person(x, y + 10, .8, `oklch(72% .17 55 / ${o})`)}</g>`).join('')}
-        <g class="a pop box" style="--d:3.4s">${person(180, 334, 1, TG)}</g>
-        <g class="a pop box" style="--d:2.4s">${T(180, 124, 24, 'THROUGH TIME', { f: TG, w: 800, ls: 4 })}</g>`,
+        ${T(180, 112, 22, 'THE HUNTER,', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.5s">${T(180, 152, 36, 'HUNTED', { f: TG, w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.8s"><circle cx="180" cy="352" r="56" fill="none" stroke="${TG}" stroke-width="1.4" stroke-dasharray="3 6"/></g>
+        <g class="a" style="--d:.7s">${person(180, 380, 1.3, TG)}</g>
+        ${[['PRESTEIGN', 180, 212, 'M180 222 V288'], ['INNER PLANETS', 84, 486, 'M96 470 L136 408'], ['OUTER SATELLITES', 276, 486, 'M264 470 L224 408']].map(([n, x, y, d], i) => `${T(x, y, 11, n, { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: `--d:${(1.1 + i * .3).toFixed(1)}s` })}<path class="draw" pathLength="100" style="--len:100;--d:${(1.5 + i * .3).toFixed(1)}s;--t:.9s" d="${d}" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>`).join('')}
+        ${pill(180, 258, 0, 0, TG, 'PyrE', { d: 3.2, pop: 1 })}`,
     },
-    // 9 — the stars
+    // 9 — open question: what will revenge cost him? (no ending)
     {
-      dur: 5.4, dark: true, caps: [{ at: 0, text: 'He gives humanity a choice:' }, { at: 2.8, text: 'destroy itself, or *reach for the stars.*' }],
+      dur: 5.4, dark: true, caps: [{ at: 0, text: 'Revenge turned a nobody into somebody.' }, { at: 2.8, text: '*But what will it cost him?*' }],
       svg: `
-        ${[[50, 150], [120, 120], [260, 130], [320, 170], [40, 290], [330, 330], [200, 90], [90, 230]].map(([x, y], i) => `<circle class="a glow" style="--d:${.3 + i * .15}s" cx="${x}" cy="${y}" r="${i % 3 ? 2 : 3.4}" fill="#fff"/>`).join('')}
-        <ellipse class="a" cx="180" cy="660" rx="260" ry="220" fill="oklch(40% .07 250)" style="--d:.1s"/>
-        <g class="a" style="--d:.6s">${person(180, 440, 1.1, TG)}</g>
-        ${[[70, 200], [290, 190], [180, 150]].map(([x, y], i) => `<path class="draw" pathLength="100" style="--len:100;--d:${2.6 + i * .3}s;--t:1.2s" d="M180 410 Q${(180 + x) / 2} ${(410 + y) / 2 - 30} ${x} ${y}" fill="none" stroke="${TG}" stroke-width="2.4" stroke-dasharray="4 7" stroke-linecap="round"/><g class="a pop box" style="--d:${3.4 + i * .3}s"><circle cx="${x}" cy="${y}" r="10" fill="#ffd27a"/><circle class="halo" style="animation-delay:${3.6 + i * .3}s" cx="${x}" cy="${y}" r="10" fill="#ffd27a" fill-opacity=".5"/></g>`).join('')}
-        <g class="a pop box" style="--d:2.4s">${T(180, 112, 17, 'THE STARS MY DESTINATION', { f: TG, w: 800, ls: 2.5 })}</g>`,
+        ${[[50, 150], [300, 130], [40, 330], [326, 360], [90, 440], [270, 460]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+        ${T(180, 124, 24, 'WHAT WILL', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.6s">${T(180, 178, 46, 'REVENGE', { f: TG, w: 800, ls: 4 })}</g>
+        ${T(180, 222, 30, 'COST HIM?', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:2.9s' })}
+        <g transform="translate(180 372) scale(.62) translate(-180 -260)">
+          <g class="a" style="--d:1.0s"><circle cx="180" cy="260" r="66" fill="oklch(34% .03 50)"/><path d="M84 450 Q84 340 180 322 Q276 340 276 450Z" fill="oklch(34% .03 50)"/></g>
+          <g class="a" style="--d:1.6s"><g class="glow" fill="none" stroke="${TG}" stroke-width="9" stroke-linecap="round"><path d="M160 202 L168 236 M180 198 L180 234 M200 202 L192 236 M122 256 L150 264 M124 280 L152 282 M130 302 L156 298 M238 256 L210 264 M236 280 L208 282 M230 302 L204 298"/></g></g>
+        </g>`,
     },
     // 10 — wrap-up
     {
