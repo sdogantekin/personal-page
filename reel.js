@@ -228,18 +228,19 @@
     {
       dur: 3.6, cap: 'Deep beneath the surface of *Mars,*',
       svg: `
-        ${T(46, 96, 11, 'MARS', { a: 'start', f: 'var(--ink-soft)', ls: 3, c: 'a' })}
-        <circle class="a" cx="180" cy="300" r="132" fill="${MARS}" stroke="var(--ink)" stroke-width="2"/>
-        <circle class="a" cx="180" cy="300" r="100" fill="none" stroke="oklch(30% .012 75 / .3)" stroke-dasharray="3 5" style="--d:.2s"/>
-        <circle class="a" cx="180" cy="300" r="62" fill="none" stroke="oklch(30% .012 75 / .3)" stroke-dasharray="3 5" style="--d:.3s"/>
-        <circle class="a" cx="180" cy="300" r="5" fill="var(--ink-soft)" style="--d:.5s"/>
-        ${T(180, 322, 9, 'CORE', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.5s' })}
-        <path class="draw" style="--len:50;--d:.5s;--t:.9s" d="M180 168 V218" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path class="draw" style="--len:80;--d:1.3s;--t:.8s" d="M140 218 H220" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        ${[0, .7].map((d) => `<circle class="miner" style="--d:${d + 1.1}s;--dy:46px" cx="180" cy="172" r="4.5" fill="var(--accent)"/>`).join('')}
-        <path class="draw" style="--len:80;--d:1.8s;--t:1.4s" d="M180 224 V292" stroke="oklch(30% .012 75 / .5)" stroke-width="1.6" stroke-dasharray="3 5" fill="none"/>
-        ${T(84, 172, 16, 'SURFACE', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
-        <g class="a pop box" style="--d:1.5s">${T(268, 226, 24, 'REDS', { f: 'var(--accent)', w: 800, ls: 2 })}</g>`,
+        ${T(180, 112, 12, 'MARS · CROSS-SECTION', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.15s">
+          <path d="M0 214 Q180 184 360 214 V470 H0 Z" fill="${MARS}"/>
+          <path d="M0 290 Q180 266 360 290 V470 H0 Z" fill="#000" opacity=".07"/>
+          <path d="M0 360 Q180 340 360 360 V470 H0 Z" fill="#000" opacity=".08"/>
+          <path d="M0 214 Q180 184 360 214" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        </g>
+        ${T(28, 186, 12, 'SURFACE', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.3s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:.5s;--t:.8s" d="M180 199 V396" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect class="land" style="--d:1.2s" x="64" y="380" width="232" height="30" rx="5" fill="oklch(30% .03 30)"/>
+        ${[96, 136, 224, 264].map((x, i) => `<g class="a" style="--d:${(1.5 + i * .12).toFixed(2)}s"><g transform="translate(${x} 406)">${fig(.75, 'var(--accent)')}</g></g>`).join('')}
+        <path class="draw" pathLength="100" style="--len:100;--d:2.0s;--t:.3s" d="M282 380 V358" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
+        ${pill(282, 344, 0, 0, 'var(--accent)', 'REDS', { d: 2.2, pop: 1 })}`,
     },
     // 2 — helium-3 mining
     {
@@ -397,7 +398,7 @@
         <line class="a" x1="40" y1="285" x2="320" y2="285" stroke="oklch(66% .05 200 / .25)" style="--d:.6s"/>
         <circle class="a" cx="180" cy="285" r="9" fill="none" stroke="var(--gold)" stroke-width="2" style="--d:.8s"/>
         ${squads()}
-        <g class="a pop box" style="--d:0.8s">${T(180, 102, 28, 'THE INSTITUTE', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
+        <g class="a pop box" style="--d:0.8s">${T(180, 118, 28, 'THE INSTITUTE', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 12 — wrap-up
     {
@@ -681,8 +682,8 @@
         ${T(180, 200, 36, 'THE PERFECT', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
         ${T(180, 246, 36, 'MURDER?', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
         <g class="a pop box" style="--d:1.9s">${T(180, 346, 26, 'IN A WORLD OF', { f: '#a58bff', w: 800, ls: 2 })}${T(180, 380, 26, 'MIND READERS.', { f: '#a58bff', w: 800, ls: 2 })}</g>
-        ${[80, 180, 280].map((x, i) => `<g class="a" style="--d:${2.0 + i * .15}s"><g transform="translate(${x} 528)">${fig(1.6, '#d9d3ff')}</g></g><circle class="halo" style="animation-delay:${2.3 + i * .45}s" cx="${x}" cy="487" r="12" fill="none" stroke="#a58bff" stroke-width="2"/>`).join('')}
-        ${[['M96 474 Q130 436 164 474', 2.5], ['M196 474 Q230 436 264 474', 2.65], ['M90 470 Q180 380 270 470', 2.8]].map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.5s" d="${d}" fill="none" stroke="#a58bff" stroke-width="2" stroke-linecap="round"/>`).join('')}`,
+        ${[80, 180, 280].map((x, i) => `<g class="a" style="--d:${2.0 + i * .15}s"><g transform="translate(${x} 492)">${fig(1.6, '#d9d3ff')}</g></g><circle class="halo" style="animation-delay:${2.3 + i * .45}s" cx="${x}" cy="451" r="12" fill="none" stroke="#a58bff" stroke-width="2"/>`).join('')}
+        ${[['M96 438 Q130 400 164 438', 2.5], ['M196 438 Q230 400 264 438', 2.65], ['M90 434 Q180 370 270 434', 2.8]].map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.5s" d="${d}" fill="none" stroke="#a58bff" stroke-width="2" stroke-linecap="round"/>`).join('')}`,
     },
     // 1 — title card
     {
@@ -804,7 +805,7 @@
         <g class="a" style="--d:.3s"><circle cx="180" cy="168" r="66" fill="#ffe7a3" fill-opacity=".22"/><line x1="180" y1="110" x2="180" y2="150" stroke="#c9a24a" stroke-width="3"/><circle cx="180" cy="152" r="8" fill="#c9a24a"/>${arms}</g>
         ${guests}
         <g class="a" style="--d:.9s"><rect x="140" y="414" width="80" height="12" rx="3" fill="oklch(50% .08 60)"/><rect x="150" y="426" width="6" height="30" fill="oklch(50% .08 60)"/><rect x="204" y="426" width="6" height="30" fill="oklch(50% .08 60)"/></g>
-        <rect class="lightsout" style="--t:5.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/>
+        <g opacity=".74"><rect class="lightsout" style="--t:5.4s;--d:0s" x="0" y="0" width="360" height="640" fill="oklch(10% .02 280)"/></g>
         <g class="a" style="--d:3.2s">${[[60, 330], [100, 370], [150, 340], [210, 330], [250, 372], [300, 340], [90, 300], [270, 300]].map(([x, y], i) => `<circle class="glow" style="animation-delay:${i * .15}s" cx="${x}" cy="${y}" r="3" fill="oklch(92% .02 85)"/>`).join('')}</g>
         <g class="a pop box" style="--d:3.9s"><g class="fadeTo" style="animation-duration:.5s;animation-delay:4.5s"><polygon points="${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8, r = k % 2 ? 24 : 58; return `${(180 + r * Math.cos(a)).toFixed(1)},${(300 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#fff"/></g></g>
         <g class="a pop box" style="--d:2.6s">${T(180, 130, 34, 'LIGHTS OUT', { f: '#fff', w: 800, ls: 3 })}</g>`;
@@ -887,6 +888,25 @@
   // The Vorga: the same ship as elsewhere, with its name painted on the hull
   const vorga = (x, y, s, label = 'VORGA') => spaceship(x, y, s, { label, hull: '#e3dccb', accent: '#c25a3a', glow: '#ffb347' });
   const flame = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="glow" style="animation-delay:${d}s" d="M0 0 C-18 -18 -12 -40 0 -64 C4 -44 20 -30 14 -12 C12 -4 6 0 0 0Z" fill="${TG}"/><path d="M0 0 C-8 -10 -5 -22 1 -34 C5 -24 10 -16 6 -8Z" fill="#ffd27a"/></g>`;
+  // tapered tattoo stripe (a brush stroke): thick at (x0,y0), pointed at (x2,y2), bent through control (cx,cy)
+  const tgStripe = ([x0, y0, cx, cy, x2, y2, w]) => {
+    const L1 = [], R1 = [];
+    for (let k = 0; k <= 10; k++) {
+      const t = k / 10, u = 1 - t;
+      const px = u * u * x0 + 2 * u * t * cx + t * t * x2, py = u * u * y0 + 2 * u * t * cy + t * t * y2;
+      const tx = 2 * u * (cx - x0) + 2 * t * (x2 - cx), ty = 2 * u * (cy - y0) + 2 * t * (y2 - cy), n = Math.hypot(tx, ty) || 1;
+      const hw = w / 2 * Math.pow(u, .7);
+      L1.push(`${(px - ty / n * hw).toFixed(1)} ${(py + tx / n * hw).toFixed(1)}`); R1.push(`${(px + ty / n * hw).toFixed(1)} ${(py - tx / n * hw).toFixed(1)}`);
+    }
+    return `M${L1.join(' L')} L${R1.reverse().join(' L')}Z`;
+  };
+  // Foyle's tiger mask: vertical bars down the forehead, long sweeps across the cheeks (mirrored), nothing on the jaw
+  const TG_STRIPES = (() => {
+    const half = [[163, 190, 160, 208, 170, 224, 8], [146, 196, 142, 214, 157, 228, 7], [110, 238, 126, 234, 142, 246, 8],
+      [108, 264, 134, 262, 162, 284, 11], [110, 288, 132, 288, 158, 306, 10], [120, 310, 136, 312, 154, 322, 8]];
+    const mir = ([x0, y0, cx, cy, x2, y2, w]) => [360 - x0, y0, 360 - cx, cy, 360 - x2, y2, w];
+    return [[180, 188, 186, 200, 181, 216, 9], ...half.flatMap((h) => [h, mir(h)])];
+  })();
   const TIGER = [
     // 0 — hook: a question the whole reel answers
     {
@@ -936,14 +956,14 @@
     // 2 — meet Gully Foyle: the nobody
     {
       dur: 4.0, caps: [{ at: 0, text: 'Meet Gully Foyle: crude, uneducated,' }, { at: 2.3, text: 'a crewman *nobody would miss.*' }],
-      svg: `
+      svg: `<g transform="translate(0 66)">
         <g class="a pop box" style="--d:.2s"><rect x="50" y="150" width="260" height="190" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M50 164 a14 14 0 0 1 14 -14 H296 a14 14 0 0 1 14 14 V186 H50Z" fill="var(--ink)"/>${T(70, 174, 10, 'SPACE CREW · ID', { f: '#fff', w: 700, ls: 2, a: 'start' })}</g>
         <g class="a" style="--d:.7s"><rect x="68" y="204" width="76" height="92" rx="8" fill="oklch(90% .01 75)" stroke="var(--border)" stroke-width="1.5"/>${person(106, 244, 1.2, 'oklch(62% .02 60)')}</g>
         <g class="a" style="--d:1.1s">${T(160, 224, 15, 'GULLY FOYLE', { a: 'start', w: 800 })}</g>
         <g class="a" style="--d:1.5s">${T(160, 250, 11, 'RANK    crewman', { a: 'start', f: 'var(--ink-soft)', ls: 1 })}</g>
         <g class="a" style="--d:1.9s">${T(160, 272, 11, 'SCHOOLING    none', { a: 'start', f: 'var(--ink-soft)', ls: 1 })}</g>
         <g class="a" style="--d:2.3s">${T(160, 294, 11, 'SKILLS    none', { a: 'start', f: 'var(--ink-soft)', ls: 1 })}</g>
-        <g class="a" style="--d:3.1s">${T(160, 316, 11, 'NOTES    forgettable', { a: 'start', f: 'var(--ink-soft)', ls: 1 })}</g>`,
+        <g class="a" style="--d:3.1s">${T(160, 316, 11, 'NOTES    forgettable', { a: 'start', f: 'var(--ink-soft)', ls: 1 })}</g></g>`,
     },
     // 3 — stranded on the Nomad; the Vorga flies past (dark)
     {
@@ -969,11 +989,9 @@
         ${[[70, 150], [290, 140], [50, 300], [320, 320], [100, 440], [270, 450], [180, 100]].map(([x, y], i) => `<circle class="a glow" style="--d:${i * .2}s" cx="${x}" cy="${y}" r="2.4" fill="${TG}"/>`).join('')}
         <g class="a" style="--d:.2s"><circle cx="180" cy="260" r="66" fill="oklch(34% .03 50)"/><path d="M84 450 Q84 340 180 322 Q276 340 276 450Z" fill="oklch(34% .03 50)"/></g>
         <circle class="halo" style="animation-delay:1.3s" cx="180" cy="260" r="70" fill="none" stroke="${TG}" stroke-width="3"/>
-        <g fill="none" stroke="${TG}" stroke-width="9" stroke-linecap="round">
-          <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:.6s" d="M160 202 L168 236"/><path class="draw" pathLength="100" style="--len:100;--d:.9s;--t:.6s" d="M180 198 L180 234"/><path class="draw" pathLength="100" style="--len:100;--d:1s;--t:.6s" d="M200 202 L192 236"/>
-          <path class="draw" pathLength="100" style="--len:100;--d:1.1s;--t:.6s" d="M122 256 L150 264"/><path class="draw" pathLength="100" style="--len:100;--d:1.2s;--t:.6s" d="M124 280 L152 282"/><path class="draw" pathLength="100" style="--len:100;--d:1.3s;--t:.6s" d="M130 302 L156 298"/>
-          <path class="draw" pathLength="100" style="--len:100;--d:1.4s;--t:.6s" d="M238 256 L210 264"/><path class="draw" pathLength="100" style="--len:100;--d:1.5s;--t:.6s" d="M236 280 L208 282"/><path class="draw" pathLength="100" style="--len:100;--d:1.6s;--t:.6s" d="M230 302 L204 298"/>
-        </g>
+        <defs><clipPath id="tg-head"><circle cx="180" cy="260" r="66"/></clipPath></defs>
+        <g clip-path="url(#tg-head)">${TG_STRIPES.map((st, i) => `<path class="a" style="--d:${(.7 + i * .09).toFixed(2)}s" d="${tgStripe(st)}" fill="${TG}"/>`).join('')}</g>
+        ${T(180, 240, 12, 'NOMAD', { f: TG, w: 800, ls: 3, c: 'a', st: '--d:2.0s' })}
                 <g class="a pop box" style="--d:2.8s">${T(180, 506, 44, 'REVENGE.', { f: TG, w: 800, ls: 3 })}</g>`,
     },
     // 5 — self-taught: from crewman to dandy
@@ -981,7 +999,7 @@
       dur: 5.0, caps: [{ at: 0, text: 'He teaches himself everything,' }, { at: 2.6, text: 'then storms high society *in disguise.*' }],
       svg: `
         <g class="a" style="--d:.2s"><line x1="24" y1="402" x2="336" y2="402" stroke="var(--ink)" stroke-width="2"/></g>
-        <g class="a" style="--d:.2s"><g class="fadeTo" style="animation-duration:.6s;animation-delay:3.2s"><g transform="translate(66 401)">${fig(1.7, 'oklch(58% .02 60)')}</g></g></g>
+        <g class="a" style="--d:.2s"><g transform="translate(66 401)" opacity=".3">${fig(1.7, 'oklch(58% .02 60)')}</g><g class="fadeTo" style="animation-duration:.6s;animation-delay:3.2s"><g transform="translate(66 401)">${fig(1.7, 'oklch(58% .02 60)')}</g></g></g>
         ${[[0, 70, 'oklch(62% .12 30)'], [1, 56, 'oklch(66% .1 250)'], [2, 64, 'oklch(70% .12 150)'], [3, 50, TG]].map(([k, w, c]) => `<g class="a pop box" style="--d:${1 + k * .5}s"><rect x="${180 - w / 2}" y="${382 - k * 20}" width="${w}" height="18" rx="3" fill="${c}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${180 - w / 2 + 8}" y1="${391 - k * 20}" x2="${180 + w / 2 - 8}" y2="${391 - k * 20}" stroke="var(--ink)" stroke-width="1.4" stroke-opacity=".5"/></g>`).join('')}
         <g class="a pop box" style="--d:3.4s"><g transform="translate(294 401)">${fig(1.7, TG)}</g><rect x="280" y="348" width="28" height="5" rx="2.5" fill="var(--ink)"/><rect x="285" y="328" width="18" height="22" rx="2" fill="var(--ink)"/><rect x="285" y="343" width="18" height="3.5" fill="${TG}"/></g>
         <g class="a" style="--d:.5s">${T(180, 448, 26, 'CREWMAN', { f: 'oklch(50% .02 60)', w: 800, ls: 3 })}</g>
@@ -1192,7 +1210,7 @@
         ${T(180, 150, 64, 'RUN.', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
         ${waveRows([[340, 20, 8, .2], [376, 60, 7, .3], [412, 20, 8, .4], [448, 90, 6, .5], [484, 20, 8, .6]], ESD, .5)}
         <g class="squad" style="--tx:170px;--ty:-10px;animation-delay:.5s;animation-duration:3.4s;animation-timing-function:linear"><g class="a" style="--d:.3s"><path d="M30 392 H92 L80 412 H42Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><line x1="62" y1="392" x2="62" y2="334" stroke="var(--ink)" stroke-width="2.4"/><path d="M64 338 L92 388 H64Z" fill="#fff" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="48" cy="382" r="6" fill="${ES}"/></g></g>
-        <g class="squad" style="--tx:110px;--ty:0px;animation-delay:.9s;animation-duration:3.2s;animation-timing-function:ease-in"><g class="a" style="--d:.8s">${shade(-60, 480, 1.3)}</g></g>`,
+        <g class="squad" style="--tx:130px;--ty:0px;animation-delay:.9s;animation-duration:3.0s;animation-timing-function:ease-out"><g class="a" style="--d:.8s">${shade(-60, 446, 1.3)}</g></g>`,
     },
     // 9 — stop running: hunt the hunter
     {
@@ -1203,7 +1221,7 @@
         <g class="a pop box" style="--d:2.4s">${T(180, 310, 78, 'HUNT', { f: ESD, w: 800, ls: 6 })}</g>
         <g class="a pop box" style="--d:3.2s">${T(180, 356, 14, 'THE HUNTED BECOMES THE HUNTER', { f: 'var(--ink-soft)', w: 700, ls: 2 })}</g>
         ${waveRows([[470, 20, 8, 2.6], [496, 60, 7, 2.7], [522, 20, 8, 2.8]], ESD, .5)}
-        <g class="squad" style="--tx:-70px;--ty:0px;animation-delay:2.9s;animation-duration:2.0s;animation-timing-function:ease-in"><g class="a" style="--d:2.8s">${shade(70, 488, 1.1)}</g></g>
+        <g class="squad" style="--tx:-50px;--ty:0px;animation-delay:2.9s;animation-duration:1.4s;animation-timing-function:ease-out"><g class="a" style="--d:2.8s">${shade(110, 486, 1.1)}</g></g>
         <g class="squad" style="--tx:-110px;--ty:0px;animation-delay:3.3s;animation-duration:1.7s;animation-timing-function:ease-in"><g class="a" style="--d:3.2s"><g transform="translate(300 0) scale(-1 1)"><path d="M0 456 H62 L50 476 H12Z" fill="oklch(44% .05 60)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><line x1="32" y1="456" x2="32" y2="408" stroke="var(--ink)" stroke-width="2.4"/><path d="M34 412 L60 452 H34Z" fill="#fff" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18" cy="446" r="6" fill="${ES}"/></g></g></g>`,
     },
     // 10 — voyage to the edge of the world
@@ -1407,7 +1425,7 @@
         </g>
         <g class="orb2" style="--s:4s;transform-box:fill-box;transform-origin:center"><circle cx="180" cy="260" r="62" fill="none" stroke="none"/><line x1="180" y1="260" x2="180" y2="208" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>
         <circle cx="180" cy="260" r="7" fill="var(--ink)"/>
-        <path class="draw" pathLength="100" style="--len:100;--d:1.0s;--t:1.0s" d="M24 430 Q90 396 150 430 T270 430 T340 424" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+        ${['var(--red)', 'oklch(86% .06 20)'].map((c, i) => `<path class="draw" pathLength="100" style="--len:100;--d:1.0s;--t:1.0s" d="M0 444 Q70 392 150 430 T270 430 T360 424" fill="none" stroke="${c}" stroke-width="${i ? 24 : 32}" stroke-linecap="butt"/>`).join('')}
         ${[[96, 414, -22], [180, 438, 12], [262, 426, -14]].map(([x, y, r], i) => `<g class="a pop box" style="--d:${(1.8 + i * .25).toFixed(2)}s"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-19" y="-8" width="38" height="16" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M-19 0 A8 8 0 0 1 -11 -8 H0 V8 H-11 A8 8 0 0 1 -19 0Z" fill="var(--ink)"/></g></g>`).join('')}
         <g class="a pop box" style="--d:2.6s">${T(180, 516, 34, 'TICK. TICK.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
