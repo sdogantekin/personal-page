@@ -480,10 +480,9 @@
         </g></g>
         <path class="a" d="M0 330 H360 V470 H0Z" fill="oklch(76% .05 55)" style="--d:.3s"/>
         <line class="a" x1="0" y1="330" x2="360" y2="330" stroke="var(--ink)" stroke-width="2" style="--d:.3s"/>
-        ${[[60, 378], [112, 400], [250, 384], [300, 410], [150, 432], [220, 440]].map(([x, y], i) => `<g class="a" style="--d:${.6 + i * .1}s"><circle cx="${x}" cy="${y}" r="7" fill="oklch(40% .012 75)"/><path d="M${x - 9} ${y + 20} Q${x - 9} ${y + 8} ${x} ${y + 8} Q${x + 9} ${y + 8} ${x + 9} ${y + 20}Z" fill="oklch(40% .012 75)"/></g>`).join('')}
+        ${[[60, 378], [112, 400], [250, 384], [300, 410], [150, 432], [220, 440]].map(([x, y], i) => `<g class="a" style="--d:${.6 + i * .1}s"><g transform="translate(${x} ${y + 20})">${fig(1.1, 'oklch(40% .012 75)')}</g></g>`).join('')}
         <g class="a" style="--d:1.2s">
-          <circle cx="180" cy="396" r="8" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
-          <path d="M165 418 Q165 404 180 404 Q195 404 195 418Z" fill="var(--accent)"/>
+          <g transform="translate(180 420)">${fig(1.2, 'var(--accent)')}</g>
           <circle class="halo" cx="180" cy="400" r="16" fill="none" stroke="var(--red)" stroke-width="2"/>
           <circle cx="180" cy="400" r="22" fill="none" stroke="var(--red)" stroke-width="2"/>
           <path d="M180 370 V386 M180 414 V430 M150 400 H166 M194 400 H210" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/>
@@ -496,7 +495,7 @@
       svg: `
         ${[0, 1, 2, 3, 4, 5].map((k) => `<g class="bld" style="--d:${.2 + k * .15}s"><rect x="${60 + k * 40}" y="${430 - (k + 1) * 36}" width="40" height="${(k + 1) * 36}" fill="oklch(${86 - k * 9}% .01 75)" stroke="var(--ink)" stroke-width="1.6"/></g>`).join('')}
         ${[1, 2, 3, 4, 5].map((k) => `<g class="a" style="--d:${.9 + k * .38}s"><path d="M${72 + k * 40} ${430 - (k + 1) * 36 + 11} l14 14 M${86 + k * 40} ${430 - (k + 1) * 36 + 11} l-14 14" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></g>`).join('')}
-        <g class="squad" style="--tx:200px;--ty:-180px"><g class="a" style="--d:.5s"><circle cx="80" cy="379" r="8" fill="var(--accent)" stroke="#fff" stroke-width="2"/><path d="M72 394 L88 394" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></g></g>
+        <g class="squad" style="--tx:200px;--ty:-180px"><g class="a" style="--d:.5s"><g transform="translate(80 394)">${fig(1.1, 'var(--accent)')}</g></g></g>
         ${T(60, 456, 9.5, 'LOW RANK', { a: 'start', f: 'var(--ink-soft)', ls: 2, c: 'a', st: '--d:.6s', w: 700 })}
         ${T(300, 456, 9.5, 'HIGH RANK', { a: 'end', f: 'var(--ink-soft)', ls: 2, c: 'a', st: '--d:2s', w: 700 })}
         <g class="a pop box" style="--d:2.8s">${T(180, 506, 30, 'LIFE: 3 YEARS', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
@@ -508,7 +507,7 @@
         <g class="spin" style="transform-box:view-box;transform-origin:180px 250px">${Array.from({ length: 16 }, (_, k) => { const a = k * Math.PI / 8; return `<path d="M${(180 + 92 * Math.cos(a)).toFixed(1)} ${(250 + 92 * Math.sin(a)).toFixed(1)} L${(180 + 132 * Math.cos(a)).toFixed(1)} ${(250 + 132 * Math.sin(a)).toFixed(1)}" stroke="oklch(58% .13 35 / .7)" stroke-width="2.4" stroke-linecap="round"/>`; }).join('')}</g>
         <circle class="a" cx="180" cy="250" r="72" fill="#000" stroke="var(--accent)" stroke-width="3" style="--d:.2s"/>
         <circle class="halo" cx="180" cy="250" r="72" fill="none" stroke="var(--accent)" stroke-width="2"/>
-        ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<g class="a" style="--d:${.9 + k * .08}s"><circle cx="${86 + k * 23.5}" cy="${414 + (k % 2) * 12}" r="6" fill="oklch(86% .01 75)"/><path d="M${77 + k * 23.5} ${434 + (k % 2) * 12} Q${77 + k * 23.5} ${422 + (k % 2) * 12} ${86 + k * 23.5} ${422 + (k % 2) * 12} Q${95 + k * 23.5} ${422 + (k % 2) * 12} ${95 + k * 23.5} ${434 + (k % 2) * 12}Z" fill="oklch(86% .01 75)"/></g>`).join('')}
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<g class="a" style="--d:${.9 + k * .08}s"><g transform="translate(${86 + k * 23.5} ${434 + (k % 2) * 12})">${fig(1, 'oklch(86% .01 75)')}</g></g>`).join('')}
         ${T(180, 118, 28, 'THE BLACK ONE', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.6s' })}`,
     },
     // 5b — invited to the Games for not conforming
@@ -549,9 +548,9 @@
           <g class="sunpath" style="offset-path:path('M-10 330 Q110 90 280 170');--t:2.2s;--d:1.0s"><g class="a" style="--d:1.0s"><circle r="30" fill="#ece6cf" opacity=".14"/><path d="M0 -17 A17 17 0 0 0 0 17 A22 22 0 0 1 0 -17Z" fill="#ece6cf"/></g></g>
           ${[[70, 1], [250, -1], [318, -1]].map(([x, dir], i) => `<g class="a" style="--d:${1 + i * .2}s"><g class="drift" style="--d:${i * 1.3}s">
             <polygon points="${x},440 ${x + dir * 78},${414 - i * 4} ${x + dir * 78},462" fill="var(--red)" opacity=".36"/>
-            <circle cx="${x}" cy="436" r="7" fill="oklch(24% .012 75)"/><path d="M${x - 10} 466 Q${x - 10} 446 ${x} 446 Q${x + 10} 446 ${x + 10} 466Z" fill="oklch(24% .012 75)"/>
+            <g transform="translate(${x} 466)">${fig(1.2, 'oklch(24% .012 75)')}</g>
           </g></g>`).join('')}
-          <g class="a" style="--d:.9s"><circle cx="164" cy="436" r="7" fill="var(--accent)"/><path d="M154 466 Q154 446 164 446 Q174 446 174 466Z" fill="var(--accent)"/><rect x="146" y="452" width="36" height="18" rx="2" fill="oklch(58% .05 60)" stroke="var(--ink)" stroke-width="1.6"/></g>
+          <g class="a" style="--d:.9s"><g transform="translate(164 466)">${fig(1.2, 'var(--accent)')}</g><rect x="146" y="452" width="36" height="18" rx="2" fill="oklch(58% .05 60)" stroke="var(--ink)" stroke-width="1.6"/></g>
           ${T(180, 118, 30, 'THE HUNT', { f: 'var(--red)', w: 800, ls: 3, c: 'a', st: '--d:.4s' })}
         </g>
         <g class="a" style="--d:3.9s">
@@ -578,8 +577,7 @@
 
         </g>
         <g class="a" style="--d:5.1s">
-          <circle cx="180" cy="438" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="1.6"/>
-          <path d="M169 466 Q169 448 180 448 Q191 448 191 466Z" fill="var(--accent)"/>
+          <g transform="translate(180 466)">${fig(1.2, 'var(--accent)')}</g>
         </g>
         <g class="a pop box" style="--d:4.2s">${T(180, 104, 26, 'TRIAL BY ORDEAL', { f: 'var(--ink)', w: 800, ls: 2 })}</g>`;
       })(),
@@ -592,8 +590,7 @@
         ${[[156, .35, .3], [118, .6, .7], [82, .9, 1.1]].map(([r, o, d]) => `<g class="a" style="--d:${d}s"><circle cx="180" cy="320" r="${r}" fill="#000" fill-opacity="${o}" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.6"/></g>`).join('')}
         <g class="a" style="--d:2.4s"><circle class="halo" style="animation-delay:2.5s" cx="180" cy="320" r="82" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
         <g class="a" style="--d:.2s">
-          <circle cx="180" cy="320" r="6.5" fill="oklch(96% .01 75)"/>
-          <path d="M169 348 Q169 330 180 330 Q191 330 191 348Z" fill="oklch(96% .01 75)"/>
+          <g transform="translate(180 340)">${fig(1.1, 'oklch(96% .01 75)')}</g>
         </g>`,
     },
     // 7 — was he really guilty? (case file: GUILTY stamp, struck out, FRAMED?)
