@@ -963,3 +963,8 @@ body.lightbox-open { overflow: hidden; }
 .reel .lightsout { opacity: 0; }
 .reel .active .lightsout { animation: rr-lightsout var(--t, 5.8s) linear both; animation-delay: var(--d, 0s); }
 @keyframes rr-lightsout { 0%, 36% { opacity: 0; } 41%, 100% { opacity: .95; } }
+
+/* sun that follows an arbitrary path (set offset-path inline) */
+.reel .sunpath { offset-rotate: 0deg; }
+.reel .active .sunpath { animation: rr-along var(--t, 3.4s) var(--d, 0s) linear both; }
+@keyframes rr-along { from { offset-distance: 0%; } to { offset-distance: 100%; } }
