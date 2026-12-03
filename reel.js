@@ -1164,7 +1164,7 @@
     },
     // 4 — Roke: the school for wizards, and a rival's taunt
     {
-      dur: 4.4, cap: 'He wins a place at the wizard school on *Roke.*',
+      dur: 4.4, cap: 'He sails to the wizard school on *Roke* to learn magic.',
       svg: (() => {
         const SKIN = '#e0b48a';
         const win = (x, y, w = 9, h = 15, d = 1.4) => `<g class="a glow" style="--d:${d}s"><path d="M${x} ${y + h} V${y + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 V${y + h}Z" fill="#ffd98a" stroke="var(--ink)" stroke-width="1"/></g>`;
