@@ -1301,38 +1301,37 @@
         </g>
         <g class="a pop box" style="--d:2.4s">${T(180, 470, 24, 'THE WEB: 1989', { f: NEO.cy, w: 800, ls: 3 })}</g>`,
     },
-    // 3 — Chiba City: a megacity under a dead-channel sky
+    // 3 — Chiba City: a low, dark skyline under a wide, fine-grained "dead channel" sky
     {
       dur: 4.6, dark: true, caps: [{ at: 0, text: 'In *Chiba City,* the sky is the color of' }, { at: 2.2, text: 'a *TV tuned to a dead channel.*' }],
       svg: (() => {
-        const greys = ['#7d8087', '#999ca3', '#6a6d75', '#b3b6bc', '#8a8d94'];
-        const cells = [];
-        for (let r = 0; r < 45; r++) for (let c = 0; c < 36; c++) {
-          const n = r * 36 + c;
-          cells.push(`<rect x="${c * 10}" y="${r * 10}" width="10" height="10" fill="${greys[Math.floor(nrnd(n) * 5)]}"${nrnd(n + 400) > .93 ? ` class="spark" style="--d:${(nrnd(n + 9) * 1.2).toFixed(2)}s"` : ''}/>`);
-        }
-        const BASE = 450;
-        const tower = (x, w, h, fill, seed, p, op) => {
-          const wins = [];
-          const cols = Math.floor((w - 6) / 8);
-          for (let r = 0; r < Math.floor((h - 14) / 11); r++) for (let c = 0; c < cols; c++) {
+        const greys = ['#6f7279', '#8a8d94', '#a4a7ad', '#5e6168', '#babdc2'];
+        // two fine-noise tiles; the top one flickers on and off, so the static "moves" like a dead TV channel
+        const tile = (id, seed, cols, rows) => `<pattern id="${id}" width="${cols * 3}" height="${rows * 3}" patternUnits="userSpaceOnUse">${Array.from({ length: cols * rows }, (_, n) => `<rect x="${(n % cols) * 3}" y="${Math.floor(n / cols) * 3}" width="3" height="3" fill="${greys[Math.floor(nrnd(n + seed) * 5)]}"/>`).join('')}</pattern>`;
+        const BASE = 420;
+        const tower = (x, w, h, fill, seed, p) => {
+          let wins = '';
+          for (let r = 0; r < Math.floor((h - 16) / 12); r++) for (let c = 0; c < Math.floor((w - 8) / 9); c++) {
             const n = seed * 97 + r * 13 + c;
-            if (nrnd(n) > p) continue;
-            wins.push(`<rect x="${x + 5 + c * 8}" y="${BASE - h + 9 + r * 11}" width="4" height="5" fill="${nrnd(n + 5) > .55 ? NEO.cyl : (nrnd(n + 8) > .5 ? NEO.mgl : '#ffd27a')}" opacity="${op}"/>`);
+            if (nrnd(n) < p) wins += `<rect x="${x + 6 + c * 9}" y="${BASE - h + 10 + r * 12}" width="4" height="5" fill="#ffd27a" opacity=".55"/>`;
           }
-          return `<rect x="${x}" y="${BASE - h}" width="${w}" height="${h}" fill="${fill}"/>${wins.join('')}`;
+          return `<rect x="${x}" y="${BASE - h}" width="${w}" height="${h + 2}" fill="${fill}"/>${wins}`;
         };
-        const layer = (list, fill, p, op, d, seed0) => `<g class="bld" style="--d:${d}s">${list.map(([x, w, h], i) => tower(x, w, h, fill, seed0 + i, p, op)).join('')}</g>`;
-        const far = [[10, 26, 250], [40, 22, 290], [70, 30, 230], [104, 24, 300], [134, 28, 260], [168, 22, 320], [196, 30, 270], [232, 24, 300], [262, 28, 240], [296, 26, 280], [326, 30, 250]];
-        const mid = [[0, 44, 180], [48, 36, 230], [90, 48, 170], [142, 34, 210], [180, 46, 160], [230, 38, 220], [272, 50, 190], [326, 40, 170]];
-        const near = [[-6, 88, 330], [276, 92, 350]];
+        const far = [[0, 40, 110], [36, 30, 136], [64, 44, 100], [104, 34, 146], [136, 40, 118], [172, 30, 150], [200, 44, 108], [240, 32, 138], [268, 40, 100], [304, 56, 126]];
+        const near = [[-4, 62, 170], [70, 40, 128], [118, 54, 190], [196, 46, 146], [250, 44, 176], [300, 64, 150]];
         return `
-        <g class="a" style="--d:.1s">${cells.join('')}<defs><linearGradient id="nm-haze" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#ff2f92" stop-opacity="0"/><stop offset="1" stop-color="#ff2f92" stop-opacity=".5"/></linearGradient></defs><rect x="0" y="0" width="360" height="450" fill="url(#nm-haze)"/></g>
-        ${layer(far, '#2b2a52', .14, .55, .25, 0)}
-        ${layer(mid, '#171b36', .3, .9, .5, 20)}
-        ${layer(near, '#0a0d1a', .34, 1, .8, 40)}
-        <rect x="0" y="450" width="360" height="40" fill="#0a0d1a"/><line x1="0" y1="451" x2="360" y2="451" stroke="${NEO.mgl}" stroke-width="2" opacity=".8"/>
-        <g class="a pop box" style="--d:1.0s">${T(180, 530, 34, 'CHIBA CITY', { f: NEO.cyl, w: 800, ls: 3 })}</g>`;
+        <defs>${tile('nm-sn-a', 0, 23, 19)}${tile('nm-sn-b', 900, 17, 29)}<linearGradient id="nm-haze" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#ff2f92" stop-opacity="0"/><stop offset="1" stop-color="#ff2f92" stop-opacity=".42"/></linearGradient></defs>
+        <g class="a" style="--d:.1s">
+          <rect width="360" height="${BASE}" fill="url(#nm-sn-a)"/>
+          <g class="spark" style="--d:.2s"><rect width="360" height="${BASE}" fill="url(#nm-sn-b)" opacity=".6"/></g>
+          ${[72, 168, 262].map((y, i) => `<g class="spark" style="--d:${(.1 + i * .17).toFixed(2)}s"><rect y="${y}" width="360" height="2" fill="#fff" opacity=".14"/></g>`).join('')}
+          <rect width="360" height="${BASE}" fill="url(#nm-haze)"/>
+        </g>
+        <g class="bld" style="--d:.3s">${far.map(([x, w, h], i) => tower(x, w, h, '#2b2a52', i, .06)).join('')}</g>
+        <g class="bld" style="--d:.55s">${near.map(([x, w, h], i) => tower(x, w, h, '#0a0d1a', 20 + i, .14)).join('')}</g>
+        <g class="a" style="--d:1.1s"><g class="glow"><rect x="160" y="${BASE - 172}" width="6" height="60" rx="3" fill="${NEO.mgl}"/><rect x="256" y="${BASE - 160}" width="6" height="44" rx="3" fill="${NEO.mgl}"/></g></g>
+        <rect x="0" y="${BASE}" width="360" height="90" fill="#0a0d1a"/><line x1="0" y1="${BASE + 1}" x2="360" y2="${BASE + 1}" stroke="${NEO.mgl}" stroke-width="2" opacity=".8"/>
+        <g class="a pop box" style="--d:1.0s">${T(180, 478, 34, 'CHIBA CITY', { f: NEO.cyl, w: 800, ls: 3 })}</g>`;
       })(),
     },
     // 4 — cyberspace: diving through a tunnel of glowing frames and data panels
@@ -1354,25 +1353,67 @@
         <g class="a" style="--d:.6s">${person(180, 474, 1.3, '#d9f7fb')}<path d="M168.5 459 a11.5 11.5 0 0 1 23 0" fill="none" stroke="${NEO.cyl}" stroke-width="3" stroke-linecap="round"/><rect class="glow" x="168" y="457" width="24" height="7" rx="3" fill="${NEO.cyl}"/></g>`;
       })(),
     },
-    // 5 — burned-out nerves: locked out of cyberspace
+    // 5 — burned-out nerves (dark): Case, still jacked in, as in scene 4; his nerves burn, cyberspace goes dark, he is left alone
     {
-      dur: 4.6, caps: [{ at: 0, text: 'Then a boss *burns out his nerves,*' }, { at: 2.3, text: 'and he’s *locked out* for good.' }],
-      svg: `
-        <g transform="translate(0 -36)">
-        <g class="a" style="--d:.2s"><rect x="160" y="250" width="150" height="100" rx="10" fill="${NEO.navy}" stroke="var(--ink)" stroke-width="2"/>
-          <rect x="172" y="262" width="126" height="76" rx="3" fill="none" stroke="${NEO.cyl}" stroke-width="1.4" stroke-opacity=".7"/>
-          <rect x="190" y="276" width="90" height="48" rx="2" fill="none" stroke="${NEO.mgl}" stroke-width="1.4" stroke-opacity=".8"/>
-          <rect x="212" y="288" width="46" height="24" rx="2" fill="none" stroke="${NEO.cyl}" stroke-width="1.4"/>
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Then a boss *burns out his nerves,*' }, { at: 2.3, text: 'and he’s *locked out* for good.' }],
+      svg: (() => {
+        const BURN = '#ffb03c';
+        const frames = Array.from({ length: 5 }, (_, k) => {
+          const w = 34 * Math.pow(1.5, k), h = w * .78, c = k % 2 ? NEO.mgl : NEO.cyl;
+          return `<rect x="${(180 - w / 2).toFixed(1)}" y="${(226 - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${2 + k}" fill="none" stroke="${c}" stroke-width="${(1.2 + k * .3).toFixed(1)}" stroke-opacity="${(.95 - k * .08).toFixed(2)}"/>`;
+        }).join('');
+        const rays = [[-40, -40], [400, -40], [-40, 500], [400, 500]].map(([x, y]) => `<line x1="180" y1="226" x2="${x}" y2="${y}" stroke="${NEO.cyl}" stroke-width="1" stroke-opacity=".28"/>`).join('');
+        // electric zigzags (a short-circuit, not veins) in person() local coordinates (head r9 at y -14, shoulders 0..24)
+        const nerves = ['M-3 -22 L1 -17 L-2 -13 L2 -9 L-1 -4 L2 1', 'M-1 2 L-6 5 L-3 9 L-9 13 L-6 17 L-11 22', 'M2 2 L7 6 L4 10 L10 14 L7 18 L12 22']
+          .map((d, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(.6 + i * .2).toFixed(1)}s;--t:.5s" d="${d}" fill="none" stroke="${BURN}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+        return `
+        <g class="fadeTo" style="animation-delay:2.2s;animation-duration:1s">${rays}${frames}<line x1="180" y1="384" x2="180" y2="290" stroke="${NEO.cyl}" stroke-width="1.6" opacity=".9"/></g>
+        <g transform="translate(180 440) scale(2.2)">
+          <circle cy="-14" r="9" fill="#d9f7fb"/><path d="M-15 24 Q-15 0 0 0 Q15 0 15 24Z" fill="#d9f7fb"/>
+          <g class="fadeTo" style="animation-delay:2.2s;animation-duration:1s"><path d="M-8.7 -17 a8.7 8.7 0 0 1 17.4 0" fill="none" stroke="${NEO.cyl}" stroke-width="2.2" stroke-linecap="round"/></g>
+          <g class="fadeTo" style="animation-delay:2.7s;animation-duration:.8s"><g class="spark" style="--d:1.4s">${nerves}</g></g>
+          <g class="a" style="--d:2.6s"><circle cy="-14" r="9" fill="#3a4256"/><path d="M-15 24 Q-15 0 0 0 Q15 0 15 24Z" fill="#3a4256"/></g>
         </g>
-        <g class="a" style="--d:2.4s"><rect x="160" y="250" width="150" height="100" rx="10" fill="#8d9096" stroke="var(--ink)" stroke-width="2"/>${T(235, 306, 15, 'NO SIGNAL', { f: '#fff', w: 800, ls: 2 })}</g>
-        <g class="a" style="--d:.3s">${person(90, 400, 1.6)}</g>
-        ${T(90, 466, 13, 'CASE', { f: 'var(--ink-soft)', w: 800, ls: 3, c: 'a', st: '--d:.4s' })}
-        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:.9s" d="M90 366 C90 320 110 300 160 300" fill="none" stroke="${NEO.cy}" stroke-width="3" stroke-linecap="round"/>
-        <g class="a pop box" style="--d:2.0s"><circle cx="106" cy="316" r="17" fill="#fff" stroke="var(--red)" stroke-width="3.5"/><line x1="94" y1="304" x2="118" y2="328" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/></g>
-        <g class="a pop box" style="--d:2.8s">${T(180, 524, 34, 'LOCKED OUT.', { f: 'var(--red)', w: 800, ls: 3 })}</g>
-        </g>`,
+        <g class="a pop box" style="--d:2.9s">${T(180, 240, 40, 'LOCKED OUT.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`;
+      })(),
     },
-    // 6 — the trail: Chiba City, the Sprawl, Istanbul (classic adventure-movie route map)
+    // 6 — a stranger offers to rewire his nerves (the whole network lives inside the body)
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'A stranger offers to *rewire his nerves*' }, { at: 2.2, text: 'for *one impossible job.*' }],
+      svg: (() => {
+        const shapes = (extra) => `<circle cx="180" cy="176" r="28" ${extra}/><rect x="146" y="212" width="68" height="128" rx="26" ${extra}/><rect x="118" y="218" width="24" height="120" rx="12" transform="rotate(8 130 218)" ${extra}/><rect x="218" y="218" width="24" height="120" rx="12" transform="rotate(-8 230 218)" ${extra}/><rect x="150" y="326" width="28" height="130" rx="13" ${extra}/><rect x="182" y="326" width="28" height="130" rx="13" ${extra}/>`;
+        const nerves = [
+          ['M180 150 L180 340', .6], ['M180 176 Q164 172 156 160', 1.0], ['M180 176 Q196 172 204 160', 1.0], ['M180 176 Q164 188 158 196', 1.1], ['M180 176 Q196 188 202 196', 1.1],
+          ['M180 224 Q150 224 130 228 L113 332', 1.2], ['M180 224 Q210 224 230 228 L247 332', 1.2],
+          ['M180 250 Q160 256 152 272', 1.3], ['M180 250 Q200 256 208 272', 1.3], ['M180 284 Q162 292 154 306', 1.4], ['M180 284 Q198 292 206 306', 1.4],
+          ['M180 340 Q168 362 164 400 L164 452', 1.6], ['M180 340 Q192 362 196 400 L196 452', 1.6],
+        ];
+        const nodes = [[180, 176], [156, 160], [204, 160], [158, 196], [202, 196], [130, 228], [230, 228], [113, 332], [247, 332], [152, 272], [208, 272], [154, 306], [206, 306], [180, 340], [164, 452], [196, 452]];
+        return `
+        <g class="a" style="--d:.2s">${shapes('fill="#f6f4ef" stroke="var(--ink)" stroke-width="2"')}</g>
+        <defs><clipPath id="nm-body">${shapes('')}</clipPath></defs>
+        <g clip-path="url(#nm-body)">
+          ${nerves.map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.8s" d="${d}" fill="none" stroke="${NEO.cy}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+          ${nodes.map(([x, y], i) => `<g class="a" style="--d:${(1.5 + i * .05).toFixed(2)}s"><circle class="glow" cx="${x}" cy="${y}" r="4.6" fill="${NEO.cyl}" stroke="${NEO.cy}" stroke-width="1.4"/></g>`).join('')}
+        </g>
+        <g class="a pop box" style="--d:2.0s">${T(180, 118, 20, 'NERVES REPAIRED', { f: NEO.cy, w: 800, ls: 3 })}</g>
+        <g class="a pop box" style="--d:2.6s">${T(180, 512, 36, 'ONE JOB.', { f: 'var(--ink)', w: 800, ls: 3 })}</g>`;
+      })(),
+    },
+    // 7 — the catch: a poison timer in his blood
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'But the cure has *a catch:*' }, { at: 2.1, text: '*poison sacs* hidden in his blood.' }],
+      svg: `
+        <g class="a pop box" style="--d:.2s"><circle cx="180" cy="260" r="82" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+          ${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${(180 + 70 * Math.sin(a)).toFixed(1)}" y1="${(260 - 70 * Math.cos(a)).toFixed(1)}" x2="${(180 + 77 * Math.sin(a)).toFixed(1)}" y2="${(260 - 77 * Math.cos(a)).toFixed(1)}" stroke="var(--ink)" stroke-width="${k % 3 ? 2 : 3.5}" stroke-linecap="round"/>`; }).join('')}
+        </g>
+        <g class="orb2" style="--s:4s;transform-box:fill-box;transform-origin:center"><circle cx="180" cy="260" r="62" fill="none" stroke="none"/><line x1="180" y1="260" x2="180" y2="208" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="180" cy="260" r="7" fill="var(--ink)"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:1.0s;--t:1.0s" d="M24 430 Q90 396 150 430 T270 430 T340 424" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+        ${[[96, 414, -22], [180, 438, 12], [262, 426, -14]].map(([x, y, r], i) => `<g class="a pop box" style="--d:${(1.8 + i * .25).toFixed(2)}s"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-19" y="-8" width="38" height="16" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M-19 0 A8 8 0 0 1 -11 -8 H0 V8 H-11 A8 8 0 0 1 -19 0Z" fill="var(--ink)"/></g></g>`).join('')}
+        <g class="a pop box" style="--d:2.6s">${T(180, 516, 34, 'TICK. TICK.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
+    },
+    // 8 — the trail (after the repair: the job then takes him from Chiba to the Sprawl and Istanbul): Chiba City, the Sprawl, Istanbul (classic adventure-movie route map)
     {
       dur: 5.2, caps: [{ at: 0, text: 'The job drags him from *Chiba City*' }, { at: 2.6, text: 'to *the Sprawl,* then *Istanbul.*' }],
       svg: (() => {
@@ -1415,42 +1456,6 @@
         ${pin(ix, iy, 4.1)}${lab(ix + 6, iy, 'ISTANBUL', 'TURKEY', 4.2)}
         <g class="sunpath" style="offset-path:path('${route}');offset-rotate:auto;--t:3.4s;--d:.8s;animation-timing-function:linear"><g class="a" style="--d:.7s"><path d="M11 0 L1 -2.5 L-6 -10 L-9 -10 L-5 -2 L-8 -2 L-10 -5 L-12 -5 L-10 0 L-12 5 L-10 5 L-8 2 L-5 2 L-9 10 L-6 10 L1 2.5Z" fill="#fff" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
       })(),
-    },
-    // 7 — a stranger offers to rewire his nerves (the whole network lives inside the body)
-    {
-      dur: 4.4, caps: [{ at: 0, text: 'A stranger offers to *rewire his nerves*' }, { at: 2.2, text: 'for *one impossible job.*' }],
-      svg: (() => {
-        const shapes = (extra) => `<circle cx="180" cy="176" r="28" ${extra}/><rect x="146" y="212" width="68" height="128" rx="26" ${extra}/><rect x="118" y="218" width="24" height="120" rx="12" transform="rotate(8 130 218)" ${extra}/><rect x="218" y="218" width="24" height="120" rx="12" transform="rotate(-8 230 218)" ${extra}/><rect x="150" y="326" width="28" height="130" rx="13" ${extra}/><rect x="182" y="326" width="28" height="130" rx="13" ${extra}/>`;
-        const nerves = [
-          ['M180 150 L180 340', .6], ['M180 176 Q164 172 156 160', 1.0], ['M180 176 Q196 172 204 160', 1.0], ['M180 176 Q164 188 158 196', 1.1], ['M180 176 Q196 188 202 196', 1.1],
-          ['M180 224 Q150 224 130 228 L113 332', 1.2], ['M180 224 Q210 224 230 228 L247 332', 1.2],
-          ['M180 250 Q160 256 152 272', 1.3], ['M180 250 Q200 256 208 272', 1.3], ['M180 284 Q162 292 154 306', 1.4], ['M180 284 Q198 292 206 306', 1.4],
-          ['M180 340 Q168 362 164 400 L164 452', 1.6], ['M180 340 Q192 362 196 400 L196 452', 1.6],
-        ];
-        const nodes = [[180, 176], [156, 160], [204, 160], [158, 196], [202, 196], [130, 228], [230, 228], [113, 332], [247, 332], [152, 272], [208, 272], [154, 306], [206, 306], [180, 340], [164, 452], [196, 452]];
-        return `
-        <g class="a" style="--d:.2s">${shapes('fill="#f6f4ef" stroke="var(--ink)" stroke-width="2"')}</g>
-        <defs><clipPath id="nm-body">${shapes('')}</clipPath></defs>
-        <g clip-path="url(#nm-body)">
-          ${nerves.map(([d, t]) => `<path class="draw" pathLength="100" style="--len:100;--d:${t}s;--t:.8s" d="${d}" fill="none" stroke="${NEO.cy}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
-          ${nodes.map(([x, y], i) => `<g class="a" style="--d:${(1.5 + i * .05).toFixed(2)}s"><circle class="glow" cx="${x}" cy="${y}" r="4.6" fill="${NEO.cyl}" stroke="${NEO.cy}" stroke-width="1.4"/></g>`).join('')}
-        </g>
-        <g class="a pop box" style="--d:2.0s">${T(180, 118, 20, 'NERVES REPAIRED', { f: NEO.cy, w: 800, ls: 3 })}</g>
-        <g class="a pop box" style="--d:2.6s">${T(180, 512, 36, 'ONE JOB.', { f: 'var(--ink)', w: 800, ls: 3 })}</g>`;
-      })(),
-    },
-    // 8 — the catch: a poison timer in his blood
-    {
-      dur: 4.4, caps: [{ at: 0, text: 'But the cure has *a catch:*' }, { at: 2.1, text: '*poison sacs* hidden in his blood.' }],
-      svg: `
-        <g class="a pop box" style="--d:.2s"><circle cx="180" cy="260" r="82" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-          ${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${(180 + 70 * Math.sin(a)).toFixed(1)}" y1="${(260 - 70 * Math.cos(a)).toFixed(1)}" x2="${(180 + 77 * Math.sin(a)).toFixed(1)}" y2="${(260 - 77 * Math.cos(a)).toFixed(1)}" stroke="var(--ink)" stroke-width="${k % 3 ? 2 : 3.5}" stroke-linecap="round"/>`; }).join('')}
-        </g>
-        <g class="orb2" style="--s:4s;transform-box:fill-box;transform-origin:center"><circle cx="180" cy="260" r="62" fill="none" stroke="none"/><line x1="180" y1="260" x2="180" y2="208" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>
-        <circle cx="180" cy="260" r="7" fill="var(--ink)"/>
-        <path class="draw" pathLength="100" style="--len:100;--d:1.0s;--t:1.0s" d="M24 430 Q90 396 150 430 T270 430 T340 424" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" opacity=".85"/>
-        ${[[96, 414, -22], [180, 438, 12], [262, 426, -14]].map(([x, y, r], i) => `<g class="a pop box" style="--d:${(1.8 + i * .25).toFixed(2)}s"><g transform="translate(${x} ${y}) rotate(${r})"><rect x="-19" y="-8" width="38" height="16" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M-19 0 A8 8 0 0 1 -11 -8 H0 V8 H-11 A8 8 0 0 1 -19 0Z" fill="var(--ink)"/></g></g>`).join('')}
-        <g class="a pop box" style="--d:2.6s">${T(180, 516, 34, 'TICK. TICK.', { f: 'var(--red)', w: 800, ls: 3 })}</g>`,
     },
     // 9 — ICE, the deadly defenses
     {
