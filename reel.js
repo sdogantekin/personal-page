@@ -1498,9 +1498,9 @@
         <circle class="halo" style="animation-delay:1.3s" cx="180" cy="250" r="38" fill="none" stroke="${NEO.cyl}" stroke-width="2"/>
         <path class="draw" pathLength="100" style="--len:100;--d:1.4s;--t:.5s" d="M180 288 L180 332" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
         <path class="draw" pathLength="100" style="--len:100;--d:1.7s;--t:.5s" d="M150 332 H210" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        ${['M150 332 L162 458', 'M180 332 L180 411', 'M210 332 L198 458'].map((d, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(2.0 + i * .2).toFixed(1)}s;--t:.7s" d="${d}" fill="none" stroke="${NEO.cyl}" stroke-width="1.8" stroke-linecap="round"/>`).join('')}
-        <g class="a" style="--d:1.0s">${person(180, 452, 1.8, '#d9f7fb')}</g>
-        ${T(180, 522, 13, 'ARMITAGE', { f: '#9aa7b3', w: 800, ls: 3, c: 'a', st: '--d:1.1s' })}`,
+        ${['M150 332 L163 474', 'M180 332 L180 420', 'M210 332 L197 474'].map((d, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(2.0 + i * .2).toFixed(1)}s;--t:.7s" d="${d}" fill="none" stroke="${NEO.cyl}" stroke-width="1.8" stroke-linecap="round"/>`).join('')}
+        <g class="a" style="--d:1.0s"><g transform="translate(180 502)">${fig(2.8, '#d9f7fb')}</g></g>
+        ${T(180, 530, 13, 'ARMITAGE', { f: '#9aa7b3', w: 800, ls: 3, c: 'a', st: '--d:1.1s' })}`,
     },
     // 12 — wrap-up
     {
