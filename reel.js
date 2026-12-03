@@ -758,11 +758,11 @@
         <circle class="a" cx="258" cy="258" r="60" fill="#fff" stroke="var(--ink)" stroke-width="2.4" style="--d:.7s"/>
         <circle class="a" cx="276" cy="334" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2" style="--d:.7s"/>
         <circle class="a" cx="282" cy="350" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.8" style="--d:.7s"/>
-        <g class="a pop box" style="--d:1.5s">${pistol(224, 252, .9)}
-          <polygon class="glow" points="262,240 265,247 272,247 267,252 269,259 262,255 255,259 257,252 252,247 259,247" fill="var(--red)"/>
-          <path d="M270 252 L284 284" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-          ${person(292, 286, .95, 'var(--ink)')}
-          <polygon class="glow" points="292,282 295,288 302,288 297,292 299,299 292,295 285,299 287,292 282,288 289,288" fill="var(--red)"/>
+        <g class="a pop box" style="--d:1.5s">${pistol(228, 267.5, .85)}
+          <polygon class="glow" points="262,254 265,260 272,260 267,264 269,270 262,266 255,270 257,264 252,260 259,260" fill="var(--red)"/>
+          <path d="M274 262 H284" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+          ${person(298, 257, .8, 'var(--ink)')}
+          <polygon class="glow" points="298,257 300,262 305,262 301,265 303,270 298,267 293,270 295,265 291,262 296,262" fill="var(--red)"/>
         </g>
         <circle class="halo" style="animation-delay:1.6s" cx="258" cy="258" r="60" fill="none" stroke="${VIO}" stroke-width="3"/>
         <g class="a pop box" style="--d:2.3s">${T(180, 492, 30, 'PLAN DETECTED', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
