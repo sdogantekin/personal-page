@@ -3234,6 +3234,297 @@
     },
   ];
 
+  /* ---------- Neverwhere (Neil Gaiman, 1996) ---------- */
+  const NW_T = '#1c2230', NW_A = '#f0a33c', NW_AL = '#ffd68a', NW_B = '#9a4f38', NW_W = '#7a4e2e', NW_R = '#5a86a8', NW_D = '#d9773f';
+  // a brick wall: fill plus staggered mortar lines
+  const nwBricks = (x0, y0, x1, y1, fill, mortar) => {
+    let d = '';
+    for (let y = y0 + 12; y < y1; y += 12) d += `M${x0} ${y} H${x1} `;
+    for (let y = y0, r = 0; y < y1; y += 12, r++) for (let x = x0 + (r % 2 ? 12 : 24); x < x1; x += 24) d += `M${x} ${y} V${Math.min(y + 12, y1)} `;
+    return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="${fill}"/><path d="${d}" stroke="${mortar}" stroke-width="1.2"/>`;
+  };
+  // the hero door: an arched wooden door, bottom centre at (x, y), 40 × 76 at s = 1; open = leaf swung in, warm light behind, light spilling on the ground
+  const NW_ARCH = 'M-20 0 V-56 A20 20 0 0 1 20 -56 V0 Z';
+  const nwDoor = (x, y, s = 1, open = false) => `<g transform="translate(${x} ${y}) scale(${s})">${open
+    ? `<path d="M-20 0 H20 L44 22 H-44 Z" fill="${NW_A}" opacity=".4"/><path d="${NW_ARCH}" fill="${NW_AL}"/><path d="M-20 0 V-56 Q-26 -88 -35 -59 V5 Z" fill="${NW_W}" stroke="#10171a" stroke-width="1.4" stroke-linejoin="round"/><path d="M-27.5 -4 V-70" stroke="#5a3820" stroke-width="1.2"/><circle cx="-32" cy="-28" r="1.8" fill="${NW_A}"/>`
+    : `<path d="${NW_ARCH}" fill="${NW_W}"/><path d="M-13 -6 V-52 M0 -6 V-70 M13 -6 V-52" stroke="#5a3820" stroke-width="1.4"/><circle cx="11" cy="-30" r="2.4" fill="${NW_A}"/>`}
+    <path d="${NW_ARCH}" fill="none" stroke="#10171a" stroke-width="2" stroke-linejoin="round"/></g>`;
+  // a lit candle standing on (x, y)
+  const nwCandle = (x, y) => `<rect x="${x - 1.6}" y="${y - 10}" width="3.2" height="10" fill="#efe6d2"/><path d="M${x} ${y - 20} Q${x + 3.6} ${y - 14} ${x} ${y - 10.5} Q${x - 3.6} ${y - 14} ${x} ${y - 20} Z" fill="${NW_AL}"/>`;
+  // an arch of brick (sewer / vault), base at y, springing r above it
+  const nwArch = (cx, y, r, h, fill) => `<path d="M${cx - r} ${y} V${y - h} A${r} ${r} 0 0 1 ${cx + r} ${y - h} V${y} Z" fill="${fill}"/>`;
+
+  const NEVERWHERE = [
+    // 0 — hook (Serkan's pick C): Mind the gap. Some people fall through it.
+    {
+      dur: 6.4, dark: true, caps: [{ at: 0, text: '*Mind the gap.*' }, { at: 2.2, text: 'Some people *fall through it…*' }, { at: 4.2, text: '…into *another London.*' }],
+      svg: `
+        <defs><linearGradient id="nw-gap0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NW_A}" stop-opacity="0"/><stop offset="1" stop-color="${NW_A}" stop-opacity=".85"/></linearGradient>
+        <linearGradient id="nw-arch0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NW_A}" stop-opacity="0"/><stop offset="1" stop-color="${NW_A}" stop-opacity=".55"/></linearGradient></defs>
+        ${T(180, 124, 12, 'LONDON UNDERGROUND', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 166, 30, 'MIND THE GAP.', { f: '#fff', w: 800, ls: 2 })}</g>
+        <rect class="a" style="--d:.5s" x="0" y="306" width="360" height="170" fill="#0b0e15"/>
+        <g class="a" style="--d:.5s">
+          <rect x="0" y="262" width="168" height="44" fill="#3a404c"/><rect x="0" y="258" width="168" height="5" fill="#5b6270"/><rect x="126" y="258" width="42" height="5" fill="#f2c94c"/>
+          <rect x="192" y="190" width="190" height="94" rx="14" fill="#c9ccd2"/><rect x="192" y="262" width="190" height="5" fill="#9aa0a8"/>
+          <rect x="210" y="206" width="36" height="34" rx="4" fill="#2a303b"/><rect x="258" y="206" width="36" height="34" rx="4" fill="#2a303b"/>
+          <rect x="306" y="198" width="44" height="86" rx="3" fill="#b8473a"/><rect x="314" y="210" width="28" height="28" rx="3" fill="#2a303b"/>
+          <rect x="196" y="284" width="170" height="10" fill="#2a2f38"/><circle cx="226" cy="296" r="8" fill="#2a2f38"/><circle cx="330" cy="296" r="8" fill="#2a2f38"/>
+          <path d="M170 305 H360" stroke="#59606c" stroke-width="2"/>
+        </g>
+        <g class="a" style="--d:.6s">${[90, 180, 270].map((cx) => nwArch(cx, 446, 34, 30, '#18141a')).join('')}<path d="M20 447 H340" stroke="#4a2c26" stroke-width="3"/></g>
+        <g class="a" style="--d:2.2s"><rect class="glow" x="170" y="262" width="20" height="60" fill="url(#nw-gap0)"/></g>
+        <path class="a" style="--d:2.5s" d="M180 330 V392" stroke="${NW_A}" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+        ${T(180, 508, 16, 'SOME PEOPLE', { f: '#c9cdd6', w: 800, ls: 2, c: 'a', st: '--d:2.4s' })}
+        <g class="a pop box" style="--d:2.8s">${T(180, 540, 22, 'FALL THROUGH IT.', { f: NW_A, w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:4.2s">${[90, 180, 270].map((cx) => `${nwArch(cx, 446, 34, 30, 'url(#nw-arch0)')}${nwCandle(cx, 446)}`).join('')}</g>
+        ${T(180, 472, 11, 'LONDON BELOW', { f: NW_A, w: 800, ls: 5, c: 'a', st: '--d:4.5s' })}`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Neil Gaiman’s *Neverwhere.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="${NW_T}"/>
+          ${T(180, 206, 19, 'NEVERWHERE', { f: '#fff', w: 800, ls: 2 })}
+          ${nwBricks(93, 236, 267, 328, '#3a2622', '#271916')}
+          <rect x="93" y="328" width="174" height="4" fill="#59606c"/>
+          ${nwDoor(180, 328, .9, true)}
+          ${T(180, 356, 8, 'NEIL GAIMAN', { f: NW_A, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — Richard Mayhew: a young Scot in London, every slot of the week already planned
+    {
+      dur: 4.4, caps: [{ at: 0, text: '*Richard Mayhew,* a young Scot in London:' }, { at: 2.2, text: 'a safe job, a fiancée, a *planned* life.' }],
+      svg: `
+        ${T(180, 112, 12, 'A SCOT IN LONDON', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'RICHARD MAYHEW', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          <rect x="40" y="194" width="150" height="172" rx="6" fill="#f0e6cc" stroke="var(--ink)" stroke-width="1.4"/>
+          ${T(115, 216, 10, 'THIS WEEK', { f: 'var(--ink)', w: 800, ls: 2 })}
+          <path d="M52 225 H178" stroke="var(--ink)" stroke-width="1"/>
+          ${['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d, i) => T(54, 248 + i * 21, 9, d, { f: 'var(--ink-soft)', w: 800, ls: 1, a: 'start' })).join('')}
+        </g>
+        ${[[22, 30, 14, 24], [34, 18, 38], [16, 26, 22, 26], [40, 20, 30], [20, 34, 18, 18], [28, 22, 40]].map((parts, i) => {
+          let x = 86;
+          const segs = parts.map((w, j) => { const r = `<rect x="${x}" y="${239 + i * 21}" width="${w - 2}" height="11" rx="2.5" fill="${j % 2 ? '#8fb0cc' : NW_R}"/>`; x += w; return r; }).join('');
+          return `<g class="grow" style="--d:${(.8 + i * .2).toFixed(1)}s;--t:.4s">${segs}</g>`;
+        }).join('')}
+        ${pill(115, 392, 0, 0, NW_R, 'ALL PLANNED', { d: 2.4, pop: 1, sm: 1 })}
+        <g class="a" style="--d:.5s">
+          <path d="M200 470 H344" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <rect x="206" y="428" width="96" height="7" fill="#7a5a3c"/><rect x="212" y="435" width="5" height="35" fill="#7a5a3c"/><rect x="291" y="435" width="5" height="35" fill="#7a5a3c"/>
+          <rect x="226" y="380" width="56" height="38" rx="3" fill="#2b2f33"/><rect x="230" y="384" width="48" height="30" rx="1" fill="#9fb6c8"/>
+          <rect x="250" y="418" width="8" height="8" fill="#2b2f33"/><rect x="240" y="425" width="28" height="3" fill="#2b2f33"/>
+        </g>
+        <g class="a" style="--d:.6s"><g transform="translate(322 470)">${fig(3.2, NW_R)}</g></g>`,
+    },
+    // 3 — one night a hurt girl stumbles out of a door in a wall; the door is gone behind her; he stops to help
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'One night a girl stumbles *out of a wall.*' }, { at: 2.2, text: 'Richard *stops to help* her.' }],
+      svg: `
+        ${T(180, 112, 12, 'ONE NIGHT', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s">${nwBricks(0, 170, 360, 440, '#3a2622', '#271916')}<rect x="0" y="440" width="360" height="24" fill="#2e333b"/></g>
+        <g class="a" style="--d:.2s"><path d="M46 300 H62 L96 440 H12 Z" fill="${NW_AL}" opacity=".13"/><path d="M54 440 V294" stroke="#59606c" stroke-width="3"/><path d="M44 300 L48 288 H60 L64 300 Z" fill="#59606c"/><rect x="49" y="300" width="10" height="3" rx="1.5" fill="${NW_AL}"/></g>
+        <g class="a" style="--d:2.9s"><path d="M-20 0 V-56 A20 20 0 0 1 20 -56 V0" transform="translate(200 440) scale(1.3)" fill="none" stroke="${NW_AL}" stroke-width="1.6" stroke-dasharray="3 5" opacity=".6"/></g>
+        <g class="a pop box" style="--d:.4s"><g class="fadeTo" style="animation-delay:2.4s;animation-duration:.7s">${nwDoor(200, 440, 1.3, true)}</g></g>
+        <g class="a" style="--d:1.0s"><g transform="translate(246 440)">${fig(2.4, NW_D)}</g></g>
+        <g class="a" style="--d:2.2s"><g transform="translate(140 440)">${fig(2.4, NW_R)}</g></g>
+        ${pill(196, 500, 0, 0, NW_R, 'HE STOPS TO HELP', { d: 2.7, pop: 1, sm: 1 })}`,
+    },
+    // 4 — next morning, Mr Croup (short, wide) and Mr Vandemar (very tall) knock at his door
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Next morning, two *very polite killers*' }, { at: 2.2, text: 'come *knocking* for her.' }],
+      svg: `
+        ${T(180, 112, 12, 'NEXT MORNING', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'KNOCK, KNOCK', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M20 426 H340" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          <rect x="198" y="262" width="80" height="164" fill="#d9cfb9"/>
+          <rect x="206" y="270" width="64" height="156" fill="#3f6f6a" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="216" y="318" width="44" height="40" fill="none" stroke="#2c524e" stroke-width="2"/><rect x="216" y="368" width="44" height="46" fill="none" stroke="#2c524e" stroke-width="2"/>
+          <rect x="228" y="284" width="20" height="16" rx="2" fill="#efe9dc" stroke="var(--ink)" stroke-width="1"/>${T(238, 296, 10, '3', { f: 'var(--ink)', w: 800 })}
+          <circle cx="260" cy="362" r="3.4" fill="${NW_A}" stroke="var(--ink)" stroke-width="1"/>
+        </g>
+        <g class="a" style="--d:.6s"><g transform="translate(74 426)">${fig(4.4, '#2b2f33')}</g></g>
+        <g class="a" style="--d:.8s"><g transform="translate(140 426)">${fig(4.4, '#2b2f33')}</g></g>
+        <g class="a" style="--d:2.2s" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><path d="M196 326 Q189 338 196 350"/><path d="M187 320 Q176 338 187 356"/></g>
+        ${pill(74, 458, 0, 0, '#2b2f33', 'MR CROUP', { d: 2.5, pop: 1, sm: 1 })}
+        ${pill(150, 494, 0, 0, '#2b2f33', 'MR VANDEMAR', { d: 2.7, pop: 1, sm: 1 })}`,
+    },
+    // 5 — London forgets him: his job, his flat, his fiancée all struck out
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Then London *forgets him:*' }, { at: 2.2, text: 'no job, no flat, and *no one sees him.*' }],
+      svg: `
+        ${T(180, 112, 12, 'THEN LONDON FORGETS HIM', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 160, 40, 'UNSEEN', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        ${[['HIS JOB', 230, '<rect x="-14" y="-8" width="28" height="20" rx="3" fill="var(--ink-soft)"/><path d="M-6 -8 V-13 H6 V-8" fill="none" stroke="var(--ink-soft)" stroke-width="2.4"/>'],
+          ['HIS FLAT', 300, '<path d="M-14 12 V-2 L0 -14 L14 -2 V12 Z" fill="var(--ink-soft)"/>'],
+          ['HIS FIANCÉE', 370, '<circle cy="4" r="9" fill="none" stroke="var(--ink-soft)" stroke-width="3"/><path d="M-4.5 -6 L0 -13 L4.5 -6 Z" fill="var(--ink-soft)"/>']].map(([t, y, icon], i) => {
+          const w = t.length * 22 * .72 + t.length;
+          return `<g class="a" style="--d:${(.4 + i * .25).toFixed(2)}s"><g transform="translate(70 ${y - 8})">${icon}</g>${T(100, y, 22, t, { f: 'var(--ink)', w: 800, ls: 1, a: 'start' })}</g>
+            <line class="strike" style="animation-delay:${(2.2 + i * .3).toFixed(1)}s" x1="96" y1="${y - 8}" x2="${(104 + w).toFixed(0)}" y2="${y - 8}" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>`;
+        }).join('')}
+        <g class="a" style="--d:.3s"><g transform="translate(180 478)">${fig(2.6, NW_R)}</g></g>`,
+    },
+    // 6 — London Below: a cross-section from the street down past the Tube, forgotten stations and old vaults
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'He follows her *down*' }, { at: 2.2, text: 'into the London that *fell through the cracks.*' }],
+      svg: `
+        <defs><linearGradient id="nw-arch6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NW_A}" stop-opacity="0"/><stop offset="1" stop-color="${NW_A}" stop-opacity=".5"/></linearGradient></defs>
+        ${T(180, 112, 11, 'LONDON ABOVE', { f: '#9aa4ad', w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s">
+          <g fill="#2a3038">${[[24, 150, 28, 46], [60, 138, 22, 58], [206, 144, 30, 52], [252, 128, 18, 68], [292, 150, 40, 46]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>
+          <g fill="#3a414b">${[[40, 166, 40, 30], [96, 158, 34, 38], [232, 162, 36, 34], [300, 170, 36, 26]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}
+            <rect x="140" y="162" width="44" height="34"/><path d="M140 162 A22 20 0 0 1 184 162 Z"/><rect x="160" y="134" width="4" height="10"/></g>
+          <rect x="0" y="196" width="360" height="4" fill="#59606c"/>
+        </g>
+        <rect class="a" style="--d:.2s" x="0" y="200" width="360" height="270" fill="#11151d"/>
+        <g class="a" style="--d:.6s">
+          ${T(24, 228, 9, 'THE TUBE', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}
+          <path d="M-10 236 H370 M-10 280 H370" stroke="#59606c" stroke-width="2"/><rect x="-10" y="237" width="380" height="42" fill="#1c212b"/>
+          <rect x="70" y="243" width="150" height="30" rx="8" fill="#8a8f99"/>${[82, 108, 134, 160, 186].map((x) => `<rect x="${x}" y="249" width="18" height="10" rx="2" fill="#2a303b"/>`).join('')}
+        </g>
+        <g class="a" style="--d:1.0s">
+          ${T(24, 300, 9, 'FORGOTTEN STATIONS', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}
+          <path d="M-10 360 V318 Q180 286 370 318 V360 Z" fill="#1b1a22" stroke="#59606c" stroke-width="2"/>
+          <rect x="-10" y="352" width="380" height="10" fill="#4a505a"/>
+          <g transform="translate(166 352)">${fig(1.2, NW_R)}</g><g transform="translate(190 352)">${fig(1.2, NW_D)}</g>
+        </g>
+        <g class="a" style="--d:1.4s">
+          ${T(24, 396, 9, 'SEWERS &amp; VAULTS', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}
+          <rect x="-10" y="404" width="380" height="48" fill="#2a1d1a"/>${[-12, 84, 180, 276, 372].map((cx) => nwArch(cx, 452, 30, 24, '#18141a')).join('')}<rect x="-10" y="452" width="380" height="8" fill="#24303a"/>
+        </g>
+        <g class="a" style="--d:2.2s">
+          <path d="M-10 352 V318 Q180 286 370 318 V352 Z" fill="url(#nw-arch6)"/>${nwCandle(70, 352)}${nwCandle(290, 352)}
+          ${[-12, 84, 180, 276, 372].map((cx) => `${nwArch(cx, 452, 30, 24, 'url(#nw-arch6)')}${nwCandle(cx, 452)}`).join('')}
+        </g>
+        ${pill(180, 500, 0, 0, NW_A, 'LONDON BELOW', { d: 2.6, pop: 1, tf: NW_T })}`,
+    },
+    // 7 — signature: a simplified Tube map; the book's route (amber) runs through stations whose names are literally true down here
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Down here, the *names on the Tube map*' }, { at: 2.2, text: 'are *literally true.*' }],
+      svg: `
+        ${T(180, 112, 12, 'DOWN HERE, THE TUBE MAP', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, 'COMES TRUE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M20 426 C90 398 150 450 214 418 S300 398 340 416" fill="none" stroke="#a9c0cf" stroke-width="9" stroke-linecap="round"/>
+          ${T(334, 444, 8, 'THAMES', { f: '#6b8581', w: 800, ls: 2, a: 'end' })}
+          <g fill="none" stroke="#c4bdb0" stroke-width="6" stroke-linecap="round"><rect x="130" y="244" width="176" height="132" rx="40"/><path d="M20 340 H340 M20 220 H340 M40 206 V350 M250 186 V440"/></g>
+          ${[[96, 220], [190, 220], [250, 220], [306, 220], [200, 340], [250, 340], [306, 300], [250, 400], [130, 290], [306, 340]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#9a948a" stroke-width="1.6"/>`).join('')}
+        </g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.9s;--t:1.3s" d="M40 220 V340 H130" fill="none" stroke="${NW_A}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="a" style="--d:.6s">
+          ${[[40, 220], [40, 340], [130, 340]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="var(--ink)" stroke-width="3"/>`).join('')}
+          ${T(54, 210, 11, 'SHEPHERD’S BUSH', { f: 'var(--ink)', w: 800, ls: 1, a: 'start' })}
+          ${T(24, 368, 11, 'HAMMERSMITH', { f: 'var(--ink)', w: 800, ls: 1, a: 'start' })}
+          ${T(142, 330, 11, 'EARL’S COURT', { f: 'var(--ink)', w: 800, ls: 1, a: 'start' })}
+        </g>
+        ${[[66, 'A REAL SHEPHERD', `<path d="M14 -26 V12" stroke="${NW_W}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M14 -26 Q14 -34 7 -34 Q1 -34 1 -28" stroke="${NW_W}" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(-10 4)"><path d="M-6 3 V11 M6 3 V11" stroke="#3a404c" stroke-width="2.2"/><path d="M-13 -2 Q-15 -10 -7 -11 Q-4 -17 3 -13 Q10 -15 11 -7 Q16 -2 10 3 H-8 Q-15 4 -13 -2 Z" fill="#efe9dc" stroke="var(--ink)" stroke-width="1.3"/><ellipse cx="13" cy="-8" rx="4.4" ry="3.2" fill="#3a404c"/></g>`],
+          [180, 'A REAL SMITH', `<g transform="translate(0 8) scale(.85)"><path d="M-24 -4 H16 L32 -1 L16 3 H8 V9 H14 L18 16 H-22 L-18 9 H-12 V3 H-24 Z" fill="#59606c" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 -10 L-12 -28" stroke="${NW_W}" stroke-width="3.4" stroke-linecap="round"/><rect x="-11" y="-5" width="22" height="10" rx="1.5" transform="translate(-14 -30) rotate(-42)" fill="#3a404c" stroke="var(--ink)" stroke-width="1.2"/></g>`],
+          [294, 'A REAL EARL', `<g transform="scale(.85)"><path d="M-22 8 V-12 L-11 0 L0 -16 L11 0 L22 -12 V8 Z" fill="${NW_A}" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><rect x="-22" y="8" width="44" height="7" fill="${NW_A}" stroke="var(--ink)" stroke-width="1.6"/></g>`]].map(([x, lab, icon], i) => `
+          <g class="a pop box" style="--d:${(1.2 + i * .5).toFixed(1)}s"><g transform="translate(${x} 482)">${icon}</g></g>
+          ${T(x, 516, 9, lab, { f: 'var(--ink-soft)', w: 800, ls: 1.5, c: 'a', st: `--d:${(1.3 + i * .5).toFixed(1)}s` })}`).join('')}`,
+    },
+    // 8 — Earl's Court: an actual royal court inside one Tube carriage; the train pulls in and stops
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Earl’s Court is *an actual court,*' }, { at: 2.2, text: 'held inside a *Tube carriage.*' }],
+      svg: `
+        ${T(180, 112, 12, 'EARL’S COURT', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'A ROYAL COURT', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.1s" d="M0 430 H360" stroke="#59606c" stroke-width="3"/>
+        <g class="squad" style="--tx:-420px;--ty:0px;animation-duration:1.9s;animation-delay:.2s"><g transform="translate(420 0)">
+          ${[[-110, 14], [308, 316]].map(([x0, dx]) => `
+            <rect x="${x0}" y="236" width="162" height="174" rx="20" fill="#c9ccd2" stroke="#10171a" stroke-width="2"/>
+            <rect x="${x0}" y="372" width="162" height="5" fill="#9aa0a8"/>
+            <rect x="${dx}" y="250" width="30" height="122" rx="3" fill="#b8473a"/><rect x="${dx + 5}" y="262" width="20" height="30" rx="3" fill="#2a303b"/>
+            <rect x="${x0 + 10}" y="410" width="142" height="10" fill="#2a2f38"/>`).join('')}
+          <circle cx="20" cy="420" r="9" fill="#2a2f38"/><circle cx="340" cy="420" r="9" fill="#2a2f38"/>
+          <rect x="50" y="384" width="12" height="7" fill="#2a2f38"/><rect x="298" y="384" width="12" height="7" fill="#2a2f38"/>
+          <rect x="60" y="236" width="240" height="174" rx="20" fill="#c9ccd2" stroke="#10171a" stroke-width="2"/>
+          <rect x="74" y="252" width="212" height="126" rx="6" fill="#f0e6cc"/>
+          ${[96, 124, 152, 208, 236, 264].map((x) => `<path d="M${x} 252 V262" stroke="var(--ink-soft)" stroke-width="1.4"/><circle cx="${x}" cy="266" r="4" fill="none" stroke="var(--ink-soft)" stroke-width="1.4"/>`).join('')}
+          ${[110, 250].map((x) => `<path d="M${x - 11} 274 H${x + 11} V308 L${x} 300 L${x - 11} 308 Z" fill="${NW_B}"/><rect x="${x - 11}" y="281" width="22" height="4" fill="${NW_A}"/>`).join('')}
+          <rect x="160" y="290" width="40" height="80" rx="4" fill="#8a3a32"/><rect x="154" y="340" width="52" height="12" rx="2" fill="#6e2e28"/>
+          <g transform="translate(180 372)">${fig(2.1, '#3b3550')}</g>
+          ${[96, 128, 232, 264].map((x) => `<g transform="translate(${x} 372)">${fig(1.6, 'var(--ink-soft)')}</g>`).join('')}
+          <rect x="74" y="372" width="212" height="6" fill="#b5a98e"/>
+          <rect x="70" y="410" width="220" height="10" fill="#2a2f38"/><circle cx="104" cy="420" r="9" fill="#2a2f38"/><circle cx="256" cy="420" r="9" fill="#2a2f38"/>
+          <g class="a pop box" style="--d:2.2s"><path d="M171 316 V306 L175.5 311 L180 303 L184.5 311 L189 306 V316 Z" fill="${NW_A}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/></g>
+        </g></g>
+        ${pill(180, 474, 0, 0, NW_B, 'THE EARL HOLDS COURT', { d: 2.5, pop: 1, sm: 1 })}`,
+    },
+    // 9 — the Floating Market: stalls and lanterns; on the map its pin hops to a new spot each time
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'The *Floating Market*' }, { at: 2.2, text: 'is never in the *same place twice.*' }],
+      svg: `
+        ${T(180, 112, 12, 'LONDON BELOW', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 146, 21, 'THE FLOATING MARKET', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <rect x="40" y="172" width="280" height="124" rx="8" fill="${NW_T}" stroke="#3a414b" stroke-width="1.5"/>
+          <path d="M40 206 H320 M40 262 H320 M110 172 V296 M226 172 V296" stroke="#2a3140" stroke-width="1"/>
+          <path d="M41 252 C90 222 130 272 180 242 S270 212 319 238" fill="none" stroke="#3f6f8c" stroke-width="6"/>
+          ${T(312, 288, 8, 'THE THAMES', { f: '#6b8581', w: 800, ls: 1.5, a: 'end' })}
+        </g>
+        ${[[96, 222], [176, 280], [236, 206]].map(([x, y], i) => {
+          const pin = `<g transform="translate(${x} ${y})"><path d="M0 0 C-7 -9 -10 -13 -10 -18 A10 10 0 0 1 10 -18 C10 -13 7 -9 0 0 Z" fill="${NW_A}"/><circle cy="-18" r="3.4" fill="${NW_T}"/></g>`;
+          return i < 2 ? `<g class="a pop box" style="--d:${(.6 + i * 1).toFixed(1)}s"><g class="fadeTo" style="animation-delay:${(1.4 + i * 1).toFixed(1)}s;animation-duration:.3s">${pin}</g></g>` : `<g class="a pop box" style="--d:2.5s">${pin}</g>${T(x + 15, y - 16, 9, 'TONIGHT', { f: NW_A, w: 800, ls: 2, a: 'start', c: 'a', st: '--d:2.7s' })}`;
+        }).join('')}
+        <g class="a" style="--d:.5s">
+          <path d="M20 452 H340" stroke="#3a414b" stroke-width="2"/>
+          ${[66, 142, 218, 294].map((x, k) => `
+            <path d="M${x - 28} 352 V400 M${x + 28} 352 V400" stroke="#59606c" stroke-width="2"/>
+            ${[0, 1, 2, 3].map((j) => `<rect x="${x - 32 + j * 16}" y="338" width="16" height="16" fill="${j % 2 ? '#efe6d2' : NW_B}"/>`).join('')}
+            <path d="M${x} 354 V366" stroke="#59606c" stroke-width="1.2"/>
+            <path d="M${x - 4} 376 H${x + 4} L${x + 18} 400 H${x - 18} Z" fill="${NW_AL}" opacity=".16"/><rect x="${x - 4}" y="366" width="8" height="10" rx="2" fill="${NW_A}"/>
+            <rect x="${x - 30}" y="400" width="60" height="52" fill="#3a2f2a"/>
+            ${[[-18, '#6b8581'], [-4, NW_A], [10, '#c9cdd6']].map(([dx, c], m) => (k + m) % 2 ? `<circle cx="${x + dx + 4}" cy="394" r="5" fill="${c}"/>` : `<rect x="${x + dx}" y="390" width="9" height="10" fill="${c}"/>`).join('')}`).join('')}
+        </g>
+        <g class="a" style="--d:.8s"><g transform="translate(118 470)">${fig(1.7, '#c9cdd6')}</g><g transform="translate(240 470)">${fig(1.7, '#c9cdd6')}</g></g>`,
+    },
+    // 10 — the company: the Marquis de Carabas, Hunter the bodyguard, Door, and Richard
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'A *marquis* who trades in favours,' }, { at: 2.2, text: 'a *bodyguard,* Door, and Richard.' }],
+      svg: `
+        ${T(180, 112, 12, 'ALONG THE WAY', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'UNLIKELY ALLIES', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M36 412 H324" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.4s"><g transform="translate(72 412)">${fig(3.2, '#3b3550')}</g></g>
+        <g class="a" style="--d:.7s"><path d="M166 412 V290" stroke="#5a4a2a" stroke-width="2.6" stroke-linecap="round"/><path d="M166 274 L171 292 H161 Z" fill="#59606c"/><g transform="translate(144 412)">${fig(3.2, '#7a6a3a')}</g></g>
+        <g class="a" style="--d:1.0s"><g transform="translate(216 412)">${fig(3.2, NW_D)}</g></g>
+        <g class="a" style="--d:1.3s"><g transform="translate(288 412)">${fig(3.2, NW_R)}</g></g>
+        ${pill(72, 446, 0, 0, '#3b3550', 'THE MARQUIS', { d: .6, pop: 1, sm: 1 })}
+        ${pill(144, 480, 0, 0, '#7a6a3a', 'HUNTER', { d: 2.2, pop: 1, sm: 1 })}
+        ${pill(216, 446, 0, 0, NW_D, 'DOOR', { d: 2.5, pop: 1, sm: 1 })}
+        ${pill(288, 480, 0, 0, NW_R, 'RICHARD', { d: 2.8, pop: 1, sm: 1 })}`,
+    },
+    // 11 — Door's gift: she can open anything; and the open question, who had her family killed?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'Door can *open anything.*' }, { at: 2.2, text: 'But *who* had her family killed?' }],
+      svg: `
+        ${T(180, 112, 12, 'DOOR’S GIFT', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'OPENS ANYTHING', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">${nwBricks(0, 186, 360, 440, '#3a2622', '#271916')}<rect x="0" y="440" width="360" height="24" fill="#2e333b"/></g>
+        <g class="a" style="--d:.4s"><g transform="translate(118 440)">${fig(2.4, NW_D)}</g></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1s" transform="translate(214 440) scale(1.3)" d="M-20 0 V-56 A20 20 0 0 1 20 -56 V0" fill="none" stroke="${NW_AL}" stroke-width="2"/>
+        <g class="a" style="--d:1.8s">${nwDoor(214, 440, 1.3, true)}</g>
+        ${pill(180, 500, 0, 0, NW_B, 'WHO SENT THE KILLERS?', { d: 2.6, pop: 1, sm: 1 })}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's, version A)
+    {
+      dur: 4.8, cap: 'A novel about *the people a city forgets.*',
+      svg: `
+        ${T(180, 124, 11, 'WRITTEN ALONGSIDE THE BBC SERIES', { f: 'var(--accent)', ls: 2, w: 700, c: 'a' })}
+        ${T(180, 172, 34, 'NEVERWHERE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 200, 12, 'NEIL GAIMAN · 1996', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 284, 20, 'IF YOU COULD HAVE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.1s' })}
+        ${T(180, 314, 20, 'YOUR OLD LIFE BACK,', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.4s' })}
+        ${T(180, 360, 20, 'WOULD YOU STILL', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 400, 25, 'BELONG THERE?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3343,7 +3634,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
