@@ -2970,6 +2970,270 @@
     },
   ];
 
+  /* ---------- The Midnight Library ---------- */
+  // midnight navy, lamp gold, and the novel's many shades of green on the spines
+  const ML_N = '#1d2440', ML_L = '#f2c35c', ML_P = '#f3ede0', ML_W = '#7a5a3c', ML_R = '#c8553f';
+  const ML_GS = ['#2e6b52', '#4c8a66', '#7fb08a', '#3d7a5c', '#a3c79a'];
+  const ML_GLOW = '<filter id="ml-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>';
+  const mlDigits = (x, y, size, txt, col = ML_L) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" opacity=".55" filter="url(#ml-glow)" letter-spacing="1">${txt}</text><text x="${x}" y="${y}" font-size="${size}" font-weight="300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="${col}" letter-spacing="1">${txt}</text>`;
+  // a clock that ticks through the given readings, one per second from t0; the last one stays
+  const mlTick = (x, y, size, list, t0) => list.map((txt, k) => {
+    const inner = k < list.length - 1 ? `<g class="fadeTo" style="animation-delay:${(t0 + k + 1).toFixed(2)}s;animation-duration:.01s">${mlDigits(x, y, size, txt)}</g>` : mlDigits(x, y, size, txt);
+    return `<g class="a" style="--d:${(t0 + k).toFixed(2)}s;animation-duration:.01s">${inner}</g>`;
+  }).join('');
+  // a straight shelf of upright green spines from x0 to x1 standing on yb (h = tallest spine); skip = [xa, xb] gap
+  const mlRow = (x0, x1, yb, h, seed = 1, skip = null, hi = null) => {
+    let x = x0, i = 0, out = '', top = '';
+    while (x < x1 - 6) {
+      const w = 8 + ((i * 7 + seed * 3) % 5) * 1.5, hh = h * (.74 + ((i * 5 + seed) % 4) * .085);
+      if (!(skip && x + w > skip[0] && x < skip[1])) out += `<rect x="${x.toFixed(1)}" y="${(yb - hh).toFixed(1)}" width="${(w - 1.2).toFixed(1)}" height="${hh.toFixed(1)}" rx="1" fill="${ML_GS[(i * 3 + seed) % 5]}"/>`;
+      if (hi && hi.idx.includes(i)) top += `<rect x="${(x - 5).toFixed(1)}" y="${(yb - hh - 5).toFixed(1)}" width="${(w + 8.8).toFixed(1)}" height="${(hh + 5).toFixed(1)}" rx="4" fill="${ML_L}" opacity=".3"/><rect x="${x.toFixed(1)}" y="${(yb - hh).toFixed(1)}" width="${(w - 1.2).toFixed(1)}" height="${hh.toFixed(1)}" rx="1" fill="${ML_L}"/>`;
+      x += w; i++;
+    }
+    return `${out}${top ? `<g class="a" style="--d:${hi.d}s"><g class="glow">${top}</g></g>` : ''}<rect x="${x0 - 6}" y="${yb}" width="${x1 - x0 + 12}" height="5" fill="${ML_W}"/>`;
+  };
+  // the library corridor in one-point perspective: shelf walls left and right, a dark far end, lamps down the middle
+  const mlCorr = (vy, top, bot) => {
+    const L = 24, F = 140, N = 5, k0 = (180 - F) / (180 - L);
+    const far = (y) => vy + (y - vy) * k0;
+    const yAt = (y, x) => y + (far(y) - y) * (x - L) / (F - L);
+    const lines = Array.from({ length: N + 1 }, (_, k) => top + k * (bot - top) / N);
+    const xs = Array.from({ length: 12 }, (_, i) => L + (F - L) * (1 - Math.pow(.8, i)) / (1 - Math.pow(.8, 11)));
+    let spines = '';
+    for (let k = 0; k < N; k++) for (let i = 0; i < 11; i++) {
+      const xa = xs[i] + .5, xb = xs[i + 1] - .5, f = .1 + ((i * 5 + k * 3) % 4) * .07;
+      const ta = yAt(lines[k], xa) + (yAt(lines[k + 1], xa) - yAt(lines[k], xa)) * f, tb = yAt(lines[k], xb) + (yAt(lines[k + 1], xb) - yAt(lines[k], xb)) * f;
+      spines += `<path d="M${xa.toFixed(1)} ${ta.toFixed(1)} L${xb.toFixed(1)} ${tb.toFixed(1)} L${xb.toFixed(1)} ${yAt(lines[k + 1], xb).toFixed(1)} L${xa.toFixed(1)} ${yAt(lines[k + 1], xa).toFixed(1)} Z" fill="${ML_GS[(i * 3 + k * 2) % 5]}"/>`;
+    }
+    const planks = lines.map((y) => `<path d="M${L} ${y.toFixed(1)} L${F} ${far(y).toFixed(1)}" stroke="#8a6a48" stroke-width="2"/>`).join('');
+    const wall = `<path d="M${L} ${top} L${F} ${far(top).toFixed(1)} L${F} ${far(bot).toFixed(1)} L${L} ${bot} Z" fill="#2b2a3a"/>${spines}${planks}`;
+    const backLines = [1, 2, 3, 4].map((k) => { const y = far(top) + k * (far(bot) - far(top)) / 5; return `<path d="M${F + 4} ${y.toFixed(1)} H${360 - F - 4}" stroke="#8a6a48" stroke-width="1" opacity=".35"/>`; }).join('');
+    const lamps = [.2, .5, .75].map((t) => { const y = top + 18 + (far(top) - top) * t, r = 7 - t * 5; return `<path d="M180 ${(y - 16 * (1 - t) - 6).toFixed(1)} V${(y - r).toFixed(1)}" stroke="#8a6a48" stroke-width="1"/><circle cx="180" cy="${y.toFixed(1)}" r="${(r * 2.4).toFixed(1)}" fill="${ML_L}" opacity=".18"/><circle cx="180" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${ML_L}"/>`; }).join('');
+    return `<path d="M${L} ${bot} L${F} ${far(bot).toFixed(1)} H${360 - F} L${360 - L} ${bot} Z" fill="#3a3346"/>
+      <rect x="${F}" y="${far(top).toFixed(1)}" width="${360 - 2 * F}" height="${(far(bot) - far(top)).toFixed(1)}" fill="#12152a"/>${backLines}
+      ${wall}<g transform="translate(360 0) scale(-1 1)">${wall}</g>${lamps}`;
+  };
+  // an open book seen from the front, centred on (x, y) = the bottom of its spine
+  const mlOpen = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M0 4 Q-30 -2 -62 4 V10 Q-30 4 0 10 Q30 4 62 10 V4 Q30 -2 0 4 Z" fill="${ML_W}"/>
+    <path d="M0 4 Q-28 -6 -58 0 V-34 Q-28 -40 0 -30 Z" fill="${ML_P}" stroke="var(--ink)" stroke-width="1.2"/>
+    <path d="M0 4 Q28 -6 58 0 V-34 Q28 -40 0 -30 Z" fill="${ML_P}" stroke="var(--ink)" stroke-width="1.2"/></g>`;
+  // a chessboard lying on a desk: front edge (x0..x1, yf), back edge inset by d at yb; 4×4 squares
+  const mlBoard = (x0, x1, yf, yb, d) => {
+    const P = (u, v) => [x0 + d * v + (x1 - x0 - 2 * d * v) * u, yf + (yb - yf) * v];
+    let out = '';
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const q = [P(i / 4, j / 4), P((i + 1) / 4, j / 4), P((i + 1) / 4, (j + 1) / 4), P(i / 4, (j + 1) / 4)];
+      out += `<path d="M${q.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join(' L')} Z" fill="${(i + j) % 2 ? '#3b3226' : '#efe6d2'}"/>`;
+    }
+    return `${out}<path d="M${P(0, 0).join(' ')} L${P(1, 0).join(' ')} L${P(1, 1).join(' ')} L${P(0, 1).join(' ')} Z" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+  };
+  const mlPawn = (x, y, c) => `<path d="M${x - 4} ${y} H${x + 4} L${x + 2} ${y - 6} H${x - 2} Z" fill="${c}" stroke="var(--ink)" stroke-width=".8"/><circle cx="${x}" cy="${y - 8}" r="2.8" fill="${c}" stroke="var(--ink)" stroke-width=".8"/>`;
+
+  const MIDNIGHT = [
+    // 0 — hook (Serkan's): an endless library between life and death; every book a life you didn't choose; which do you open first?
+    {
+      dur: 6.4, dark: true, caps: [{ at: 0, text: 'An endless library, *between life and death.*' }, { at: 2.2, text: 'Every book is a life you *didn’t choose.*' }, { at: 4.2, text: '*Which one would you open first?*' }],
+      svg: `
+        ${ML_GLOW}
+        ${T(180, 128, 13, 'BETWEEN LIFE AND DEATH', { f: ML_L, w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 164, 24, 'AN ENDLESS LIBRARY', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.4s' })}
+        ${mlTick(180, 232, 34, ['23:59:58', '23:59:59', '00:00:00'], .8)}
+        <g class="a" style="--d:.6s">${mlRow(40, 320, 370, 80, 2, null, { idx: [5, 13, 21], d: 2.2 })}</g>
+        ${T(180, 410, 11, 'EVERY BOOK, A LIFE YOU DIDN’T CHOOSE', { f: '#c9cdd6', w: 700, ls: 1.5, c: 'a', st: '--d:2.4s' })}
+        ${T(180, 456, 22, 'WHICH ONE', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:4.2s' })}
+        <g class="a pop box" style="--d:4.5s">${T(180, 494, 24, 'DO YOU OPEN FIRST?', { f: ML_L, w: 800, ls: 1 })}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Matt Haig’s *The Midnight Library.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="${ML_N}"/>
+          ${T(180, 190, 10, 'THE', { f: ML_L, w: 800, ls: 4 })}
+          ${T(180, 214, 20, 'MIDNIGHT', { f: '#fff', w: 800, ls: 2 })}
+          ${T(180, 238, 20, 'LIBRARY', { f: '#fff', w: 800, ls: 2 })}
+          <circle cx="180" cy="270" r="13" fill="none" stroke="${ML_L}" stroke-width="1.6"/><path d="M180 270 V259" stroke="${ML_L}" stroke-width="2" stroke-linecap="round"/>
+          ${mlRow(112, 248, 334, 36, 3)}
+          ${T(180, 356, 8, 'MATT HAIG', { f: ML_L, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — Nora Seed, 35, Bedford: a life graph that rose early and went flat
+    {
+      dur: 4.4, caps: [{ at: 0, text: '*Nora Seed,* 35, from Bedford, England,' }, { at: 2.2, text: 'feels her life has gone *nowhere.*' }],
+      svg: `
+        ${T(180, 112, 12, 'BEDFORD, ENGLAND', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 154, 32, 'NORA SEED', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.4s" d="M56 196 V340 H312" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+        ${T(312, 358, 10, 'AGE', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'end', c: 'a', st: '--d:.4s' })}
+        ${T(64, 208, 10, 'DREAMS', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.4s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:.7s;--t:2.2s" d="M60 330 Q100 300 128 238 Q150 222 168 282 Q186 316 220 312 L296 314" fill="none" stroke="${ML_GS[0]}" stroke-width="3" stroke-linecap="round"/>
+        <g class="a pop box" style="--d:2.9s"><circle cx="296" cy="314" r="6" fill="${ML_R}"/></g>
+        ${T(296, 300, 12, '35', { f: ML_R, w: 800, c: 'a', st: '--d:2.9s' })}
+        ${pill(240, 280, 0, 0, ML_R, 'NOWHERE', { d: 3.0, pop: 1, sm: 1 })}
+        <g class="a" style="--d:.5s"><g transform="translate(180 478)">${fig(2.4, ML_N)}</g></g>`,
+    },
+    // 3 — her worst night: a dark street at midnight, and a narrow doorway of light opening between the houses
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'On her *worst night,*' }, { at: 2.0, text: 'she slips *between life and death…*' }],
+      svg: `
+        ${ML_GLOW}${T(180, 128, 12, 'MIDNIGHT', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${[[286, 168, 1.4], [70, 196, 1.1], [318, 236, 1], [40, 262, 1.3], [250, 150, 1]].map(([x, y, r]) => `<circle class="a" style="--d:.2s" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`).join('')}
+        <path class="a" style="--d:.3s" d="M0 440 V352 L22 334 L44 352 V340 L68 318 L92 340 V356 L118 336 L140 356 V440 Z M220 440 V350 L244 330 L268 350 V338 L292 316 L316 338 V354 L338 336 L360 354 V440 Z" fill="#2a3038"/>
+        <g class="a" style="--d:.3s" fill="#1a1e24">${[[14, 370], [56, 362], [98, 372], [232, 368], [276, 360], [322, 372]].map(([x, y]) => `<rect x="${x}" y="${y}" width="14" height="18"/>`).join('')}</g>
+        <path class="a" style="--d:.3s" d="M0 440 H360" stroke="#4a525b" stroke-width="2"/>
+        <g class="a" style="--d:2.0s"><rect class="glow" x="138" y="282" width="84" height="164" rx="10" fill="${ML_L}" opacity=".25" filter="url(#ml-glow)"/></g>
+        <rect class="bld" style="--d:2.0s" x="156" y="300" width="48" height="140" rx="2" fill="${ML_L}"/>
+        <g class="a" style="--d:2.6s">${[330, 356, 382, 408].map((y) => `<path d="M162 ${y} H198" stroke="${ML_GS[0]}" stroke-width="2" opacity=".55"/>`).join('')}</g>
+        <g class="a" style="--d:1.0s"><g transform="translate(180 440)">${fig(1.7, '#0e1220')}</g></g>`,
+    },
+    // 4 — the Midnight Library: endless shelves, and the clock stuck at 00:00:00
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: '…and wakes in a *library*' }, { at: 2.2, text: 'whose shelves *never end.*' }],
+      svg: `
+        ${ML_GLOW}
+        ${T(180, 112, 12, 'THE MIDNIGHT LIBRARY', { f: '#c9cdd6', w: 800, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s">${mlDigits(180, 152, 26, '00:00:00')}</g>
+        <g class="a" style="--d:.4s">${mlCorr(330, 176, 512)}</g>
+        <g class="a" style="--d:1.0s"><g transform="translate(180 506)">${fig(1.6, '#e8e1d0')}</g></g>
+        ${pill(180, 344, 0, 0, '#12152a', 'NO END', { d: 2.4, pop: 1, sm: 1, tf: ML_L })}`,
+    },
+    // 5 — Mrs Elm, her old school librarian, behind the desk with a chessboard
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'The librarian is *Mrs Elm,*' }, { at: 2.2, text: 'who played *chess* with her at school.' }],
+      svg: `
+        ${T(180, 104, 12, 'HER OLD SCHOOL LIBRARIAN', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 140, 28, 'MRS ELM', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${mlRow(34, 326, 230, 58, 1)}${mlRow(34, 326, 306, 58, 4)}</g>
+        <g class="a" style="--d:.5s"><g transform="translate(112 460)">${fig(4, ML_GS[0])}</g></g>
+        <g class="a" style="--d:.4s">
+          <path d="M70 404 H290 L302 424 H58 Z" fill="#a07a52"/>
+          <rect x="58" y="424" width="244" height="56" fill="${ML_W}"/>
+          <path d="M58 424 H302" stroke="var(--ink)" stroke-width="1.2" opacity=".5"/>
+          <path d="M257 370 H279 L300 424 H236 Z" fill="${ML_L}" opacity=".22"/>
+          <path d="M268 416 V368" stroke="var(--ink)" stroke-width="2.4"/><rect x="256" y="412" width="24" height="5" rx="2" fill="var(--ink)"/>
+          <path d="M254 370 L260 354 H276 L282 370 Z" fill="${ML_GS[1]}" stroke="var(--ink)" stroke-width="1.2"/>
+          <circle cx="268" cy="371" r="3.2" fill="${ML_L}"/>
+        </g>
+        <g class="a" style="--d:2.2s">${mlBoard(156, 236, 422, 406, 9)}${mlPawn(176, 418, '#fff')}${mlPawn(214, 414, '#fff')}${mlPawn(196, 410, '#3b3226')}${mlPawn(222, 409, '#3b3226')}</g>
+        ${pill(196, 506, 0, 0, ML_GS[0], 'CHESS', { d: 2.6, pop: 1, sm: 1 })}`,
+    },
+    // 6 — the Book of Regrets: a heavy book, regrets tumbling out
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'First, she opens a *heavy* book:' }, { at: 2.2, text: 'her *Book of Regrets.*' }],
+      svg: `
+        ${T(180, 112, 12, 'THE BOOK OF', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'REGRETS', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.4s">
+          <path d="M180 306 Q120 292 62 302 V318 Q120 308 180 322 Q240 308 298 318 V302 Q240 292 180 306 Z" fill="#5a4636"/>
+          <path d="M180 300 Q122 286 66 296 V302 Q122 292 180 306 Q238 292 294 302 V296 Q238 286 180 300 Z" fill="#d8ccb4"/>
+          <path d="M180 300 Q124 282 70 292 V196 Q124 186 180 204 Z" fill="${ML_P}" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M180 300 Q236 282 290 292 V196 Q236 186 180 204 Z" fill="${ML_P}" stroke="var(--ink)" stroke-width="1.4"/>
+          ${[214, 230, 246, 262, 278].map((y) => `<path d="M84 ${y - 6} Q124 ${y - 12} 168 ${y} M192 ${y} Q236 ${y - 12} 276 ${y - 6}" stroke="#b9b1a2" stroke-width="2" fill="none"/>`).join('')}
+        </g>
+        ${[[130, 356, 'LEFT THE BAND'], [230, 398, 'STOPPED SWIMMING'], [180, 440, 'NEVER WENT TO AUSTRALIA'], [180, 482, 'CALLED OFF THE WEDDING']].map(([x, y, t], i) => pill(x, y, 0, 0, '#6b6f78', t, { d: (2.3 + i * .35).toFixed(2), pop: 1 })).join('')}`,
+    },
+    // 7 — every other book is a life she could have lived: a book from the shelf opens into a lit doorway
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Every other book is a life' }, { at: 2.2, text: 'she *could have lived.*' }],
+      svg: `
+        ${T(180, 112, 12, 'EVERY BOOK', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s">${mlRow(40, 320, 210, 72, 5, [172, 190])}</g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.6s;--t:.8s" d="M181 222 V286" stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+        <g class="a" style="--d:.9s">${mlOpen(180, 456, 1.3)}</g>
+        <g class="a" style="--d:2.2s"><rect class="glow" x="132" y="282" width="96" height="140" rx="12" fill="${ML_L}" opacity=".3"/></g>
+        <path class="bld" style="--d:2.2s" d="M152 420 V318 Q152 296 180 296 Q208 296 208 318 V420 Z" fill="#fde9b0" stroke="var(--ink)" stroke-width="1.4"/>
+        <g class="a" style="--d:2.9s"><g transform="translate(180 416)">${fig(1.5, ML_N)}</g></g>
+        ${pill(180, 506, 0, 0, ML_GS[0], 'ANOTHER LIFE', { d: 3.0, pop: 1 })}`,
+    },
+    // 8 — another life: Olympic swimmer, on the top step with a medal
+    {
+      dur: 4.2, cap: 'She could be an *Olympic swimmer…*',
+      svg: `
+        ${T(180, 112, 12, 'ANOTHER LIFE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'OLYMPIC SWIMMER', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s"><rect x="30" y="182" width="300" height="118" rx="4" fill="#8cc0e0"/>${[212, 241, 270].map((y, i) => `<path d="M30 ${y} H330" stroke="${i % 2 ? '#fff' : ML_R}" stroke-width="3" stroke-dasharray="6 5"/>`).join('')}</g>
+        <g class="a" style="--d:.5s">
+          <rect x="100" y="424" width="60" height="50" fill="#cfc6b4" stroke="var(--ink)" stroke-width="1.4"/>${T(130, 456, 18, '2', { f: 'var(--ink)', w: 800 })}
+          <rect x="160" y="396" width="60" height="78" fill="#e6dcc6" stroke="var(--ink)" stroke-width="1.4"/>${T(190, 444, 22, '1', { f: 'var(--ink)', w: 800 })}
+          <rect x="220" y="436" width="60" height="38" fill="#cfc6b4" stroke="var(--ink)" stroke-width="1.4"/>${T(250, 462, 16, '3', { f: 'var(--ink)', w: 800 })}
+          <g transform="translate(130 424)">${fig(2, 'oklch(62% .01 75)')}</g><g transform="translate(250 436)">${fig(2, 'oklch(62% .01 75)')}</g>
+          <g transform="translate(190 396)">${fig(2.4, ML_N)}</g>
+        </g>
+        <g class="a pop box" style="--d:1.6s"><path d="M184 340 L190 356 L196 340" fill="none" stroke="${ML_R}" stroke-width="2"/><circle cx="190" cy="360" r="6" fill="${ML_L}" stroke="#a8761c" stroke-width="1.2"/></g>
+        ${pill(190, 506, 0, 0, '#a8761c', 'GOLD', { d: 2.0, pop: 1, sm: 1 })}`,
+    },
+    // 9 — another life: rock star with her band, The Labyrinths
+    {
+      dur: 4.2, dark: true, cap: '…a *rock star* with her old band…',
+      svg: `
+        ${T(180, 112, 12, 'ANOTHER LIFE', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'ROCK STAR', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.5s"><path class="glow" d="M84 196 L130 420 H200 Z M276 196 L160 420 H230 Z" fill="${ML_L}" opacity=".22"/><circle cx="84" cy="196" r="6" fill="${ML_L}"/><circle cx="276" cy="196" r="6" fill="${ML_L}"/></g>
+        <g class="a" style="--d:.3s"><rect x="36" y="420" width="288" height="18" fill="#3b4250"/></g>
+        <g class="a" style="--d:.6s"><g transform="translate(180 420)">${fig(2.6, '#fff')}</g>
+          <g transform="rotate(-28 184 382)"><path d="M190 380 H222" stroke="#c9cdd6" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="182" cy="382" rx="11" ry="8" fill="${ML_R}"/><circle cx="184" cy="382" r="2.4" fill="#2a1a16"/></g></g>
+        ${pill(180, 238, 0, 0, ML_R, 'THE LABYRINTHS', { d: 1.4, pop: 1 })}
+        <g class="a" style="--d:.9s" fill="#3a404c">${Array.from({ length: 12 }, (_, i) => { const x = 22 + i * 29.5, y = 486 + (i % 3) * 6; return `<circle cx="${x}" cy="${y}" r="9"/><path d="M${x - 14} ${y + 32} Q${x - 14} ${y + 10} ${x} ${y + 10} Q${x + 14} ${y + 10} ${x + 14} ${y + 32} Z"/>`; }).join('')}
+</g>`,
+    },
+    // 10 — another life: glaciologist at a research hut in Svalbard
+    {
+      dur: 4.2, cap: '…or a *glaciologist* in the Arctic.',
+      svg: `
+        ${T(180, 112, 12, 'ANOTHER LIFE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'GLACIOLOGIST', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 176, 11, 'SVALBARD · ARCTIC', { f: '#4f8fd6', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.4s">
+          <path d="M0 360 L50 266 L84 304 L134 220 L178 290 L214 252 L262 318 L304 262 L360 340 V380 H0 Z" fill="#eef3f7" stroke="#8fa9bd" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M134 220 L120 266 L140 290 M214 252 L206 290 M304 262 L296 300 M50 266 L58 310" fill="none" stroke="#b6cad8" stroke-width="1.4"/>
+          <rect x="0" y="372" width="360" height="62" fill="#5b86a8"/>
+          <path d="M150 372 L170 352 H240 L262 372 Z" fill="#dfeaf2" stroke="#8fa9bd" stroke-width="1.2"/>
+          <path d="M228 394 L244 386 L262 390 L256 400 Z M286 410 L300 404 L318 408 L310 416 Z M196 418 L206 412 L220 416 L214 422 Z" fill="#fff"/>
+          <path d="M0 424 Q60 406 140 414 L170 432 V480 H0 Z" fill="#f6f8fa" stroke="#8fa9bd" stroke-width="1.4"/>
+        </g>
+        <g class="a" style="--d:.8s"><path d="M44 414 V392 L70 376 L96 392 V414 Z" fill="${ML_R}" stroke="var(--ink)" stroke-width="1.2"/><rect x="62" y="398" width="12" height="16" fill="#7a2f22"/><path d="M118 418 V372" stroke="var(--ink)" stroke-width="1.4"/><rect x="118" y="372" width="16" height="10" fill="${ML_R}"/></g>
+        <g class="a" style="--d:1.1s"><g transform="translate(144 432)">${fig(2, '#e07b2f')}</g></g>
+        ${pill(180, 506, 0, 0, '#4f8fd6', 'STUDYING ICE', { d: 1.8, pop: 1, sm: 1 })}`,
+    },
+    // 11 — the rule: if a life disappoints her, she's pulled back to the library (where it is still midnight)
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'When a life *disappoints* her,' }, { at: 2.2, text: 'she’s back among *the shelves.*' }],
+      svg: `
+        ${ML_GLOW}
+        ${T(180, 112, 12, 'STILL MIDNIGHT', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><g class="shake" style="animation-delay:3.0s">
+          <rect x="108" y="130" width="144" height="146" rx="8" fill="${ML_N}"/>
+          <g transform="translate(110.4 132) scale(.4)">${mlCorr(170, 4, 340)}</g>
+          <rect x="108" y="130" width="144" height="146" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+        </g></g>
+        ${T(180, 298, 11, 'THE LIBRARY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:.6s;--t:1s" d="M106 250 C40 300 40 390 112 428" fill="none" stroke="${ML_GS[0]}" stroke-width="3" stroke-linecap="round"/>
+        <g class="a" style="--d:1.5s"><path d="M0 0 L-12 -6 L-12 6 Z" transform="translate(116 430) rotate(28)" fill="${ML_GS[0]}"/></g>
+        ${pill(70, 346, 0, 0, ML_GS[0], 'OPENS A BOOK', { d: 1.0, pop: 1, sm: 1 })}
+        <g class="a" style="--d:1.0s"><circle class="glow" cx="180" cy="432" r="38" fill="${ML_L}" opacity=".3"/>${mlOpen(180, 452, 1)}</g>
+        ${T(180, 488, 11, 'A LIFE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:1.1s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:2.2s;--t:1s" d="M248 428 C320 390 320 300 254 254" fill="none" stroke="${ML_R}" stroke-width="3" stroke-linecap="round"/>
+        <g class="a" style="--d:3.1s"><path d="M0 0 L-12 -6 L-12 6 Z" transform="translate(252 252) rotate(214)" fill="${ML_R}"/></g>
+        ${pill(290, 346, 0, 0, ML_R, 'DISAPPOINTED', { d: 2.6, pop: 1, sm: 1 })}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's)
+    {
+      dur: 4.8, cap: 'A novel about *regret, choice* and the lives we don’t live.',
+      svg: `
+        ${T(180, 124, 11, 'GOODREADS CHOICE · BEST FICTION 2020', { f: 'var(--accent)', ls: 2, w: 700, c: 'a' })}
+        ${T(180, 152, 14, 'THE', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.15s' })}
+        ${T(180, 186, 30, 'MIDNIGHT', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 220, 30, 'LIBRARY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.25s' })}
+        ${T(180, 246, 12, 'MATT HAIG · 2020', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 312, 20, 'IF YOU COULD SEE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.1s' })}
+        ${T(180, 342, 20, 'EVERY POSSIBILITY,', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.4s' })}
+        ${T(180, 384, 20, 'WOULD YOU STILL CHOOSE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 424, 25, 'YOUR OWN STORY?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3079,7 +3343,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
