@@ -3525,6 +3525,290 @@
     },
   ];
 
+  /* ---------- Project Hail Mary (Andy Weir, 2021) ---------- */
+
+  const PH_A = '#e0663a', PH_L = '#ff9a6b', PH_D = '#a8401e', PH_SUN = '#ffb347', PH_HULL = '#e8e1d0', PH_INK = '#2b2f33', PH_CELL = '#15171c', PH_ICE = '#9fd3ff';
+  // The Hail Mary: crew module and a ring at the nose, a fuel section with Astrophage hatches and two radiator panels, the drive at the stern.
+  // Nose points right; origin is the middle; ~210 px long at s = 1.
+  // o.fuel: true = hatches full (dark Astrophage, glowing core), a number = they fill one by one from that delay, falsy = empty. o.burn: exhaust glow (a number = its delay).
+  const phShip = (x, y, s, o = {}) => {
+    const hx = [-50, -26, -2];
+    const hatch = (hxx) => `<circle cx="${hxx}" cy="0" r="6.5" fill="${PH_CELL}"/><circle cx="${hxx}" cy="0" r="2.6" fill="${PH_A}"/>`;
+    const fuel = o.fuel === true ? hx.map(hatch).join('') : typeof o.fuel === 'number' ? hx.map((h, k) => `<g class="a pop box" style="--d:${(o.fuel + k * .25).toFixed(2)}s">${hatch(h)}</g>`).join('') : '';
+    const flame = `<path class="glow" d="M-102 -8 L-130 0 L-102 8Z" fill="${PH_L}"/><path d="M-102 -4 L-116 0 L-102 4Z" fill="#fff3e6"/>`;
+    const burn = o.burn === true ? flame : typeof o.burn === 'number' ? `<g class="a" style="--d:${o.burn}s">${flame}</g>` : '';
+    const L = `stroke="${PH_INK}" stroke-width="1.6"`;
+    const panel = (y0) => `<rect x="-58" y="${y0}" width="46" height="30" fill="#4f5d66" ${L}/><path d="M-43 ${y0} V${y0 + 30} M-28 ${y0} V${y0 + 30} M-58 ${y0 + 15} H-12" stroke="#8d9aa3" stroke-width="1"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linejoin="round">
+      <defs><linearGradient id="ph-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe4e8"/><stop offset=".55" stop-color="#b4bcc2"/><stop offset="1" stop-color="#7f8a92"/></linearGradient></defs>
+      ${burn}
+      ${panel(-46)}${panel(16)}
+      <path d="M-86 -9 L-102 -15 V15 L-86 9Z" fill="${PH_INK}"/>
+      <rect x="-88" y="-11" width="18" height="22" rx="2" fill="#6c7880" ${L}/>
+      <rect x="-72" y="-15" width="100" height="30" rx="7" fill="url(#ph-hull)" ${L}/>
+      <path d="M-66 -9 H22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      ${hx.map((h) => `<circle cx="${h}" cy="0" r="6.5" fill="#8d979f" ${L}/>`).join('')}
+      ${fuel}
+      ${hx.map((h) => `<circle cx="${h}" cy="0" r="6.5" fill="none" ${L}/>`).join('')}
+      <ellipse cx="44" cy="0" rx="9" ry="31" fill="none" stroke="${PH_INK}" stroke-width="8"/><ellipse cx="44" cy="0" rx="9" ry="31" fill="none" stroke="#c3cbd0" stroke-width="5"/>
+      <rect x="26" y="-8" width="32" height="16" fill="#9aa4ab" ${L}/>
+      <path d="M44 -31 A9 31 0 0 1 44 31" fill="none" stroke="${PH_INK}" stroke-width="8"/><path d="M44 -31 A9 31 0 0 1 44 31" fill="none" stroke="#c3cbd0" stroke-width="5"/>
+      <path d="M56 -16 H84 Q106 -16 106 0 Q106 16 84 16 H56Z" fill="${PH_HULL}" ${L}/>
+      <rect x="59" y="-16" width="6" height="32" fill="${PH_A}"/>
+      ${[72, 82, 92].map((wx) => `<rect x="${wx}" y="-7" width="6" height="6" rx="1.2" fill="${PH_INK}"/>`).join('')}
+      <path d="M56 -16 H84 Q106 -16 106 0 Q106 16 84 16 H56Z" fill="none" ${L}/>
+    </g>`;
+  };
+  // The other ship: a long, pale, faceted xenonite crystal (after the film's concept art, minus the fins), with a pale blue drive. No windows.
+  // Nose points right (flip with a negative s); ~270 px long at s = 1.
+  const phBlip = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})" stroke-linejoin="round">
+      <path class="glow" d="M-130 -6 L-152 0 L-130 6Z" fill="#bfe3ff"/>
+      <path d="M-132 0 L-84 -26 L72 -26 L138 0Z" fill="#e4e0d6"/>
+      <path d="M-132 0 L138 0 L72 26 L-84 26Z" fill="#a39d90"/>
+      <path d="M-132 0 L-84 -10 L72 -10 L138 0 L72 10 L-84 10Z" fill="#c6c1b5"/>
+      <path d="M-84 -26 V26 M72 -26 V26 M-84 -10 L72 -10 M-84 10 L72 10 M-30 -26 V26 M22 -26 V26" stroke="#3a3830" stroke-width="1" fill="none" opacity=".45"/>
+      <path d="M-100 -15 L60 -21" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M-132 0 L-84 -26 L72 -26 L138 0 L72 26 L-84 26Z" fill="none" stroke="#3a3830" stroke-width="1.8"/>
+    </g>`;
+  // Rocky as a plain silhouette: a big faceted stone carapace on five short, thick legs with rounded feet (three in front, two behind). No face. Feet at (0,0), ~66 px tall at s = 1.
+  const phRocky = (s) => `<g transform="scale(${s})" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-18 -30 L-24 -6 M18 -30 L24 -6" stroke="#8a8076" stroke-width="10"/>
+      <path d="M-36 -30 L-46 -6 M0 -28 L0 -6 M36 -30 L46 -6" stroke="#5a524a" stroke-width="12"/>
+      ${[[-47, -5, '#5a524a'], [0, -5, '#5a524a'], [47, -5, '#5a524a']].map(([fx, fy, c]) => `<ellipse cx="${fx}" cy="${fy}" rx="9" ry="5" fill="${c}"/>`).join('')}
+      <path d="M-48 -30 L-34 -58 L0 -68 L36 -58 L50 -30 Q0 -18 -48 -30Z" fill="#6e655c" stroke="${PH_INK}" stroke-width="1.8"/>
+      <path d="M-34 -58 L-12 -40 L0 -68 M-12 -40 L36 -58 M-12 -40 L-6 -24 M36 -58 L20 -26" stroke="#8a8076" stroke-width="1.3"/>
+      <path d="M-30 -54 L-4 -64" stroke="#fff" stroke-width="2.2" opacity=".28"/>
+    </g>`;
+  const phNote = (x, y, c, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="5.4" ry="3.8" transform="rotate(-22)" fill="${c}"/><path d="M5 -1.5 V-20 L13 -15" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const phCell = (x, y, r, op = .28) => `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="${PH_A}" opacity="${op}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${PH_CELL}"/>`;
+  // the Sun's output, falling 1 % in 9 years and 5 % in 20 (the book's projection): y = 220 at 100 %, 380 at 95 %
+  const phOut = (t) => [50 + t * 13.6, 220 + 160 * (t / 20) ** 2];
+  const PH_CURVE = 'M' + Array.from({ length: 21 }, (_, t) => phOut(t).map((v) => v.toFixed(1)).join(' ')).join(' L');
+  const PH_STARS = [[200, 4.4], [40, 8.6], [125, 10.5], [250, 7.5], [80, 13], [165, 14], [10, 13.5], [215, 12]].map(([a, d]) => [180 + Math.cos(a * Math.PI / 180) * d * 10, 330 - Math.sin(a * Math.PI / 180) * d * 10]);
+  const PH_CELLS = [[132, 262, 7], [170, 238, 6], [214, 258, 8], [252, 300, 6], [120, 322, 6], [162, 302, 8], [208, 322, 7], [240, 352, 6], [146, 364, 7], [190, 374, 6], [120, 384, 5], [184, 272, 5], [262, 262, 5]];
+
+  const HAIL_MARY = [
+    // 0 — hook (Serkan's pick B): the Sun is dying; Earth's last hope has amnesia
+    {
+      dur: 5.4, dark: true, caps: [{ at: 0, text: 'The Sun is *dying.*' }, { at: 2.2, text: 'Earth’s last hope…' }, { at: 3.6, text: '…has *amnesia.*' }],
+      svg: `
+        ${T(180, 132, 22, 'THE SUN IS DYING.', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s"><g class="fadeTo"><circle cx="180" cy="240" r="72" fill="${PH_SUN}" opacity=".2"/></g></g>
+        <circle class="a" style="--d:.4s" cx="180" cy="240" r="48" fill="${PH_SUN}"/>
+        <g opacity=".6"><circle class="tint" cx="180" cy="240" r="49" fill="#1a1d24"/></g>
+        ${T(180, 360, 18, 'EARTH’S LAST HOPE', { f: '#c9cdd6', w: 800, ls: 2, c: 'a', st: '--d:2.2s' })}
+        <g class="a" style="--d:2.4s">${phShip(184, 422, .8, { fuel: true, burn: true })}</g>
+        <g class="a pop box" style="--d:3.6s">${T(180, 500, 32, 'HAS AMNESIA.', { f: PH_L, w: 800, ls: 2 })}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Andy Weir’s *Project Hail Mary.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#14161c"/>
+          ${T(180, 194, 10, 'PROJECT', { f: PH_L, w: 800, ls: 4 })}
+          ${T(180, 220, 22, 'HAIL MARY', { f: '#fff', w: 800, ls: 2 })}
+          ${[[112, 252, 1.2], [246, 256, 1.6], [214, 318, 1], [120, 330, 1.1], [158, 248, .9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8"/>`).join('')}
+          ${phShip(186, 288, .6, { fuel: true, burn: true })}
+          ${T(180, 354, 8, 'ANDY WEIR', { f: PH_L, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — three sleep pods; only the middle one lights up
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Three crew went to sleep.' }, { at: 2.2, text: '*Only one* woke up.' }],
+      svg: `
+        ${T(180, 112, 12, 'DEEP SPACE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 154, 30, 'WAKING UP', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M30 432 H330" stroke="var(--ink)" stroke-width="1.8"/>
+        ${[90, 180, 270].map((cx, i) => `<g class="a" style="--d:${(.4 + i * .2).toFixed(1)}s">
+          <rect x="${cx - 20}" y="420" width="40" height="12" fill="${PH_INK}"/>
+          <rect x="${cx - 36}" y="238" width="72" height="184" rx="32" fill="${PH_HULL}" stroke="${PH_INK}" stroke-width="2"/>
+          <rect x="${cx - 25}" y="266" width="50" height="124" rx="22" fill="#3e4f4d"/>
+          <path d="M${cx - 17} 278 V306" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".18"/>
+          <circle cx="${cx}" cy="252" r="5" fill="#a9b4bb" stroke="${PH_INK}" stroke-width="1.2"/>
+        </g>`).join('')}
+        <g class="a" style="--d:2.2s">
+          <rect x="155" y="266" width="50" height="124" rx="22" fill="#ffe6d6"/>
+          <g transform="translate(180 386)">${fig(3.8, PH_A)}</g>
+          <circle class="glow" cx="180" cy="252" r="5" fill="${PH_A}" stroke="${PH_INK}" stroke-width="1.2"/>
+        </g>
+        ${pill(180, 474, 0, 0, PH_A, 'AWAKE', { d: 2.6, pop: 1 })}`,
+    },
+    // 3 — memories return: a name on a blank line, a chalkboard, a classroom
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Memories return *in pieces.*' }, { at: 2.2, text: 'He was a *science teacher.*' }],
+      svg: `
+        ${T(180, 112, 12, 'MEMORIES RETURN', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a" style="--d:.2s"><rect x="40" y="136" width="280" height="186" rx="6" fill="#2f4a3f" stroke="#6b5a3e" stroke-width="6"/></g>
+        ${T(62, 190, 15, 'NAME:', { f: '#eef2ea', w: 700, ls: 1, a: 'start', c: 'a', st: '--d:.4s' })}
+        <path class="a" style="--d:.5s" d="M122 194 H300" stroke="#eef2ea" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+        <g class="a pop box" style="--d:1.2s">${T(211, 187, 18, 'RYLAND GRACE', { f: '#fff', w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:2.2s" fill="none" stroke="#eef2ea" stroke-width="1.6">
+          <ellipse cx="110" cy="264" rx="30" ry="10"/><ellipse cx="110" cy="264" rx="30" ry="10" transform="rotate(60 110 264)"/><ellipse cx="110" cy="264" rx="30" ry="10" transform="rotate(-60 110 264)"/>
+          <circle cx="110" cy="264" r="3.5" fill="#eef2ea"/>
+        </g>
+        <g class="a" style="--d:2.4s">${T(240, 276, 26, 'H₂O', { f: '#eef2ea', w: 600 })}</g>
+        <path class="a" style="--d:.3s" d="M30 460 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:2.2s"><g transform="translate(74 460)">${fig(2.8, PH_A)}</g></g>
+        ${[170, 238, 306].map((x, i) => `<g class="a" style="--d:${(2.4 + i * .15).toFixed(2)}s"><g transform="translate(${x} 444)">${fig(1.7, 'var(--ink-soft)')}</g><rect x="${x - 24}" y="424" width="48" height="36" fill="#b08a5a"/><rect x="${x - 26}" y="420" width="52" height="6" rx="1.5" fill="#7a5a3c"/></g>`).join('')}
+        ${pill(180, 500, 0, 0, PH_A, 'SCIENCE TEACHER', { d: 2.8, pop: 1 })}`,
+    },
+    // 4 — back home: the Sun's output curve bends down; an ice age follows
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Back home, *the Sun is dimming.*' }, { at: 2.4, text: 'An *ice age* is coming.' }],
+      svg: `
+        ${T(180, 112, 12, 'BACK HOME', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 21, 'THE SUN IS DIMMING', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M50 190 V396 H322" stroke="#6b7680" stroke-width="1.6" fill="none"/>
+          <path d="M50 220 H322 M50 380 H322" stroke="#3a424b" stroke-width="1" stroke-dasharray="2 4"/>
+          ${T(44, 224, 9, '100%', { f: '#9aa4ad', w: 800, a: 'end' })}${T(44, 384, 9, '95%', { f: '#9aa4ad', w: 800, a: 'end' })}
+          ${T(58, 204, 9, 'SOLAR OUTPUT', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}
+          ${T(50, 414, 9, 'NOW', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}${T(322, 414, 9, '+20 YEARS', { f: '#9aa4ad', w: 800, ls: 2, a: 'end' })}
+        </g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.6s;--t:2s" d="${PH_CURVE}" fill="none" stroke="${PH_SUN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="a" style="--d:1.5s"><circle cx="172.4" cy="252.4" r="5" fill="${PH_SUN}"/><path d="M172.4 260 V294" stroke="${PH_SUN}" stroke-width="1.2" stroke-dasharray="2 3"/></g>
+        ${pill(138, 310, 0, 0, PH_SUN, '−1% IN 9 YEARS', { d: 1.6, tf: '#2a1a06' })}
+        <circle class="a" style="--d:2.6s" cx="322" cy="380" r="5" fill="${PH_SUN}"/>
+        ${pill(206, 444, 0, 0, PH_SUN, '−5% IN 20 YEARS', { d: 2.7, tf: '#2a1a06' })}
+        ${pill(180, 496, 0, 0, PH_ICE, 'ICE AGE', { d: 3.0, pop: 1, tf: '#1b2b38' })}`,
+    },
+    // 5 — the Petrova line (dark): a glowing infrared arc from the Sun's pole to Venus, with a stream of specks flowing along it
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'A faint *infrared line* appears,' }, { at: 2.3, text: 'running from *the Sun to Venus.*' }],
+      svg: `
+        <defs><linearGradient id="ph-pl" gradientUnits="userSpaceOnUse" x1="110" y1="374" x2="186" y2="300"><stop offset="0" stop-color="${PH_SUN}"/><stop offset="1" stop-color="${PH_A}"/></linearGradient></defs>
+        ${T(180, 112, 12, 'A MYSTERY IN THE SKY', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 24, 'THE PETROVA LINE', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">${[[40, 210], [312, 200], [250, 470], [60, 520], [330, 430], [150, 220], [300, 520]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff" opacity=".5"/>`).join('')}</g>
+        <g class="a" style="--d:.3s">
+          <circle cx="110" cy="400" r="120" fill="none" stroke="#3a424b" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M175 221.5 A190 190 0 0 1 297.1 367" fill="none" stroke="#3a424b" stroke-width="1" stroke-dasharray="2 4"/>
+          <circle cx="110" cy="400" r="46" fill="${PH_SUN}" opacity=".14"/><circle cx="110" cy="400" r="34" fill="${PH_SUN}" opacity=".22"/><circle cx="110" cy="400" r="26" fill="${PH_SUN}"/>
+          <circle cx="282.2" cy="319.7" r="6" fill="#3f7f8c"/>
+        </g>
+        <g class="a" style="--d:.5s"><circle cx="190.3" cy="310.8" r="8" fill="#d9c48f"/></g>
+        ${T(110, 452, 10, 'SUN', { f: PH_SUN, w: 800, ls: 2, c: 'a', st: '--d:.4s' })}
+        ${T(206, 334, 10, 'VENUS', { f: '#d9c48f', w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.6s' })}
+        ${T(282, 344, 10, 'EARTH', { f: '#7fa9b2', w: 800, ls: 2, c: 'a', st: '--d:.4s' })}
+        <g opacity=".22"><path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1.4s" d="M110 374 C98 286 166 246 186 302" fill="none" stroke="${PH_A}" stroke-width="14" stroke-linecap="round"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1.4s" d="M110 374 C98 286 166 246 186 302" fill="none" stroke="url(#ph-pl)" stroke-width="3" stroke-linecap="round"/>
+        <path class="trailhead" pathLength="100" style="--d:2.1s;--t:2s" d="M110 374 C98 286 166 246 186 302" fill="none" stroke="#fff3e6" stroke-width="3.4" stroke-dasharray="1.2 7" stroke-linecap="round"/>
+        ${T(160, 262, 10, 'INFRARED', { f: PH_L, w: 800, ls: 2, c: 'a', st: '--d:1.6s' })}
+        <g class="a" style="--d:2.4s"><circle class="halo" cx="190.3" cy="310.8" r="10" fill="none" stroke="${PH_A}" stroke-width="2"/></g>`,
+    },
+    // 6 — Astrophage under the microscope: black cells with an infrared glow, jostling; it feeds on the Sun, so the Sun dims
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'It’s alive: *Astrophage,*' }, { at: 2.2, text: 'a microbe that *feeds on the Sun.*' }],
+      svg: `
+        ${T(180, 112, 12, 'UNDER THE MICROSCOPE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 154, 34, 'ASTROPHAGE', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s"><circle cx="180" cy="296" r="108" fill="#f6f1e4" stroke="var(--ink)" stroke-width="2.2"/><path d="M76 296 H284 M180 192 V400" stroke="var(--ink-soft)" stroke-width=".8" opacity=".45"/></g>
+        ${PH_CELLS.map(([x, y, r], i) => `<g class="a" style="--d:${(.5 + i * .08).toFixed(2)}s"><g class="walk" style="--w:${(i * .37 % 2.2).toFixed(2)}s">${phCell(x, Math.round(296 + (y - 318) * .9), r)}</g></g>`).join('')}
+        <g class="a" style="--d:.6s"><path d="M206 382 H236" stroke="var(--ink)" stroke-width="2"/>${T(221, 376, 8, '10 µm', { f: 'var(--ink-soft)', w: 800, ls: 1 })}</g>
+        <g class="a" style="--d:2.2s"><circle cx="180" cy="790" r="330" fill="${PH_SUN}" opacity=".22"/><circle cx="180" cy="790" r="318" fill="${PH_SUN}"/></g>
+        ${T(180, 506, 10, 'THE SUN’S SURFACE', { f: '#7a4a0e', w: 800, ls: 2, c: 'a', st: '--d:2.3s' })}
+        ${Array.from({ length: 17 }, (_, k) => { const a = (-118 + k * 3.6) * Math.PI / 180, x = 180 + 318 * Math.cos(a), y = 790 + 318 * Math.sin(a) + 1; return `<g class="a" style="--d:${(2.4 + (k % 6) * .1 + Math.floor(k / 6) * .05).toFixed(2)}s">${phCell(x.toFixed(1), y.toFixed(1), 3.6, .35)}</g>`; }).join('')}
+        ${pill(180, 432, 0, 0, PH_A, 'FEEDS ON THE SUN', { d: 2.9, pop: 1 })}`,
+    },
+    // 7 — star map: the nearby stars dim one after another; only Tau Ceti stays bright
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Nearby stars are *dimming* too.' }, { at: 2.2, text: 'All but one: *Tau Ceti.*' }],
+      svg: `
+        ${T(180, 112, 12, 'OUR NEIGHBOURHOOD', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'NEARBY STARS', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          ${[50, 100, 150].map((r) => `<circle cx="180" cy="330" r="${r}" fill="none" stroke="#3a424b" stroke-width="1" stroke-dasharray="2 4"/>`).join('')}
+          ${[[50, '5 LY'], [100, '10 LY'], [150, '15 LY']].map(([r, t]) => `<text x="180" y="${330 - r + 3}" font-size="8" font-weight="800" letter-spacing="1.5" text-anchor="middle" fill="#6b7680" stroke="var(--dark)" stroke-width="4" paint-order="stroke">${t}</text>`).join('')}
+          <circle cx="180" cy="330" r="6" fill="${PH_SUN}"/>${T(180, 350, 8, 'SUN', { f: PH_SUN, w: 800, ls: 2 })}
+        </g>
+        ${PH_STARS.map(([x, y], i) => `<g class="a" style="--d:${(.4 + i * .08).toFixed(2)}s"><g class="blink" style="--d:${(.6 + i * .08).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#fff"/></g></g>`).join('')}
+        <g class="a" style="--d:.5s"><circle cx="283" cy="389.5" r="4.6" fill="#fff"/></g>
+        <g class="a" style="--d:2.2s"><g opacity=".35"><circle class="glow" cx="283" cy="389.5" r="11" fill="${PH_L}"/></g><circle class="halo" cx="283" cy="389.5" r="8" fill="none" stroke="${PH_L}" stroke-width="2"/></g>
+        ${pill(283, 424, 0, 0, PH_A, 'TAU CETI', { d: 2.4, pop: 1 })}
+        ${T(283, 456, 9, '12 LIGHT-YEARS', { f: '#9aa4ad', w: 800, ls: 2, c: 'a', st: '--d:2.7s' })}`,
+    },
+    // 8 — the Hail Mary: its tanks fill with Astrophage; Sol to Tau Ceti, 12 light-years
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'So Earth builds a ship' }, { at: 2.2, text: 'that *runs on Astrophage.*' }],
+      svg: `
+        ${T(180, 112, 12, 'THE SHIP', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 156, 38, 'HAIL MARY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">${phShip(176, 284, 1.4, { fuel: 2.2, burn: 3.0 })}</g>
+        <g class="a" style="--d:2.7s"><path d="M173 296 V362" stroke="${PH_D}" stroke-width="1.4"/>${T(173, 378, 11, 'FUEL: ASTROPHAGE', { f: PH_D, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.8s">
+          <path d="M56 440 H304" stroke="var(--ink-soft)" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <circle cx="48" cy="440" r="7" fill="${PH_SUN}"/><circle cx="312" cy="440" r="5" fill="${PH_SUN}" stroke="var(--ink)" stroke-width="1"/>
+          ${T(48, 470, 9, 'SUN', { f: 'var(--ink)', w: 800, ls: 2 })}${T(312, 470, 9, 'TAU CETI', { f: 'var(--ink)', w: 800, ls: 2, a: 'end' })}
+        </g>
+        ${pill(180, 440, 0, 0, 'var(--ink)', '12 LIGHT-YEARS', { d: 3.0, pop: 1 })}`,
+    },
+    // 9 — the catch: fuel for one way only; four tiny probes will carry the answer home
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Fuel for *one way* only.' }, { at: 2.3, text: 'Only *tiny probes* will fly back.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE CATCH', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 30, 'ONE WAY', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">
+          <circle cx="60" cy="330" r="18" fill="${PH_SUN}" opacity=".22"/><circle cx="60" cy="330" r="10" fill="${PH_SUN}"/>${T(60, 366, 9, 'HOME', { f: PH_SUN, w: 800, ls: 2 })}
+          <circle cx="300" cy="330" r="14" fill="#fff2d6" opacity=".2"/><circle cx="300" cy="330" r="7" fill="#fff2d6"/>${T(300, 366, 9, 'TAU CETI', { f: '#fff2d6', w: 800, ls: 2 })}
+        </g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.4s;--t:1.6s" d="M74 316 Q172 200 262 292" fill="none" stroke="${PH_L}" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="a" style="--d:.3s"><g class="sunpath" style="offset-path:path('M74 316 Q172 200 262 292');offset-rotate:auto;--t:1.6s;--d:.4s">${phShip(0, 0, .3, { fuel: true, burn: true })}</g></g>
+        <g class="a" style="--d:1.2s"><path d="M286 344 Q180 452 74 344" fill="none" stroke="#6b7680" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>${T(180, 366, 12, 'RETURN', { f: '#9aa4ad', w: 800, ls: 3 })}</g>
+        <line class="strike" style="animation-delay:1.7s" x1="132" y1="362" x2="228" y2="362" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+        ${[0, 1, 2, 3].map((k) => `<g class="a" style="--d:${(2.3 + k * .15).toFixed(2)}s"><g class="sunpath" style="offset-path:path('M286 344 Q180 452 74 344');offset-rotate:auto;--t:.9s;--d:${(2.3 + k * .15).toFixed(2)}s"><rect x="-8" y="-4" width="16" height="8" rx="4" fill="${PH_L}"/><circle cx="4" r="1.6" fill="#fff"/></g></g>`).join('')}
+        ${pill(180, 482, 0, 0, PH_A, '4 PROBES HEAD HOME', { d: 2.6, pop: 1 })}`,
+    },
+    // 10 — arrival at Tau Ceti: another ship slides in
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'At Tau Ceti, he finds' }, { at: 2.0, text: '*another ship.*' }],
+      svg: `
+        ${T(180, 112, 12, 'TAU CETI', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'ARRIVAL', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s"><g opacity=".16"><circle class="glow" cx="66" cy="232" r="44" fill="#fff2d6"/></g><circle cx="66" cy="232" r="22" fill="#fff2d6"/></g>
+        <path class="a" style="--d:.3s" d="M66 232 m-150 0 a150 150 0 0 0 300 0" fill="none" stroke="#3a424b" stroke-width="1" stroke-dasharray="2 4"/>
+        <g class="a" style="--d:.4s">${phShip(126, 369, .7, { fuel: true })}</g>
+        <g class="squad" style="--tx:-200px;--ty:0px;animation-delay:.5s;animation-duration:2s;animation-timing-function:ease-out">${phBlip(448, 446, -.72)}</g>
+        ${pill(254, 524, 0, 0, '#8a857a', 'ANOTHER SHIP', { d: 2.2, pop: 1 })}`,
+    },
+    // 11 — first contact in the tunnel: a clear wall, two airs; Rocky speaks in music, Grace answers in words; open question
+    {
+      dur: 4.8, caps: [{ at: 0, text: 'No shared language. *Not even the same air.*' }, { at: 2.4, text: 'Can they *understand each other* in time?' }],
+      svg: `
+        ${T(180, 112, 12, 'A TUNNEL BETWEEN SHIPS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 152, 28, 'FIRST CONTACT', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M70 188 H176 V442 H70 Q40 442 40 412 V218 Q40 188 70 188Z" fill="#e6ecef"/>
+          <path d="M184 188 H290 Q320 188 320 218 V412 Q320 442 290 442 H184Z" fill="#efe2bf"/>
+          <rect x="40" y="188" width="280" height="254" rx="30" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <path d="M40 424 H320" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          ${T(108, 212, 9, 'HIS AIR', { f: 'var(--ink-soft)', w: 800, ls: 2 })}${T(252, 212, 9, 'AMMONIA', { f: 'var(--ink-soft)', w: 800, ls: 2 })}
+        </g>
+        <g class="a" style="--d:.5s"><rect x="175" y="188" width="10" height="254" fill="#bfe3ff" opacity=".85" stroke="#5a86a8" stroke-width="1.2"/></g>
+        <g class="a" style="--d:.6s"><g transform="translate(110 424)">${fig(3, PH_A)}</g></g>
+        <g class="a" style="--d:.8s"><g transform="translate(256 424)">${phRocky(.95)}</g></g>
+        <g class="a pop box" style="--d:1.3s"><rect x="214" y="249" width="80" height="30" rx="15" fill="#5a524a"/>${phNote(240, 271, '#fff', .78)}${phNote(264, 268, '#fff', .78)}</g>
+        ${pill(108, 264, 0, 0, PH_A, 'HELLO', { d: 2.5, pop: 1 })}
+        ${T(180, 486, 14, 'MUSIC, MATHS AND A WALL', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.9s' })}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's, layout A)
+    {
+      dur: 4.8, cap: 'A funny, hopeful story of *science and friendship.*',
+      svg: `
+        ${T(180, 116, 11, 'HUGO AWARD FINALIST · 2022', { f: 'var(--accent)', ls: 2, w: 700, c: 'a' })}
+        ${T(180, 146, 13, 'PROJECT', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.15s' })}
+        ${T(180, 182, 34, 'HAIL MARY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 208, 12, 'ANDY WEIR · 2021', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 282, 19, 'IN THE DARKEST CORNER', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.1s' })}
+        ${T(180, 308, 19, 'OF THE UNIVERSE,', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.4s' })}
+        ${T(180, 352, 21, 'ARE CURIOSITY', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.9s' })}
+        ${T(180, 380, 21, 'AND FRIENDSHIP', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.2s' })}
+        <g class="a pop box" style="--d:2.7s">${T(180, 430, 32, 'ENOUGH?', { f: 'var(--red)', w: 800, ls: 2 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3634,7 +3918,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'project-hail-mary': HAIL_MARY };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
