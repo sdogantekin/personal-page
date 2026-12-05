@@ -3525,6 +3525,274 @@
     },
   ];
 
+  /* ---------- Otherland: City of Golden Shadow (Tad Williams, 1996) ---------- */
+  const OL_C = '#4fc3d9', OL_CD = '#2a8ea3', OL_G = '#e8b23a', OL_GL = '#ffd98a', OL_GD = '#a8741a',
+    OL_R = '#c0603c', OL_X = '#a37a3c', OL_S = '#5a86a8', OL_P = '#6f7a4a', OL_O = '#7a5cc0', OL_N = '#141c2e';
+  // the hero object: the golden city skyline (towers, stepped pyramid, domes), base centre at (x, y), ~210 × 120 at s = 1
+  const olCity = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <g fill="${OL_GL}" opacity=".6">${[[-98, 16, 66], [-62, 14, 92], [-18, 10, 120], [30, 14, 108], [66, 16, 78], [88, 12, 56]].map(([tx, w, h]) => `<rect x="${tx}" y="${-h}" width="${w}" height="${h}"/><path d="M${tx} ${-h} L${tx + w / 2} ${-h - 12} L${tx + w} ${-h} Z"/>`).join('')}</g>
+    <g fill="${OL_G}">
+      ${[[60, 0], [48, 14], [36, 28], [24, 42]].map(([hw, yy]) => `<rect x="${-hw}" y="${-yy - 14}" width="${hw * 2}" height="14"/>`).join('')}
+      <rect x="-12" y="-74" width="24" height="18"/>
+      ${[-80, 78].map((cx) => `<rect x="${cx - 11}" y="-62" width="22" height="62"/><path d="M${cx - 11} -62 A11 11 0 0 1 ${cx + 11} -62 Z"/>`).join('')}
+    </g>
+    <path d="M-6 -74 V-62 M6 -74 V-62 M-24 -42 H24 M-36 -28 H36" stroke="${OL_GD}" stroke-width="1.4"/>
+    <path d="M-105 0 V-12 H105 V0 Z" fill="${OL_GD}"/><path d="M-8 0 V-7 A8 8 0 0 1 8 -7 V0 Z" fill="#3a2a10"/>
+  </g>`;
+  // the Net: a perspective grid floor from the horizon (y0) to y1, vanishing at x = 180
+  const olGrid = (y0, y1, c = OL_C, op = .55) => {
+    let d = '';
+    for (let i = -9; i <= 9; i++) d += `M180 ${y0} L${180 + i * 46} ${y1} `;
+    [0.04, 0.1, 0.19, 0.31, 0.47, 0.68, 1].forEach((t) => { const yy = y0 + (y1 - y0) * t; d += `M0 ${yy.toFixed(1)} H360 `; });
+    return `<path d="${d}" stroke="${c}" stroke-width="1" fill="none" opacity="${op}"/><path d="M0 ${y0} H360" stroke="${c}" stroke-width="1.6" opacity="${op + .2}"/>`;
+  };
+  // a pictogram person wearing a Net visor, feet at (x, y)
+  const olUser = (x, y, s, c) => `<g transform="translate(${x} ${y})">${fig(s, c)}<rect x="${-5 * s}" y="${-28.2 * s}" width="${10 * s}" height="${3.8 * s}" rx="${1.8 * s}" fill="#1c2230"/><path d="M${-3.4 * s} ${-26.3 * s} H${3.4 * s}" stroke="${OL_C}" stroke-width="${0.9 * s}" stroke-linecap="round"/></g>`;
+  // a patient asleep in a hospital bed (side view, head on the left, blanket up to the shoulders); origin at the floor under the headboard, ~170 wide at s = 1
+  const olBed = (x, y, s, c, blanket) => { const w = (1.6 / s).toFixed(2); return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linejoin="round">
+    <path d="M6 0 V-66 M164 0 V-40" stroke="var(--ink)" stroke-width="${(4 / s).toFixed(2)}" stroke-linecap="round"/>
+    <rect x="6" y="-44" width="158" height="12" rx="3" fill="#dfe6ea" stroke="var(--ink)" stroke-width="${w}"/>
+    <ellipse cx="30" cy="-49" rx="19" ry="7" fill="#fff" stroke="var(--ink)" stroke-width="${w}"/>
+    <circle cx="32" cy="-59" r="9" fill="${c}"/>
+    <path d="M42 -44 V-55 Q42 -62 50 -62 H124 Q136 -62 142 -57 Q154 -62 160 -53 V-44 Z" fill="${blanket}" stroke="var(--ink)" stroke-width="${w}"/>
+    <path d="M42 -55 Q42 -62 50 -62 H62 V-44 H42 Z" fill="#fff" stroke="var(--ink)" stroke-width="${w}"/>
+  </g>`; };
+
+  // a wireframe cube turning slowly about its vertical axis (tilted 25° towards the viewer), centre (cx, cy), half-size r
+  const olCube = (cx, cy, r, c = OL_C) => {
+    const V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+    const E = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    const tl = 25 * Math.PI / 180, frames = [];
+    for (let f = 0; f <= 36; f++) {
+      const a = f / 36 * Math.PI * 2;
+      const P = V.map(([x, y, z]) => { const x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a); const y1 = y * Math.cos(tl) - z1 * Math.sin(tl); return [cx + x1 * r, cy + y1 * r]; });
+      frames.push(E.map(([i, j]) => `M${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} L${P[j][0].toFixed(1)} ${P[j][1].toFixed(1)}`).join(' '));
+    }
+    return `<path d="${frames[0]}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="${frames.join(';')}"/></path>`;
+  };
+
+  const OTHERLAND = [
+    // 0 — hook (my pick B): the kids logged on, they never logged off; the golden city flickers up on the horizon
+    {
+      dur: 6.0, dark: true, caps: [{ at: 0, text: 'The kids *logged on.*' }, { at: 2.4, text: 'They *never logged off…*' }, { at: 4.2, text: '…and a *golden city* appears.' }],
+      svg: `
+        ${T(180, 122, 30, 'THE KIDS', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.4s">${T(180, 160, 30, 'LOGGED ON.', { f: OL_C, w: 800, ls: 3 })}</g>
+        <g class="a" style="--d:.4s">${olGrid(330, 470)}</g>
+        <g style="animation:rr-spark .24s steps(2) 5 forwards;animation-delay:4.2s" class="spark">${olCity(180, 330, .9)}</g>
+        ${[[110, .7], [180, .9], [250, 1.1]].map(([x, d]) => `<g class="a" style="--d:${d}s">${olUser(x, 452, 2, '#c9cdd6')}</g>`).join('')}
+        ${[110, 180, 250].map((x, i) => `<path class="draw" pathLength="100" style="--len:100;--d:${(1.3 + i * .15).toFixed(2)}s;--t:.7s" d="M${x} 394 L180 334" stroke="${OL_C}" stroke-width="1.6" stroke-dasharray="2 4" fill="none"/>`).join('')}
+        ${T(180, 508, 16, 'THEY NEVER', { f: '#c9cdd6', w: 800, ls: 2, c: 'a', st: '--d:2.4s' })}
+        <g class="a pop box" style="--d:2.7s">${T(180, 540, 22, 'LOGGED OFF.', { f: OL_G, w: 800, ls: 2 })}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Tad Williams’s *City of Golden Shadow.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="${OL_N}"/>
+          ${T(180, 200, 20, 'OTHERLAND', { f: '#fff', w: 800, ls: 2 })}
+          ${T(180, 218, 8, 'CITY OF GOLDEN SHADOW', { f: OL_GL, w: 700, ls: 2 })}
+          <svg x="93" y="161" width="174" height="204" viewBox="93 161 174 204">${olGrid(312, 365, OL_C, .45)}</svg>
+          ${olCity(180, 312, .62)}
+          ${T(180, 352, 8, 'TAD WILLIAMS', { f: OL_C, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — late 21st century: work, school and play all happen on the Net
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Late 21st century: *everyone* lives half online.' }, { at: 2.2, text: 'Work, school, play: *all on the Net.*' }],
+      svg: `
+        ${T(180, 112, 12, 'LATE 21ST CENTURY', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'LIFE ON THE NET', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          <rect x="50" y="190" width="260" height="96" rx="12" fill="${OL_N}"/>
+          <svg x="50" y="190" width="260" height="96" viewBox="50 190 260 96">${olGrid(222, 300, OL_C, .5)}</svg>
+          ${T(180, 212, 10, 'THE NET', { f: OL_C, w: 800, ls: 4 })}
+        </g>
+        ${[[80, 'WORK', .7], [180, 'SCHOOL', .9], [280, 'PLAY', 1.1]].map(([x, lab, d]) => `
+          <path class="draw" pathLength="100" style="--len:100;--d:${(d + .5).toFixed(1)}s;--t:.6s" d="M${x} 288 V384" stroke="${OL_CD}" stroke-width="1.8" stroke-dasharray="2 4" fill="none"/>
+          <g class="a" style="--d:${d}s">${olUser(x, 470, 3, 'var(--ink)')}</g>
+          ${pill(x, 500, 0, 0, OL_CD, lab, { d: 2.2 + (d - .7), pop: 1, sm: 1 })}`).join('')}
+        <path class="a" style="--d:.5s" d="M30 470 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>`,
+    },
+    // 3 — Renie Sulaweyo, a virtual-engineering teacher in Durban, raising her little brother Stephen
+    {
+      dur: 4.2, caps: [{ at: 0, text: '*Renie* teaches virtual engineering in Durban.' }, { at: 2.2, text: 'She’s raising her little brother, *Stephen.*' }],
+      svg: `
+        ${T(180, 112, 12, 'DURBAN, SOUTH AFRICA', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'RENIE SULAWEYO', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          <rect x="34" y="196" width="170" height="112" rx="4" fill="#26322f" stroke="#10171a" stroke-width="2"/>
+          ${olCube(119, 248, 22)}
+          <path d="M60 296 H178" stroke="#6b8581" stroke-width="1"/>
+        </g>
+        ${T(119, 330, 9, 'VIRTUAL ENGINEERING', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <path class="a" style="--d:.3s" d="M30 470 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.6s"><g transform="translate(220 470)">${fig(3.6, OL_R)}</g></g>
+        <g class="a" style="--d:2.2s"><g transform="translate(306 470)">${fig(2.3, OL_S)}</g></g>
+        ${pill(214, 500, 0, 0, OL_R, 'RENIE', { d: .9, pop: 1, sm: 1 })}
+        ${pill(310, 500, 0, 0, OL_S, 'STEPHEN', { d: 2.5, pop: 1, sm: 1 })}`,
+    },
+    // 4 — Stephen sneaks into Mister J's, a club on the Net that kids aren't allowed into
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'Stephen sneaks into *Mister J’s,*' }, { at: 2.2, text: 'a Net club *kids aren’t allowed in.*' }],
+      svg: `
+        ${T(180, 112, 12, 'A FORBIDDEN CORNER OF THE NET', { f: '#9aa4ad', w: 700, ls: 2.5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'MISTER J’S', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${olGrid(440, 540, OL_C, .4)}</g>
+        <g class="a" style="--d:.4s">
+          <rect x="190" y="236" width="150" height="204" fill="#221a2e"/>
+          <rect x="198" y="250" width="134" height="30" rx="4" fill="none" stroke="#d0507a" stroke-width="2"/>
+          ${T(265, 271, 13, 'MISTER J’S', { f: '#f08aa8', w: 800, ls: 3 })}
+          <rect x="236" y="336" width="58" height="104" fill="#0b0e15"/>
+          <rect class="glow" x="236" y="336" width="58" height="104" fill="none" stroke="#d0507a" stroke-width="2.4"/>
+        </g>
+        <g class="squad" style="--tx:215px;--ty:0px;animation-duration:2.4s;animation-delay:.6s;animation-timing-function:ease-in-out"><g transform="translate(-30 0)">${olUser(80, 440, 2.4, OL_S)}</g></g>
+        ${pill(110, 372, 0, 0, '#d0507a', 'NO KIDS ALLOWED', { d: 2.4, pop: 1, sm: 1 })}`,
+    },
+    // 5 — back in the real world he doesn't wake up; and other children are lying in comas too
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Stephen *doesn’t wake up.*' }, { at: 2.2, text: 'And he’s *not the only child.*' }],
+      svg: `
+        ${T(180, 112, 12, 'BACK IN THE REAL WORLD', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'A DEEP COMA', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          ${olBed(52, 346, 1.15, OL_S, '#cfe0ea')}
+        </g>
+        <g class="a" style="--d:.6s">
+          <rect x="254" y="216" width="76" height="58" rx="6" fill="#26322f" stroke="#10171a" stroke-width="2"/>
+          <path d="M292 274 V346" stroke="var(--ink-soft)" stroke-width="2"/>
+        </g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.9s;--t:1.4s" d="M260 248 H276 L281 236 L287 258 L292 248 H302 L307 236 L313 258 L318 248 H326" fill="none" stroke="#7fd39a" stroke-width="2" stroke-linejoin="round"/>
+        <path class="a" style="--d:.3s" d="M30 346 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        ${[0, 1, 2, 3, 4].map((i) => `<g class="a pop box" style="--d:${(2.3 + i * .18).toFixed(2)}s">${olBed(25 + i * 64, 458, .32, OL_S, '#cfe0ea')}</g>`).join('')}
+        ${pill(180, 492, 0, 0, OL_CD, 'CHILDREN WHO NEVER WAKE', { d: 3.0, pop: 1, sm: 1 })}`,
+    },
+    // 6 — Renie teams up with her student !Xabbu; their only clue is one image recovered from Stephen's files
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Renie teams up with *!Xabbu,* her San student.' }, { at: 2.2, text: 'Their only clue: *one image* on Stephen’s files.' }],
+      svg: `
+        ${T(180, 112, 12, 'HER STUDENT', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, '!XABBU', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M30 470 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.4s"><g transform="translate(60 470)">${fig(3.4, OL_R)}</g></g>
+        <g class="a" style="--d:.7s"><g transform="translate(146 470)">${fig(3.2, OL_X)}</g></g>
+        ${pill(58, 500, 0, 0, OL_R, 'RENIE', { d: .6, pop: 1, sm: 1 })}
+        ${pill(150, 500, 0, 0, OL_X, '!XABBU', { d: .9, pop: 1, sm: 1 })}
+        <g class="a" style="--d:1.6s">
+          <rect x="190" y="276" width="140" height="110" rx="6" fill="#2b2f33"/><rect x="198" y="284" width="124" height="88" rx="2" fill="${OL_N}"/>
+          <rect x="250" y="386" width="20" height="16" fill="#2b2f33"/><rect x="232" y="400" width="56" height="5" rx="2" fill="#2b2f33"/>
+        </g>
+        <g class="a" style="--d:2.3s"><svg x="198" y="284" width="124" height="88" viewBox="198 284 124 88">${olCity(260, 364, .52)}</svg></g>
+        <g class="a" style="--d:2.3s">${T(260, 298, 8, 'FILE 1 OF 1', { f: OL_C, w: 800, ls: 2 })}</g>
+        ${pill(260, 428, 0, 0, OL_GD, 'ONE CLUE', { d: 2.8, pop: 1, sm: 1 })}`,
+    },
+    // 7 — signature: the golden city, which no map of the Net shows
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'A *golden city* no one has seen,' }, { at: 2.2, text: 'and *no map of the Net* shows it.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE ONLY CLUE', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'A CITY OF GOLD', { f: OL_GL, w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${olGrid(420, 540, OL_C, .4)}</g>
+        <g class="land" style="--d:.5s">${olCity(180, 420, 1.25)}</g>
+        <g class="a" style="--d:1.6s" fill="none" stroke="${OL_C}" stroke-width="2.2" stroke-linecap="round">
+          <path d="M30 220 V196 H54 M306 196 H330 V220 M30 416 V440 H54 M306 440 H330 V416"/>
+        </g>
+        ${pill(180, 476, 0, 0, OL_GD, 'NOT ON ANY MAP', { d: 2.4, pop: 1 })}`,
+    },
+    // 8 — meanwhile Paul, a soldier in a First World War trench, can't remember how he got there; a golden feather drifts down
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Elsewhere, a soldier in *a war long over*' }, { at: 2.2, text: 'can’t remember *how he got there.*' }],
+      svg: `
+        ${T(180, 112, 12, 'MEANWHILE', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'PAUL JONAS', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M-10 330 H112 L126 470 H236 L250 330 H370 V560 H-10 Z" fill="#3b3226"/>
+          ${[0, 1, 2, 3, 4].map((i) => `<rect x="${-4 + i * 23}" y="${318}" width="24" height="13" rx="6" fill="#6b5e44" stroke="#2a2218" stroke-width="1"/>`).join('')}
+          ${[0, 1, 2, 3, 4].map((i) => `<rect x="${252 + i * 23}" y="${318}" width="24" height="13" rx="6" fill="#6b5e44" stroke="#2a2218" stroke-width="1"/>`).join('')}
+          <path d="M126 470 H236" stroke="#6b5e44" stroke-width="5"/>
+          <path d="M20 318 V292 M90 318 V292 M276 318 V292 M346 318 V292" stroke="#59606c" stroke-width="2"/>
+          <path d="M20 298 L34 290 L48 300 L62 290 L76 300 L90 294 M276 298 L290 290 L304 300 L318 290 L332 300 L346 294" fill="none" stroke="#8a919c" stroke-width="1.4"/>
+        </g>
+        <g class="a" style="--d:.6s"><g transform="translate(166 466)">${fig(3.2, OL_P)}<path d="M-9.5 -94 Q0 -110 9.5 -94 Z M-14 -94 H14" fill="#4c5434" stroke="#4c5434" stroke-width="2.4" stroke-linecap="round"/></g></g>
+        <g class="squad" style="--tx:-80px;--ty:174px;animation-duration:2.4s;animation-delay:1.4s;animation-timing-function:linear"><g transform="translate(270 210)"><g class="sway" style="--d:1.4s">
+          <g class="glow"><path d="M0 -20 Q9 -6 0 18 Q-9 -6 0 -20 Z" fill="${OL_GL}"/><path d="M0 -14 V24" stroke="${OL_GD}" stroke-width="1.2"/></g>
+        </g></g></g>
+        ${pill(180, 508, 0, 0, OL_P, 'WHERE AM I?', { d: 2.6, pop: 1 })}`,
+    },
+    // 9 — Orlando: too ill to leave his bed; online he is Thargor the barbarian
+    {
+      dur: 4.6, caps: [{ at: 0, text: '*Orlando* is too ill to leave his bed.' }, { at: 2.2, text: 'Online, he’s *Thargor the barbarian.*' }],
+      svg: `
+        ${T(180, 112, 12, 'ORLANDO GARDINER', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'TWO LIVES', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          <rect x="20" y="186" width="154" height="300" rx="10" fill="#f0e6cc" stroke="var(--ink)" stroke-width="1.4"/>
+          ${olBed(34, 420, .74, OL_O, '#d9cdee')}
+          <path d="M28 420 H166" stroke="var(--ink-soft)" stroke-width="1.2"/>
+          ${T(97, 466, 9, 'REAL WORLD', { f: 'var(--ink-soft)', w: 800, ls: 2 })}
+        </g>
+        <g class="a" style="--d:1.8s">
+          <rect x="186" y="186" width="154" height="300" rx="10" fill="#1f2a24"/>
+          <path d="M186 400 Q230 360 270 384 T340 372 V476 Q340 486 330 486 H196 Q186 486 186 476 Z" fill="#33452f"/>
+          <path d="M226 230 l8 -14 l8 14 Z M262 236 l10 -18 l10 18 Z M300 228 l7 -12 l7 12 Z" fill="#3e5238"/>
+          <g transform="translate(262 386)">
+            <path d="M13.15 -80.03 L18.85 -75.97 L-19.15 -22.97 L-26.6 -18.5 L-24.85 -27.03 Z" fill="#e4e9ee" stroke="#10171a" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M16 -78 L24.1 -89.4" stroke="#5a3e1c" stroke-width="4.2" stroke-linecap="round"/><circle cx="25.4" cy="-91.2" r="3" fill="#c9a35a"/>
+            <path d="M8.7 -83.2 L23.3 -72.8" stroke="#c9a35a" stroke-width="4.4" stroke-linecap="round"/>
+            ${fig(3.6, OL_O)}<path d="M12 -70 L-12 -36" stroke="#5a3e1c" stroke-width="3.6" stroke-linecap="round"/><circle cx="28" cy="-44" r="20" fill="#7a5a3c" stroke="#c9a35a" stroke-width="3"/><circle cx="28" cy="-44" r="20" fill="none" stroke="#10171a" stroke-width="1.2"/><circle cx="28" cy="-44" r="5.5" fill="#cfd6dc" stroke="#10171a" stroke-width="1"/></g>
+          ${T(263, 466, 9, 'MIDDLE COUNTRY', { f: '#c9cdd6', w: 800, ls: 2 })}
+        </g>
+        ${pill(97, 214, 0, 0, OL_O, 'ORLANDO', { d: .8, pop: 1, sm: 1 })}
+        ${pill(263, 214, 0, 0, OL_O, 'THARGOR', { d: 2.4, pop: 1, sm: 1 })}`,
+    },
+    // 10 — who built the city: the Grail Brotherhood, the world's richest people, on a private network
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'The city lies in *Otherland,* a private Net' }, { at: 2.2, text: 'built by *the richest people on Earth.*' }],
+      svg: `
+        ${T(180, 112, 12, 'WHO BUILT IT?', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 146, 24, 'THE GRAIL', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 176, 24, 'BROTHERHOOD', { f: '#fff', w: 800, ls: 3, c: 'a', st: '--d:.3s' })}
+        <g class="a" style="--d:.4s"><circle cx="180" cy="328" r="104" fill="${OL_N}"/></g>
+        <g class="a" style="--d:.6s">${olCity(180, 360, .78)}</g>
+        <circle class="draw" pathLength="100" style="--len:100;--d:.8s;--t:1.2s" cx="180" cy="328" r="104" fill="none" stroke="${OL_G}" stroke-width="3" transform="rotate(-90 180 328)"/>
+        <g class="a pop box" style="--d:1.9s"><g transform="translate(180 224)">
+          <rect x="-15" y="-6" width="30" height="24" rx="4" fill="${OL_G}" stroke="#10171a" stroke-width="1.6"/>
+          <path d="M-9 -6 V-13 A9 9 0 0 1 9 -13 V-6" fill="none" stroke="${OL_G}" stroke-width="4"/><circle cy="5" r="3" fill="#10171a"/></g></g>
+        ${[40, 74, 286, 320].map((x, i) => `<g class="a" style="--d:${(1.2 + i * .1).toFixed(1)}s"><g transform="translate(${x} 456)">${fig(1.8, '#59606c')}</g></g>`).join('')}
+        ${pill(180, 476, 0, 0, OL_GD, 'THE RICHEST PEOPLE ON EARTH', { d: 2.4, pop: 1, sm: 1 })}`,
+    },
+    // 11 — breaking in: they reach the golden city inside Otherland, and it is real; two tiny figures before its gate
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Renie and !Xabbu break into *Otherland,*' }, { at: 2.2, text: 'and the golden city is *real.*' }],
+      svg: `
+        ${T(180, 112, 12, 'BREAKING IN', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'OTHERLAND', { f: OL_GL, w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${olGrid(380, 520, OL_C, .35)}</g>
+        <g class="land" style="--d:.4s">${olCity(180, 380, 1.4)}</g>
+        <g class="a" style="--d:2.2s"><path d="M168 380 H192 L232 520 H128 Z" fill="${OL_G}" opacity=".28"/><path d="M168.8 380 V370.2 A11.2 11.2 0 0 1 191.2 370.2 V380 Z" fill="${OL_GL}"/></g>
+        <g class="squad" style="--tx:0px;--ty:-34px;animation-duration:2.6s;animation-delay:.9s;animation-timing-function:ease-out"><g transform="translate(0 34)">
+          <g class="a" style="--d:.9s"><g transform="translate(168 470)">${fig(1.5, OL_R)}</g><g transform="translate(192 470)">${fig(1.45, OL_X)}</g></g>
+        </g></g>
+        ${pill(180, 540, 0, 0, OL_GD, 'IT’S REAL', { d: 2.6, pop: 1, sm: 1 })}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's, version A)
+    {
+      dur: 4.8, cap: 'A novel about *the worlds we build,* and who owns them.',
+      svg: `
+        ${T(180, 124, 11, 'OTHERLAND · BOOK ONE', { f: 'var(--accent)', ls: 3, w: 700, c: 'a' })}
+        ${T(180, 160, 22, 'CITY OF', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.15s' })}
+        ${T(180, 194, 28, 'GOLDEN SHADOW', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 220, 12, 'TAD WILLIAMS · 1996', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 280, 18, 'IF YOU COULD BUILD', { f: 'var(--ink)', w: 800, ls: 1.2, c: 'a', st: '--d:1.0s' })}
+        ${T(180, 306, 18, 'ANYTHING IN AN', { f: 'var(--ink)', w: 800, ls: 1.2, c: 'a', st: '--d:1.25s' })}
+        ${T(180, 332, 18, 'ENDLESS VIRTUAL WORLD,', { f: 'var(--ink)', w: 800, ls: 1.2, c: 'a', st: '--d:1.5s' })}
+        ${T(180, 376, 18, 'WHAT WOULD BRING YOU', { f: 'var(--ink)', w: 800, ls: 1.2, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 412, 19, 'BACK TO THE REAL ONE?', { f: 'var(--red)', w: 800, ls: 1.2 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3634,7 +3902,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'city-of-golden-shadow': OTHERLAND };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });

@@ -959,6 +959,9 @@ body.lightbox-open { overflow: hidden; }
 
 .reel .swing { transform-box: view-box; transform-origin: 190px 120px; transform: rotate(28deg); }
 .reel .active .swing { animation: rr-swing 2.6s .9s ease-in-out both; }
+.reel .sway { transform-box: fill-box; transform-origin: 50% 0; }
+.reel .active .sway { animation: rr-sway .8s ease-in-out 3 alternate both; animation-delay: var(--d, 0s); }
+@keyframes rr-sway { from { transform: translateX(-22px) rotate(-38deg); } to { transform: translateX(22px) rotate(30deg); } }
 @keyframes rr-swing { 0% { transform: rotate(28deg); } 35% { transform: rotate(-58deg); } 60% { transform: rotate(-32deg); } 100% { transform: rotate(-3deg); } }
 .reel .lightsout { opacity: 0; }
 .reel .active .lightsout { animation: rr-lightsout var(--t, 5.8s) linear both; animation-delay: var(--d, 0s); }
