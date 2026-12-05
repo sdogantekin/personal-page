@@ -3525,6 +3525,249 @@
     },
   ];
 
+  /* ---------- The End of Eternity (Isaac Asimov, 1955) ---------- */
+  const EE = '#8f7be8', EEL = '#c3b6ff', EED = '#5a46b8', EE_NOYS = '#e0896b', EE_COOP = '#b5893c';
+  // the hero object: a kettle, a perfectly round time capsule; centre at (x, y), r = 22 at s = 1. No window (it would read as an eye).
+  const eeKettle = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="ee-kbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9ea0"/><stop offset=".45" stop-color="#4f6663"/><stop offset="1" stop-color="#1c2624"/></linearGradient></defs>
+    <circle r="22" fill="url(#ee-kbody)" stroke="#10171a" stroke-width="2"/>
+    <ellipse cx="-8" cy="-10" rx="8" ry="4.5" fill="#fff" opacity=".22" transform="rotate(-30 -8 -10)"/>
+    <path d="M-22 0 A22 6.5 0 0 0 22 0" fill="none" stroke="${EEL}" stroke-width="2.4"/>
+    <path d="M-22 0 A22 6.5 0 0 1 22 0" fill="none" stroke="#10171a" stroke-width="1" opacity=".6"/></g>`;
+  // the vertical shaft the kettle rides in, x centre, from y0 (top) to y1 (bottom)
+  const eeShaft = (x, y0, y1, dark) => {
+    const line = dark ? '#59606c' : 'var(--ink-soft)', fill = dark ? '#1b2029' : '#ddd7cb';
+    let rings = '';
+    for (let y = y0 + 18; y < y1; y += 34) rings += `<path d="M${x - 30} ${y} Q${x} ${y + 7} ${x + 30} ${y}" fill="none" stroke="${line}" stroke-width=".9" opacity=".7"/>`;
+    return `<rect x="${x - 30}" y="${y0}" width="60" height="${y1 - y0}" fill="${fill}"/>${rings}<path d="M${x - 30} ${y0} V${y1} M${x + 30} ${y0} V${y1}" stroke="${line}" stroke-width="1.8"/><path d="M${x} ${y0} V${y1}" stroke="${EE}" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>`;
+  };
+  // a big number that pops in and (optionally) fades out again
+  const eeNum = (x, y, size, txt, col, t0, t1) => `<g class="a pop box" style="--d:${t0}s">${t1 ? `<g class="fadeTo" style="animation-delay:${t1}s;animation-duration:.25s">` : '<g>'}${T(x, y, size, txt, { f: col, w: 800, ls: 3 })}</g></g>`;
+  // a little skyline (one Reality's world), base at y
+  const eeCity = (x, y, col, k = 0) => {
+    const H = k ? [[0, 26, 12], [14, 40, 10], [26, 18, 14], [42, 32, 9]] : [[0, 18, 14], [16, 30, 9], [27, 44, 11], [40, 22, 13]];
+    return H.map(([dx, h, w]) => `<rect x="${x + dx - 27}" y="${y - h}" width="${w}" height="${h}" fill="${col}"/>`).join('') + (k ? `<path d="M${x - 13} ${y - 40} L${x - 8} ${y - 50} L${x - 3} ${y - 40}Z" fill="${col}"/>` : `<circle cx="${x + 5}" cy="${y - 44}" r="5.5" fill="${col}"/>`);
+  };
+
+  const ETERNITY = [
+    // 0 — hook: somewhere outside time, men decide which future you get
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'Somewhere *outside time,*' }, { at: 2.2, text: 'men decide *which future* you get.' }],
+      svg: `
+        ${T(180, 104, 12, 'SOMEWHERE', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 142, 30, 'OUTSIDE TIME', { f: '#fff', w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.4s">${eeShaft(180, 232, 470, true)}</g>
+        <g class="a" style="--d:.8s">
+          ${[[96, 192], [180, 184], [264, 192]].map(([x, y]) => `<path d="M180 232 Q${(180 + x) / 2} ${y + 24} ${x} ${y}" fill="none" stroke="#59606c" stroke-width="1.6" stroke-dasharray="3 5"/><circle cx="${x}" cy="${y}" r="4" fill="#59606c"/>`).join('')}
+        </g>
+        <g class="a" style="--d:2.6s"><path d="M180 232 Q222 216 264 192" fill="none" stroke="${EEL}" stroke-width="2.6" stroke-linecap="round"/><circle cx="264" cy="192" r="6" fill="${EEL}"/><g transform="translate(264 192)"><circle class="halo" r="7" fill="none" stroke="${EEL}" stroke-width="1.6" style="animation-delay:2.6s"/></g></g>
+        <g class="squad" style="--tx:0px;--ty:-150px;animation-delay:.4s;animation-duration:2.6s">${eeKettle(180, 440)}</g>
+        ${T(180, 500, 14, 'MEN DECIDE', { f: '#9aa4ad', w: 800, ls: 4, c: 'a', st: '--d:2.3s' })}
+        <g class="a pop box" style="--d:2.6s">${T(180, 532, 26, 'WHICH FUTURE', { f: EEL, w: 800, ls: 2 })}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Isaac Asimov’s *The End of Eternity.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#161a22"/>
+          ${T(180, 192, 11, 'THE END OF', { f: '#c9cdd6', w: 800, ls: 4 })}
+          ${T(180, 220, 24, 'ETERNITY', { f: '#fff', w: 800, ls: 3 })}
+          ${eeShaft(180, 236, 338, true)}
+          ${eeKettle(180, 292, .9)}
+          ${T(180, 356, 8, 'ISAAC ASIMOV', { f: EEL, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — Eternity: a corridor outside time, with a door into every century
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Outside time stands *Eternity,*' }, { at: 2.2, text: 'a corridor with a door into *every century.*' }],
+      svg: `
+        ${T(180, 112, 12, 'OUTSIDE TIME', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 36, 'ETERNITY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="bld" style="--d:.4s"><rect x="104" y="196" width="10" height="284" rx="5" fill="var(--ink)"/></g>
+        ${T(109, 504, 10, 'TIME', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.6s' })}
+        <g class="a" style="--d:.9s"><path d="M109 186 V176 M103 182 L109 174 L115 182" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${T(122, 182, 9, 'UPWHEN', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start' })}</g>
+        ${[[452, '27TH'], [392, '100TH'], [332, '482ND'], [272, '2456TH'], [212, '…']].map(([y, t], i) => `<g class="a" style="--d:${(.7 + i * .15).toFixed(2)}s"><path d="M98 ${y} H120" stroke="var(--ink)" stroke-width="1.6"/>${T(90, y + 4, 10, t, { f: 'var(--ink-soft)', w: 800, ls: 1, a: 'end' })}</g>`).join('')}
+        <g class="bld" style="--d:1.0s"><rect x="224" y="196" width="64" height="284" rx="10" fill="${EE}" opacity=".18"/><rect x="224" y="196" width="64" height="284" rx="10" fill="none" stroke="${EED}" stroke-width="2"/></g>
+        ${T(256, 504, 10, 'ETERNITY', { f: EED, w: 800, ls: 3, c: 'a', st: '--d:1.2s' })}
+        ${[452, 392, 332, 272, 212].map((y, i) => `<g class="grow" style="--d:${(2.2 + i * .15).toFixed(2)}s;--t:.5s"><path d="M120 ${y} H224" stroke="${EE}" stroke-width="2" stroke-dasharray="4 4"/></g><g class="a pop box" style="--d:${(2.5 + i * .15).toFixed(2)}s"><rect x="218" y="${y - 9}" width="12" height="18" rx="2" fill="${EED}"/></g>`).join('')}`,
+    },
+    // 3 — the kettle: Eternals ride kettles upwhen and downwhen
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'Eternals ride *kettles*' }, { at: 2.2, text: '*upwhen* and *downwhen,* century to century.' }],
+      svg: `
+        ${T(180, 112, 12, 'THEY TRAVEL BY', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, 'KETTLE', { f: '#fff', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${eeShaft(110, 196, 500, true)}</g>
+        <g class="a" style="--d:.6s"><path d="M160 206 V236 M152 216 L160 204 L168 216" fill="none" stroke="${EEL}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${T(172, 216, 10, 'UPWHEN', { f: EEL, w: 800, ls: 2, a: 'start' })}</g>
+        <g class="a" style="--d:.6s"><path d="M160 490 V460 M152 480 L160 492 L168 480" fill="none" stroke="#9aa4ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${T(172, 486, 10, 'DOWNWHEN', { f: '#9aa4ad', w: 800, ls: 2, a: 'start' })}</g>
+        <g class="squad" style="--tx:0px;--ty:-190px;animation-delay:.5s;animation-duration:2.8s">${eeKettle(110, 460, 1.15)}</g>
+        ${T(262, 300, 11, 'CENTURY', { f: '#9aa4ad', w: 800, ls: 4, c: 'a', st: '--d:.4s' })}
+        ${eeNum(262, 360, 50, '27', '#c9cdd6', .5, 1.2)}
+        ${eeNum(262, 360, 50, '575', '#c9cdd6', 1.3, 2.0)}
+        ${eeNum(262, 360, 46, '2456', EEL, 2.1)}`,
+    },
+    // 4 — the floor of time: Eternity reaches back only to the 27th century; before it, the Primitive
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Eternity reaches back only to the *27th century.*' }, { at: 2.2, text: 'Before it lies the *Primitive,* out of reach.' }],
+      svg: `
+        ${T(180, 112, 12, 'NO FURTHER BACK THAN THE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, '27TH CENTURY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${eeShaft(180, 190, 352, false)}</g>
+        <g class="squad" style="--tx:0px;--ty:110px;animation-delay:.5s;animation-duration:1.4s;animation-timing-function:ease-out">${eeKettle(180, 218)}</g>
+        <g class="grow" style="--d:.9s;--t:.6s"><rect x="70" y="352" width="220" height="10" fill="var(--ink)"/></g>
+        <g class="a" style="--d:1.2s">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((k) => `<path d="M${74 + k * 20} 362 l8 -10" stroke="var(--stage-bg)" stroke-width="3"/>`).join('')}</g>
+        <g class="a" style="--d:2.2s">
+          <path d="M180 370 V500" stroke="var(--ink-soft)" stroke-width="10" stroke-dasharray="2 12" opacity=".45"/>
+          ${T(180, 422, 22, 'PRIMITIVE', { f: 'var(--ink-soft)', w: 800, ls: 4 })}
+          ${T(180, 444, 10, 'ALL OF HISTORY BEFORE', { f: 'var(--ink-soft)', w: 700, ls: 2 })}
+        </g>
+        ${pill(180, 486, 0, 0, 'var(--ink)', 'OUT OF REACH', { d: 2.7, pop: 1 })}`,
+    },
+    // 5 — their task: tune history for human happiness, smoothing out disasters before they happen
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Their task: tune history for *human happiness,*' }, { at: 2.2, text: 'smoothing out *disasters* before they happen.' }],
+      svg: `
+        ${T(180, 112, 12, 'THEIR TASK', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'TUNE HISTORY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M40 200 V430 H330" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <path d="M40 300 H330" stroke="var(--ink-soft)" stroke-width=".9" stroke-dasharray="2 4"/>
+          ${T(48, 214, 9, 'HAPPINESS', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start' })}
+          ${T(326, 448, 9, 'CENTURIES →', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'end' })}
+        </g>
+        <path class="draw" pathLength="100" style="--len:100;--d:.5s;--t:1.2s" d="M40 290 C90 280 120 290 150 290" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:.5s;--t:1.2s" d="M230 290 C260 290 290 280 330 272" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="a" style="--d:2.4s" d="M150 290 C172 290 174 392 190 392 C206 392 208 290 230 290" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="2 5" opacity=".45"/>
+        <g class="a" style="--d:.9s"><g class="fadeTo" style="animation-delay:2.3s;animation-duration:.6s"><path d="M150 290 C172 290 174 392 190 392 C206 392 208 290 230 290" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+        ${T(190, 416, 11, 'DISASTER', { f: 'var(--red)', w: 800, ls: 2, c: 'a', st: '--d:1.1s' })}
+        <line class="strike" style="animation-delay:2.4s" x1="150" y1="412" x2="230" y2="412" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <path class="draw" pathLength="100" style="--len:100;--d:2.4s;--t:.8s" d="M150 290 C175 290 205 290 230 290" fill="none" stroke="${EE}" stroke-width="3.2" stroke-linecap="round"/>
+        ${pill(190, 252, 0, 0, EED, 'SMOOTHED OUT', { d: 3.1, pop: 1, sm: 1 })}`,
+    },
+    // 6 — Andrew Harlan, Technician: he moves one small thing, the Minimum Necessary Change
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: '*Andrew Harlan* is a Technician.' }, { at: 2.2, text: 'He makes the *Minimum Necessary Change.*' }],
+      svg: `
+        ${T(180, 112, 12, 'TECHNICIAN', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'ANDREW HARLAN', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <path d="M20 450 H340" stroke="#3a414b" stroke-width="2"/>
+          <rect x="176" y="314" width="112" height="7" rx="2" fill="#59606c"/><path d="M186 321 L196 336 M278 321 L268 336" stroke="#59606c" stroke-width="2.4"/>
+          <rect x="176" y="394" width="150" height="7" rx="2" fill="#59606c"/><path d="M186 401 L196 416 M316 401 L306 416" stroke="#59606c" stroke-width="2.4"/>
+          ${[[190, 314, 16, 24], [210, 314, 12, 32], [230, 314, 18, 20], [262, 314, 14, 28], [192, 394, 14, 26], [212, 394, 18, 20], [234, 394, 12, 30]].map(([x, y, w, h]) => `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="2" fill="#2f3541" stroke="#4a515d" stroke-width="1"/>`).join('')}
+        </g>
+        <g class="a" style="--d:.4s"><g transform="translate(96 450)">${fig(3.2, EE)}</g></g>
+        <path class="a" style="--d:.9s" d="M290 394 C340 394 336 314 282 314" fill="none" stroke="${EEL}" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" opacity=".7"/>
+        <g class="sunpath" style="offset-path:path('M290 394 C340 394 336 314 282 314');--d:1s;--t:1.4s;animation-timing-function:ease-in-out"><g class="a" style="--d:.5s"><rect x="-8" y="-20" width="16" height="20" rx="2.5" fill="${EEL}" stroke="#10171a" stroke-width="1.4"/><rect x="-9.5" y="-23" width="19" height="4" rx="1.5" fill="${EE}"/></g></g>
+        <g class="a" style="--d:2.6s"><g transform="translate(282 296)"><circle class="halo" r="14" fill="none" stroke="${EEL}" stroke-width="1.6" style="animation-delay:2.6s"/></g></g>
+        ${pill(180, 492, 0, 0, EED, 'MINIMUM NECESSARY CHANGE', { d: 2.5, pop: 1, sm: 1 })}`,
+    },
+    // 7 — signature: one small act ripples up the centuries and a whole Reality is replaced
+    {
+      dur: 5.2, caps: [{ at: 0, text: 'One small act ripples *up the centuries,*' }, { at: 2.4, text: 'and a whole *Reality* is replaced.' }],
+      svg: `
+        ${T(180, 112, 12, 'ONE SMALL ACT', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'A NEW REALITY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:2.6s' })}
+        <path class="a" style="--d:.2s" d="M120 500 V440" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <path class="a" style="--d:.2s" d="M120 440 V262" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round" opacity=".35"/>
+        <g class="a" style="--d:.2s"><g class="fadeTo" style="animation-delay:1.6s;animation-duration:1.2s">
+          <path d="M120 440 V262" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          ${eeCity(120, 254, 'var(--ink)')}
+        </g></g>
+        <g class="a" style="--d:2.4s" opacity=".45">${eeCity(120, 254, 'var(--ink-soft)')}</g>
+        ${T(120, 196, 9, 'OLD REALITY', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:2.4s' })}
+        <g class="a" style="--d:.3s"><path d="M56 480 V440 M50 450 L56 438 L62 450" fill="none" stroke="var(--ink-soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>${T(56, 498, 9, 'UPWHEN', { f: 'var(--ink-soft)', w: 800, ls: 2 })}</g>
+        <g class="a pop box" style="--d:.6s"><circle cx="120" cy="440" r="7" fill="${EE}" stroke="#10171a" stroke-width="1.4"/></g>
+        <g class="a" style="--d:.8s"><g transform="translate(120 440)"><circle class="halo" r="12" fill="none" stroke="${EE}" stroke-width="1.8" style="animation-delay:.8s"/></g></g>
+        ${T(134, 462, 9, 'THE CHANGE', { f: EED, w: 800, ls: 2, a: 'start', c: 'a', st: '--d:.8s' })}
+        <path class="draw" pathLength="100" style="--len:100;--d:1.2s;--t:1.6s" d="M120 440 C120 390 240 390 240 330 V262" fill="none" stroke="${EE}" stroke-width="3.4" stroke-linecap="round"/>
+        <g class="bld" style="--d:2.8s">${eeCity(240, 254, EED, 1)}</g>
+        <g class="a pop box" style="--d:3.1s">${T(240, 196, 11, 'NEW REALITY', { f: EED, w: 800, ls: 2 })}</g>`,
+    },
+    // 8 — the Primitive lessons: Harlan loves the Primitive past and is ordered to teach it to a recruit, Cooper
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Harlan loves the *Primitive* past.' }, { at: 2.2, text: 'He is ordered to teach it to a recruit, *Cooper.*' }],
+      svg: `
+        ${T(180, 112, 12, 'HARLAN’S PASSION', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'THE PRIMITIVE', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g transform="translate(0 -50)">
+        <path class="a" style="--d:.3s" d="M30 446 H330" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.4s">
+          ${[[46, 440, 92, 12, '#b07a3a'], [52, 428, 82, 12, '#f0e6cc'], [44, 416, 90, 12, '#7a8f8c'], [50, 404, 84, 12, '#f0e6cc'], [56, 392, 76, 12, '#c25a3a']].map(([x, y, w, h, c]) => `<rect x="${x}" y="${y - h + 6}" width="${w}" height="${h}" rx="1.5" fill="${c}" stroke="var(--ink)" stroke-width="1.2"/>`).join('')}
+          ${T(92, 470, 9, 'OLD BOOKS', { f: 'var(--ink-soft)', w: 800, ls: 2 })}
+        </g>
+        <g class="a" style="--d:1.4s">
+          <rect x="172" y="314" width="152" height="98" rx="3" fill="#2f3a36" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="168" y="410" width="160" height="5" rx="1.5" fill="#7a5a3c"/>
+          ${T(248, 334, 9, 'PRIMITIVE HISTORY', { f: '#efe9dc', w: 800, ls: 1.5 })}
+          <path d="M186 350 H310 M186 366 H290 M186 382 H302" stroke="#efe9dc" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+        </g>
+        <g class="a" style="--d:2.2s"><g transform="translate(200 446)">${fig(2.6, EE)}</g></g>
+        <g class="a" style="--d:2.4s"><g transform="translate(296 446)">${fig(2.6, EE_COOP)}</g></g>
+        ${pill(200, 488, 0, 0, EED, 'HARLAN', { d: 2.6, pop: 1, sm: 1 })}
+        ${pill(296, 488, 0, 0, EE_COOP, 'COOPER', { d: 2.8, pop: 1, sm: 1 })}
+        </g>`,
+    },
+    // 9 — Noÿs Lambent of the 482nd century: and Eternals are not supposed to fall in love
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'In the *482nd century* he meets *Noÿs Lambent.*' }, { at: 2.2, text: 'Eternals are *not supposed* to fall in love.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE CENTURY', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.2s">${T(180, 184, 68, '482', { f: '#fff', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.3s" opacity=".5">
+          ${[[40, 300, 16], [64, 270, 12], [86, 320, 18], [262, 286, 14], [284, 250, 12], [306, 310, 18], [328, 276, 12]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${450 - y}" rx="${w / 2}" fill="#2c3340"/>`).join('')}
+        </g>
+        <path class="a" style="--d:.3s" d="M20 450 H340" stroke="#3a414b" stroke-width="2"/>
+        <g class="a" style="--d:.5s"><g transform="translate(140 450)">${fig(3.2, EE)}</g></g>
+        <g class="squad" style="--tx:-56px;--ty:0px;animation-delay:.6s;animation-duration:1.6s;animation-timing-function:ease-out"><g class="a" style="--d:.5s"><g transform="translate(276 450)"><path d="M-6 -66 Q0 -72 6 -66 L16 -12 H-16 Z" fill="${EE_NOYS}" opacity=".85"/>${fig(3.2, EE_NOYS)}</g></g></g>
+        ${pill(140, 480, 0, 0, EED, 'HARLAN', { d: .8, pop: 1, sm: 1 })}
+        ${pill(220, 514, 0, 0, '#b8634a', 'NOŸS LAMBENT', { d: 1.6, pop: 1, sm: 1 })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 262, 22, 'FORBIDDEN', { f: EEL, w: 800, ls: 4 })}</g>`,
+    },
+    // 10 — the threat: the next Reality Change will erase her life as she knows it
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'The next *Reality Change*' }, { at: 2.2, text: 'will erase her life *as she knows it.*' }],
+      svg: `
+        ${T(180, 112, 12, 'THE NEXT CHANGE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'HER REALITY', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M120 490 V200" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <g class="a" style="--d:.4s"><path d="M112 350 H128" stroke="var(--ink)" stroke-width="2"/>${T(82, 354, 11, '482ND', { f: 'var(--ink)', w: 800, ls: 1, a: 'end' })}</g>
+        <g class="a" style="--d:.5s"><path d="M140 350 H260" stroke="var(--ink-soft)" stroke-width="1.4"/><g transform="translate(200 350)">${fig(2.6, EE_NOYS)}</g>${eeCity(250, 350, '#b9b2a4')}</g>
+        <g class="squad" style="--tx:0px;--ty:108px;animation-delay:1.4s;animation-duration:1.4s;animation-timing-function:ease-out"><g class="a" style="--d:1.2s">
+          <path d="M100 196 H92 V262 H100 M140 196 H148 V262 H140" fill="none" stroke="${EE}" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="92" y="196" width="56" height="66" fill="${EE}" opacity=".16"/>
+        </g></g>
+        ${pill(120, 264, 0, 0, EED, 'NEXT CHANGE', { d: 2.8, pop: 1, sm: 1 })}
+        <g class="a" style="--d:2.6s"><path d="M150 380 H290" stroke="${EE}" stroke-width="1.6" stroke-dasharray="3 5"/>${T(220, 400, 10, 'GONE AFTER THE CHANGE', { f: EED, w: 800, ls: 1.5 })}</g>`,
+    },
+    // 11 — open question: what is Eternity really protecting, and from whom?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'What is Eternity *really* protecting,' }, { at: 2.2, text: 'and *from whom?*' }],
+      svg: `
+        <defs><linearGradient id="ee-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/></linearGradient>
+        <mask id="ee-fadem" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="640"><rect x="0" y="170" width="360" height="340" fill="url(#ee-fade)"/></mask></defs>
+        ${T(180, 112, 12, 'WHAT IS ETERNITY', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 146, 22, 'REALLY PROTECTING?', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g mask="url(#ee-fadem)"><g class="a" style="--d:.3s">${eeShaft(180, 170, 500, true)}</g>
+          <g class="squad" style="--tx:0px;--ty:-230px;animation-delay:.6s;animation-duration:3s;animation-timing-function:ease-in">${eeKettle(180, 450, 1.1)}</g></g>
+        <g class="a pop box" style="--d:2.4s">${T(180, 540, 34, 'FROM WHOM?', { f: EEL, w: 800, ls: 3 })}</g>`,
+    },
+    // 12 — wrap-up and closing question (Serkan's)
+    {
+      dur: 4.8, cap: 'A classic about *the price of a perfect history.*',
+      svg: `
+        ${T(180, 120, 11, 'SHORTLISTED FOR THE 1956 HUGO', { f: 'var(--accent)', ls: 2, w: 700, c: 'a' })}
+        ${T(180, 152, 14, 'THE END OF', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        ${T(180, 186, 34, 'ETERNITY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 212, 12, 'ISAAC ASIMOV · 1955', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 282, 18, 'IS A FUTURE MADE SAFE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.1s' })}
+        ${T(180, 310, 18, 'FROM EVERY DANGER', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.4s' })}
+        ${T(180, 352, 18, 'TRULY', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 392, 26, 'WORTH LIVING?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3634,7 +3877,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'end-of-eternity': ETERNITY };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
