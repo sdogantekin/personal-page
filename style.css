@@ -120,6 +120,17 @@ a:hover { color: var(--accent-hover); }
   margin: 0 0 32px;
 }
 
+.page-subtitle:has(+ .page-note) { margin-bottom: 8px; }
+
+.page .page-note {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  margin: 0 0 12px;
+}
+
+.page-note-actions { margin: 0 0 32px; }
+
 .section-title {
   font-size: 19px;
   font-weight: 600;
