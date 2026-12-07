@@ -1,13 +1,15 @@
 ---
 name: book-reel
-description: Build, revise or review an animated book-intro reel for the Reading page of serkandogantekin.com (reel.js + index.html). Use whenever Serkan wants to add a new book to the Reading page, change a scene in an existing reel, or asks how a reel looks; also when he names a book and says "next book" / "sıradaki kitap".
+description: Build, revise or review a short animated book-intro reel (a silent, captioned 9:16 SVG "trailer" of about 60 seconds) for a reading page (reel.js + index.html). Use whenever the user wants to add a new book, change a scene in an existing reel, or asks how a reel looks; also when they name a book and say "next book" / "sıradaki kitap".
 ---
 
 # Book reel
 
 The Reading page shows one silent, captioned, animated "reel" per book: a 9:16 SVG stage (viewBox 360×640) that plays a sequence of scenes, each with an inline SVG and a caption. Everything lives in `reel.js` (one array of scenes per book) and `index.html` (one block per book). No build step.
 
-This skill holds everything learned across seven reels (Red Rising → Rendezvous with Rama). Most of it exists because Serkan caught a problem I had not looked for. Follow it, and do the design review yourself before he has to.
+This skill holds what was learned building more than a dozen reels with a human reviewer. Most of its rules exist because the reviewer caught a problem the model had not looked for. Follow them, and run the design review yourself before the reviewer has to.
+
+Project-specific choices (language, release flow, deploy commands) live in [local-setup.md](reference/local-setup.md). Read it first; when reusing this skill elsewhere, replace that file and keep the rest.
 
 ## The five roles, and where each one lives
 
@@ -21,35 +23,37 @@ A good reel needs five kinds of expertise. Wear each hat in turn; each has its o
 | **Animation designer** | what moves, in what order, with what timing and easing, what the motion implies, camera moves | [motion.md](reference/motion.md) |
 | **Production** | files, helpers, CSS classes, preview, duration check, shipping and live verification | [technical.md](reference/technical.md), [scripts/](scripts/) |
 
-Read all five reference files before starting a new book. For a single-scene change, read at least illustration.md, visual-language.md and motion.md.
+Read local-setup.md and all five role files before starting a new book. For a single-scene change, read at least illustration.md, visual-language.md and motion.md.
 
 ## Who decides what
 
-- Serkan reviews every reel **locally before anything is committed, pushed or deployed**. Never ship a new reel or a scene change without his "commit push deploy" (or similar clear go-ahead) in chat.
-- He often writes or picks the **opening hook** and the **closing question** himself. Offer two or three candidates, in English and in a short on-screen line layout, and say honestly which you think is strongest and why. Use his wording when he gives it.
-- When he **asks a question** about a scene ("is that an ice cube?", "does that outline have to be there?"), answer it. Do not change the scene unless he asks for the change. When the question clearly implies a fix, propose the fix and ask.
-- When he says a scene is bad, redraw it from a new concept rather than nudging the old one.
-- Reply in Turkish. All on-screen text and captions are in English.
+The reel is made by the model and a human **reviewer** (usually the site owner). The model builds; the reviewer decides.
+
+- The reviewer sees every reel **locally before anything is committed, pushed or deployed**. Never ship a new reel or a scene change without a clear go-ahead in chat.
+- The reviewer often writes or picks the **opening hook** and the **closing question**. Offer two or three candidates, in a short on-screen line layout, and say honestly which you think is strongest and why. When the reviewer gives their own wording, use it.
+- When the reviewer **asks a question** about a scene ("is that an ice cube?", "does that outline have to be there?"), answer it. Do not change the scene unless they ask for the change. When the question clearly implies a fix, propose the fix and ask.
+- When the reviewer says a scene is bad, redraw it from a new concept rather than nudging the old one.
+- Language for the conversation and for on-screen text: see [local-setup.md](reference/local-setup.md).
 
 ## Process for a new book
 
 1. **Research.** Confirm the facts you will show (years, sizes, names, places, awards) from reliable sources, not memory. Decide the **spoiler line**: cover the setup and the first half's wonders. Never reveal the ending, the twist, or who is behind it. A question about it is fine ("Who pulls the strings?").
-2. **Outline, then wait.** Send Serkan, in Turkish, the outline in the format at the end of [storytelling.md](reference/storytelling.md):
+2. **Outline, then wait.** Send the reviewer the outline in the format at the end of [storytelling.md](reference/storytelling.md):
    - the **visual concept** (mood, palette, hero object, light/dark rhythm, signature visual)
    - the **spoiler line**
    - the **scene list** (about 12–14 scenes, one idea each, with what the *visual* shows, the caption, and the duration)
    - 2–3 **hook** and **closing-question** candidates
    - the **badge** and two **quote** options (one from the book, one well-known line by the author)
    
-   Start drawing only after he replies. This step exists because redrawing finished scenes cost far more than agreeing on the outline.
+   Start drawing only after the reviewer replies. This step exists because redrawing finished scenes cost far more than agreeing on the outline.
 3. **Build.** Draw the hero object helper first and check it alone at full size. Then add the book's palette constants, helpers and scene array before `/* ---------- engine ---------- */`, register it in `BOOKS`, add the `index.html` block, and add the key to the list in `CLAUDE.md` (see technical.md). Prefix every SVG `id` with the book's own short prefix.
 4. **Check the timing.** Run `node .claude/skills/book-reel/scripts/duration.mjs` (all books) or pass the array name (`… duration.mjs RAMA`). Target 55–60 s total, hard limit < 60 s. Every element must land before its scene's `dur` ends.
 5. **Look at every scene yourself** in the Browser pane (see "Previewing" in technical.md): 480×900 viewport, each scene frozen near its end, plus mid-scene for anything that moves. Run the design review below on each one. Fix and look again. Reset the viewport to desktop when done.
-6. **Hand over for review.** Leave everything uncommitted. Tell Serkan what each scene shows, what you fixed during your own review, and what still feels weak to you. Give the local URL (`python3 -m http.server 8990` from the repo root → `http://localhost:8990/index.html#reading`).
-7. **Iterate** on his notes. After each change, look at the changed scenes again before reporting.
-8. **Ship on his go-ahead:** commit (message names the book and what changed), `git push origin main`, `npx --yes vercel deploy --prod --yes` (retry once on a transient "Not authorized"), then `curl` the live `reel.js` / `index.html` with a cache-buster and grep for a string unique to the change.
+6. **Hand over for review.** Leave everything uncommitted. Tell the reviewer what each scene shows, what you fixed during your own review, and what still feels weak to you. Give the local preview URL (see local-setup.md).
+7. **Iterate** on the reviewer's notes. After each change, look at the changed scenes again before reporting.
+8. **Ship on the reviewer's go-ahead**, following the release flow and shipping steps in [local-setup.md](reference/local-setup.md). Always finish by checking the live files for a string unique to the change.
 
-For an edit to an existing reel, skip steps 1–2 and 6's full tour: change, review the changed scenes (and every other place the same motif appears, see below), show him, ship on go-ahead.
+For an edit to an existing reel, skip steps 1–2 and 6's full tour: change, review the changed scenes (and every other place the same motif appears, see below), show the reviewer, ship on go-ahead.
 
 ## Design review: run on every scene, every time
 

@@ -15,7 +15,7 @@ Usually that leaves 8–10 middle beats. Add the hook, the cover, the open quest
 
 ## Shape of the arc
 
-1. **Hook (scene 0).** A short question about the premise that the reel goes on to unfold. Serkan usually writes or picks it.
+1. **Hook (scene 0).** A short question about the premise that the reel goes on to unfold. The reviewer usually writes or picks it.
 2. **Cover (scene 1).** Title, author, the hero motif.
 3. **Context.** When and where we are, and what normal looks like (Spaceguard watching the sky; Chiba City under a dead-channel sky).
 4. **The inciting thing.** The object, offer or event that starts the story (a new object on the scope; a stranger's offer).
@@ -38,7 +38,7 @@ Usually that leaves 8–10 middle beats. Add the hook, the cover, the open quest
 - Plain English for a stranger. Explain any book term in the same scene or leave it out.
 - Check each caption for unintended readings (see visual-language.md).
 
-## Outline format to send Serkan (step 2 of the process)
+## Outline format to send the reviewer (step 2 of the process)
 
 ```
 Visual concept: palette, hero object, mood, light/dark rhythm, signature visual

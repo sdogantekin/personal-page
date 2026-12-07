@@ -1,6 +1,6 @@
 # Illustration style
 
-How every object in a reel is drawn. visual-language.md says *what* a scene shows; this file says *how it is drawn*. The numbers come from the reels that Serkan approved (Neuromancer, Rendezvous with Rama, Earthsea), not from guesses.
+How every object in a reel is drawn. visual-language.md says *what* a scene shows; this file says *how it is drawn*. The numbers come from the reels the reviewer approved (Neuromancer, Rendezvous with Rama, Earthsea), not from guesses.
 
 ## The style in one paragraph
 

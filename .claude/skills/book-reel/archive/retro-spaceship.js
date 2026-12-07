@@ -1,4 +1,4 @@
-// Retired from reel.js on 2026-12-03 (kept on Serkan's request for possible reuse elsewhere).
+// Retired from reel.js on 2026-12-03 (kept for possible reuse elsewhere).
 // Retro-futurist ("Futurama-style") side-view spaceship: layered hull, two-tone panels, bridge with antennas,
 // engine block with glowing vents. Nose points right; origin is the middle of the hull; ~280 px wide at s = 1.
 // Was used by Status Civilization (the prison ship) and Tiger! Tiger! (the Vorga, via vorga()).

@@ -1,6 +1,6 @@
 # Visual language
 
-Working through seven reels together, Serkan and I settled on this look:
+Across many reels and review rounds, this is the look that held up:
 
 - **Diagram, not cartoon.** Thin lines, flat shapes, scopes, orbit rings, dimension lines, counters, maps, labelled pills. It feels like an information graphic, not a children's book.
 - **One neutral + one accent per scene.** Ink / ink-soft for everything structural, one book accent for the thing that matters. A second accent needs a reason.
@@ -44,7 +44,7 @@ Units are SVG user units on the 360 × 640 stage.
 - Scene 1: **cover card** (title, author, small hero motif). Keep stars and decorations off the text.
 - Middle: setup and wonders, one idea per scene, alternating light and dark stages for rhythm. Vary `dur` with the weight of the idea (2.2 s for the cover, 4.2–5.2 s for a real beat).
 - Second to last: an open question pointing at the mystery, not the answer.
-- Last: **wrap card** with genre tag, title, author · year, and the **closing question**: thematic, not an answer, ideally Serkan's own wording.
+- Last: **wrap card** with genre tag, title, author · year, and the **closing question**: thematic, not an answer, ideally in the reviewer's own wording.
 - Total 55–60 s, never ≥ 60 s.
 
 ## Captions
@@ -77,7 +77,7 @@ Units are SVG user units on the 360 × 640 stage.
 - Details that only make sense with a name you don't explain ("they call it New York") are clutter.
 
 **City and texture**
-- Readable skylines need layered silhouettes (far / mid / near, different tower shapes), not uniform rectangles. Do not put words on buildings (HOTEL, BAR) or neon bands across them. When Serkan liked an earlier version better, restore it exactly.
+- Readable skylines need layered silhouettes (far / mid / near, different tower shapes), not uniform rectangles. Do not put words on buildings (HOTEL, BAR) or neon bands across them. When the reviewer prefers an earlier version, restore it exactly.
 - Noise or static textures need small cells (≈10 px), or they look pixelated.
 
 ## Things that worked
