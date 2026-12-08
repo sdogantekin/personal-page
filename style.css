@@ -428,6 +428,8 @@ a:hover { color: var(--accent-hover); }
 .screenshot-wide img { display: block; width: 100%; height: auto; }
 
 .screenshot-zoom img { cursor: zoom-in; }
+/* extra screenshots that only show in the lightbox */
+.screenshot-wide img[hidden] { display: none; }
 
 .screenshot.shot-top { object-position: top; }
 
