@@ -148,6 +148,125 @@
 
   window.addEventListener('hashchange', applyRoute);
 
+  /* ---------- Reading: one book at a time, with ← list → and a counter ---------- */
+
+  (function initBookPicker() {
+    const page = document.getElementById('page-reading');
+    const picker = page && page.querySelector('.book-picker');
+    if (!picker) return;
+    const menuBtn = picker.querySelector('.book-menu-btn');
+    const list = picker.querySelector('.book-menu-list');
+    const count = picker.querySelector('.book-count');
+    const books = [...page.querySelectorAll('.book')].map((el) => ({
+      el,
+      key: el.querySelector('.reel[data-reel]')?.dataset.reel,
+      title: el.querySelector('h2')?.textContent.trim() || '',
+      genre: el.querySelector('.badge')?.textContent.trim() || '',
+    })).filter((b) => b.key).sort((a, b) => a.title.localeCompare(b.title));
+    if (!books.length) return;
+
+    books.forEach((b) => {
+      const li = document.createElement('li');
+      li.id = `book-opt-${b.key}`;
+      li.setAttribute('role', 'option');
+      li.dataset.book = b.key;
+      li.innerHTML = '<span class="book-opt-title"></span><span class="book-opt-genre"></span>';
+      li.firstChild.textContent = b.title;
+      li.lastChild.textContent = b.genre;
+      list.appendChild(li);
+    });
+    const options = [...list.children];
+
+    let currentKey = null;
+    let active = -1;
+
+    function show(key, restart) {
+      currentKey = key;
+      const i = books.findIndex((b) => b.key === key);
+      books.forEach((b) => { b.el.hidden = b.key !== key; });
+      menuBtn.textContent = books[i].title;
+      count.textContent = `${i + 1} / ${books.length}`;
+      options.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.book === key)));
+      if (restart) books[i].el.querySelector('.reel').dispatchEvent(new Event('reel:restart'));
+    }
+
+    function choose(key, via) {
+      if (key !== currentKey) {
+        show(key, true);
+        gaEvent('book_select', { book: key, via });
+      }
+    }
+
+    function setActive(i) {
+      active = (i + options.length) % options.length;
+      options.forEach((o, j) => o.classList.toggle('is-active', j === active));
+      list.setAttribute('aria-activedescendant', options[active].id);
+      options[active].scrollIntoView({ block: 'nearest' });
+    }
+
+    function open() {
+      list.hidden = false;
+      menuBtn.setAttribute('aria-expanded', 'true');
+      setActive(books.findIndex((b) => b.key === currentKey));
+      list.focus({ preventScroll: true });
+    }
+
+    function close(focusBtn) {
+      if (list.hidden) return;
+      list.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (focusBtn) menuBtn.focus({ preventScroll: true });
+    }
+
+    menuBtn.addEventListener('click', () => (list.hidden ? open() : close(true)));
+    menuBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+    });
+
+    list.addEventListener('click', (e) => {
+      const li = e.target.closest('[role="option"]');
+      if (!li) return;
+      choose(li.dataset.book, 'list');
+      close(true);
+    });
+    list.addEventListener('mousemove', (e) => {
+      const li = e.target.closest('[role="option"]');
+      if (li && options.indexOf(li) !== active) setActive(options.indexOf(li));
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(options.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(options[active].dataset.book, 'list'); close(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') { close(false); }
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        // Type-ahead: jump to the next title starting with that letter.
+        const ch = e.key.toLowerCase();
+        for (let k = 1; k <= options.length; k++) {
+          const j = (active + k) % options.length;
+          if (books[j].title.toLowerCase().startsWith(ch)) { setActive(j); break; }
+        }
+      }
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!list.hidden && !(e.target instanceof Element && e.target.closest('.book-menu'))) close(false);
+    });
+
+    picker.querySelectorAll('.book-step').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = books.findIndex((b) => b.key === currentKey);
+        const next = books[(i + Number(btn.dataset.step) + books.length) % books.length].key;
+        choose(next, btn.dataset.step === '1' ? 'next' : 'previous');
+      });
+    });
+
+    page.classList.add('book-single');
+    picker.hidden = false;
+    show(books[Math.floor(Math.random() * books.length)].key, false);
+  })();
+
   /* ---------- Experience: timeline & skills ---------- */
 
   function renderTimeline() {

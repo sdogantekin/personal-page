@@ -3624,6 +3624,8 @@
   const userToggle = () => { wantPlay = !playing; sync(); };
   toggleBtn.addEventListener('click', userToggle);
   replayBtn.addEventListener('click', () => { wantPlay = true; seek(0); sync(); });
+  // The Reading page's book picker restarts a reel when it is chosen.
+  root.addEventListener('reel:restart', () => { wantPlay = true; seek(0); sync(); });
   root.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); seek(Math.min(SCENES.length - 1, current + 1)); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(Math.max(0, current - 1)); }

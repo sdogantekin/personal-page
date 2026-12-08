@@ -260,6 +260,19 @@
     <p class="page-note">Want to make reels like these for your own favorites? The Claude skill I built for them is on GitHub.</p>
     <div class="page-note-actions"><a href="https://github.com/sdogantekin/personal-page/tree/main/.claude/skills/book-reel" target="_blank" rel="noopener" class="btn btn-primary" data-ga="reel_skill_github">View on GitHub →</a></div>
 
+    <div class="book-picker" hidden>
+      <span class="book-picker-label" id="book-picker-label">Choose a book</span>
+      <div class="book-nav">
+        <button type="button" class="book-step" data-step="-1" aria-label="Previous book">←</button>
+        <div class="book-menu">
+          <button type="button" class="book-menu-btn" id="book-menu-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="book-picker-label book-menu-btn"></button>
+          <ul class="book-menu-list" role="listbox" tabindex="-1" aria-labelledby="book-picker-label" hidden></ul>
+        </div>
+        <button type="button" class="book-step" data-step="1" aria-label="Next book">→</button>
+        <span class="book-count" aria-live="polite"></span>
+      </div>
+    </div>
+
     <div class="project-grid book">
       <div>
         <div class="project-heading">
