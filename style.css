@@ -383,51 +383,6 @@ a:hover { color: var(--accent-hover); }
   font-weight: 500;
   color: var(--chip-fg);
 }
-.badge-shrink { flex-shrink: 0; }
-
-.demo-card {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  background: var(--card-bg);
-}
-
-.demo-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.demo-card-score { font-size: 16px; font-weight: 600; }
-
-.demo-card-caption {
-  font-size: 13px;
-  color: var(--fg-muted);
-  margin-bottom: 16px;
-}
-
-.progress-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--border);
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-}
-
-.demo-card-note {
-  font-size: 13px;
-  color: var(--fg-muted);
-  margin: 0 0 16px;
-}
 
 .divider {
   height: 1px;
@@ -471,6 +426,8 @@ a:hover { color: var(--accent-hover); }
   box-shadow: 0 10px 24px oklch(20% 0.02 85 / 0.16);
 }
 .screenshot-wide img { display: block; width: 100%; height: auto; }
+
+.screenshot-zoom img { cursor: zoom-in; }
 
 .screenshot.shot-top { object-position: top; }
 

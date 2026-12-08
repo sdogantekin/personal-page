@@ -101,7 +101,7 @@
 
   function openLightbox(img) {
     if (!lightbox) buildLightbox();
-    lightboxImgs = [...img.closest('.screenshot-stack').querySelectorAll('img')];
+    lightboxImgs = [...img.closest('.screenshot-stack, .screenshot-zoom').querySelectorAll('img')];
     lightbox.classList.toggle('lightbox-single', lightboxImgs.length < 2);
     showLightboxImage(lightboxImgs.indexOf(img));
     lightbox.hidden = false;
@@ -109,7 +109,7 @@
   }
 
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.screenshot-stack img');
+    const img = e.target.closest('.screenshot-stack img, .screenshot-zoom img');
     if (img) openLightbox(img);
   });
   document.addEventListener('keydown', (e) => {
