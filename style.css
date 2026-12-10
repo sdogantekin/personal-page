@@ -449,6 +449,20 @@ a:hover { color: var(--accent-hover); }
 .post-meta { font-size: 14px; color: var(--fg-muted); margin-bottom: 6px; }
 .post-cta { font-size: 14px; color: var(--accent); }
 
+.post-link-book {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.book-cover {
+  flex: none;
+  width: 100px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 8px 18px oklch(20% 0.02 85 / 0.16);
+}
+
 /* Contact */
 
 .contact-grid {
