@@ -3768,6 +3768,301 @@
     },
   ];
 
+  /* ---------- Wool (Hugh Howey, 2011) ---------- */
+  const WL = '#e3a03c', WLL = '#ffd48a', WLD = '#9a5f1c', WL_C = '#8c8e8a', WL_CD = '#5d605d', WL_IN = '#262a2c', WL_ST = '#c9c2b0', WL_SOIL = '#b9a888', WL_SOILD = '#a39276', WL_SUIT = '#d9d4c7';
+  // the spiral staircase in cross-section, as a ribbon: each half-turn is one flight with a sawtooth step profile
+  // (tread, riser, solid stringer below). Even half-turns run left→right in front of the column (light), odd ones run
+  // right→left behind it (dim). Flight j spans y0 + j·hh .. y0 + (j+1)·hh; n steps per flight; x follows a sine so it curves.
+  const wlStair = (cx, y0, hh, R, halves, n, o = {}) => {
+    const th = o.th || 3, lw = o.lw || .6, light = o.light || WL_ST, dim = o.dim || '#585b59', ink = '#10171a';
+    const f = (v) => v.toFixed(1);
+    const pts = (j) => { const dir = j % 2 ? -1 : 1; return Array.from({ length: n + 1 }, (_, i) => { const t = -Math.PI / 2 + Math.PI * i / n; return [cx + dir * R * Math.sin(t), y0 + j * hh + hh * i / n]; }); };
+    const flight = (P, fill) => { let d = `M${f(P[0][0])} ${f(P[0][1])}`; for (let i = 0; i < P.length - 1; i++) d += ` H${f(P[i + 1][0])} V${f(P[i + 1][1])}`; return `<path d="${d} ${[...P].reverse().map(([x, y]) => `L${f(x)} ${f(y + th)}`).join(' ')} Z" fill="${fill}" stroke="${ink}" stroke-width="${lw}" stroke-linejoin="round"/>`; };
+    let back = '', front = '', rail = '';
+    for (let j = o.j0 || 0; j < halves; j++) {
+      const P = pts(j);
+      if (j % 2) back += flight(P, dim); else {
+        front += flight(P, light);
+        if (o.rail) rail += `<path d="M${P.map(([x, y]) => `${f(x)} ${f(y - o.rail)}`).join(' L')}" fill="none" stroke="${light}" stroke-width="1.8" stroke-linejoin="round"/>` + P.filter((_, i) => i % 2 === 0).map(([x, y]) => `<path d="M${f(x)} ${f(y - o.rail)} V${f(y)}" stroke="${light}" stroke-width="1.1"/>`).join('');
+      }
+    }
+    // a line along the middle of the treads, from flight j0 to j1 (j1 < j0 walks upward); rev reverses the whole line
+    const walk = (j0, j1, rev) => { const st = j1 >= j0 ? 1 : -1, out = []; for (let j = j0; st > 0 ? j <= j1 : j >= j1; j += st) { const P = pts(j), m = P.slice(0, -1).map((p, i) => [(p[0] + P[i + 1][0]) / 2, p[1]]); out.push(...(st > 0 ? m : m.reverse())); } if (rev) out.reverse(); return out.map(([x, y], i) => `${i ? 'L' : 'M'}${f(x)} ${f(y)}`).join(' '); };
+    return { back, front, rail, walk };
+  };
+  // the hero object: the silo in cross-section, buried under (cx, gy); h deep, w wide. A central shaft with the spiral
+  // staircase, floors in the side wings, an amber lamp on every other floor. A diagram with n floors; the real silo has 144.
+  const wlSilo = (cx, gy, w, h, n = 12) => {
+    const x0 = cx - w / 2, x1 = cx + w / 2, wt = 7, r = w * 0.2, lh = (h - 10) / n;
+    let floors = '', lamps = '';
+    for (let i = 1; i < n; i++) {
+      const y = (gy + 4 + i * lh).toFixed(1);
+      floors += `M${x0 + wt} ${y} H${cx - r - 4} M${cx + r + 4} ${y} H${x1 - wt} `;
+      if (i % 2 === 1) lamps += `<circle cx="${(x0 + wt + 6).toFixed(1)}" cy="${(+y - lh / 2).toFixed(1)}" r="1.6"/><circle cx="${(x1 - wt - 6).toFixed(1)}" cy="${(+y - lh / 2).toFixed(1)}" r="1.6"/>`;
+    }
+    const sp = wlStair(cx, gy + 4, (h - 4 - wt - 3) / n, r, n, n > 6 ? 6 : 5, { th: 2.4, lw: .5 });
+    return `<g>
+      <rect x="${x0}" y="${gy}" width="${w}" height="${h}" rx="10" fill="${WL_C}"/>
+      <rect x="${x0 + wt}" y="${gy + 4}" width="${w - 2 * wt}" height="${h - 4 - wt}" rx="5" fill="${WL_IN}"/>
+      <path d="${floors}" stroke="#4a4d4b" stroke-width="1.2"/>
+      <g fill="${WL}">${lamps}</g>
+      ${sp.back}
+      <rect x="${cx - 2}" y="${gy + 4}" width="4" height="${h - 4 - wt}" fill="#5d605d"/>
+      ${sp.front}
+      <path d="M${x0 + 18} ${gy} Q${cx} ${gy - 22} ${x1 - 18} ${gy} Z" fill="${WL_C}"/>
+      <path d="M${cx + 14} ${gy - 11} V${gy - 26}" stroke="${WL_CD}" stroke-width="2"/><rect x="${cx + 8}" y="${gy - 33}" width="13" height="8" rx="1.5" fill="${WL_CD}"/>
+    </g>`;
+  };
+  // ground, a dead grey skyline of hills, and layered soil around the silo (light stages)
+  const wlGround = (gy, bottom = 530) => `
+    <path d="M0 ${gy} V${gy - 14} Q50 ${gy - 30} 100 ${gy - 16} T200 ${gy - 20} T300 ${gy - 12} T360 ${gy - 22} V${gy} Z" fill="#b5b0a6"/>
+    <rect x="0" y="${gy}" width="360" height="${bottom - gy}" fill="${WL_SOIL}"/>
+    <path d="${[0.22, 0.45, 0.7].map((k) => { const y = gy + (bottom - gy) * k; return `M0 ${y.toFixed(0)} Q90 ${(y - 8).toFixed(0)} 180 ${y.toFixed(0)} T360 ${y.toFixed(0)}`; }).join(' ')}" fill="none" stroke="${WL_SOILD}" stroke-width="1.4"/>
+    <path d="M0 ${gy} H360" stroke="#7d7466" stroke-width="2"/>`;
+  // the view on the cafeteria wallscreen: grey sky, a ruined skyline, the hill. Local box 0..300 × 0..180.
+  const wlView = (id) => `
+    <defs><linearGradient id="wl-sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6a62"/><stop offset="1" stop-color="#a59d8e"/></linearGradient></defs>
+    <rect width="300" height="180" fill="url(#wl-sky${id})"/>
+    <g fill="#7d776c">${[[196, 96, 8, 18], [206, 88, 6, 26], [214, 100, 10, 14], [228, 92, 5, 22], [236, 102, 9, 12], [250, 96, 6, 18]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>
+    <path d="M0 126 Q80 98 150 116 T300 106 V180 H0 Z" fill="#6e665a"/>
+    <path d="M0 180 V156 Q110 132 196 106 Q248 94 300 108 V180 Z" fill="#544d43"/>`;
+  // the wallscreen frame at (x, y), 300 × 180 inside; dirty = blurred with smudges
+  const wlScreen = (x, y, id, dirty) => `
+    <defs><filter id="wl-blur${id}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="wl-smear${id}" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="wl-clip${id}"><rect width="300" height="180" rx="3"/></clipPath></defs>
+    <rect x="${x - 10}" y="${y - 10}" width="320" height="200" rx="8" fill="#3a3e40" stroke="#10171a" stroke-width="2"/>
+    <g transform="translate(${x} ${y})" clip-path="url(#wl-clip${id})">
+      ${dirty ? `<g filter="url(#wl-blur${id})">${wlView(id)}</g><g fill="#4a3a28" opacity=".55" filter="url(#wl-smear${id})">${[[30, 30, 52, 14, -14], [150, 66, 70, 12, 8], [250, 30, 44, 10, -6], [80, 146, 60, 12, 10], [256, 150, 50, 12, -10]].map(([cx, cy, rx, ry, rot]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})"/>`).join('')}</g>` : wlView(id)}
+    </g>`;
+  // cafeteria tables and onlookers, seen from behind, in front of the screen (dark stages)
+  const wlOnlookers = (y) => `<g>${[[60, 1.7], [104, 1.5], [250, 1.6], [300, 1.7]].map(([x, s]) => `<g transform="translate(${x} ${y})">${fig(s, '#5d6268')}</g>`).join('')}
+    <rect x="130" y="${y - 22}" width="100" height="6" rx="2" fill="#4a4f55"/><rect x="138" y="${y - 16}" width="4" height="16" fill="#4a4f55"/><rect x="218" y="${y - 16}" width="4" height="16" fill="#4a4f55"/></g>`;
+  // the wool scrubbing pad
+  const wlPad = (x, y, r = 7) => `<g transform="translate(${x} ${y})"><path d="${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6, b = a + Math.PI / 12; return `${k ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)} L${(Math.cos(b) * r * 1.22).toFixed(1)} ${(Math.sin(b) * r * 1.22).toFixed(1)}`; }).join(' ')} Z" fill="#efe6d2" stroke="${WLD}" stroke-width="1.2" stroke-linejoin="round"/><circle r="${(r * 0.45).toFixed(1)}" fill="${WLL}"/></g>`;
+  // the cleaning suit, side view facing right, feet at (0,0); arm and pad drawn separately (they move)
+  const wlSuit = (s) => `<g transform="scale(${s})">
+    <rect x="-7" y="-22" width="6" height="22" rx="2" fill="${WL_SUIT}"/><rect x="1" y="-22" width="6" height="22" rx="2" fill="${WL_SUIT}"/>
+    <rect x="-8" y="-4" width="8" height="4" rx="1" fill="#3a3e40"/><rect x="0" y="-4" width="9" height="4" rx="1" fill="#3a3e40"/>
+    <path d="M-8 -42 H8 L9 -19 H-9 Z" fill="${WL_SUIT}"/><path d="M0 -42 V-22" stroke="#b9b3a4" stroke-width="1"/>
+    <rect x="-11" y="-40" width="5" height="16" rx="2.5" fill="${WL_SUIT}"/><rect x="-11" y="-26" width="5" height="4" rx="1.5" fill="#3a3e40"/>
+    <rect x="-6" y="-44" width="12" height="3" rx="1.5" fill="#b9b3a4"/>
+    <circle cy="-50" r="6.4" fill="${WL_SUIT}"/><rect x="0" y="-53.5" width="6.2" height="5.6" rx="2.6" fill="#2a3036"/>
+    <rect x="-9" y="-27" width="18" height="2.5" fill="${WL}"/></g>`;
+  // the airlock door: heavy steel, a wheel, hazard stripes; bottom centre at (x, y), 60 × 84 at s = 1
+  const wlDoor = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-36" y="-90" width="72" height="90" rx="6" fill="#2f3336"/>
+    <rect x="-30" y="-84" width="60" height="84" rx="5" fill="#4f6663" stroke="#10171a" stroke-width="1.6"/>
+    <rect x="-30" y="-84" width="60" height="10" rx="3" fill="#6b8581" opacity=".5"/>
+    <path d="M-30 -58 H30 M-30 -30 H30" stroke="#3e4f4d" stroke-width="1.4"/><rect x="10" y="-47" width="16" height="6" rx="3" fill="#26322f"/><circle cx="12" cy="-44" r="4" fill="#26322f"/><rect x="-34" y="-74" width="5" height="12" rx="1.5" fill="#26322f"/><rect x="-34" y="-26" width="5" height="12" rx="1.5" fill="#26322f"/>
+    <g><rect x="-30" y="-12" width="60" height="12" fill="${WL}"/>${[-30, -18, -6, 6, 18].map((sx) => `<path d="M${sx} 0 L${sx + 6} -12 H${sx + 12} L${sx + 6} 0 Z" fill="#26322f"/>`).join('')}</g>
+    ${[-24, 24].map((rx) => [-76, -10].map((ry) => `<circle cx="${rx}" cy="${ry - 6}" r="1.6" fill="#26322f"/>`).join('')).join('')}
+  </g>`;
+  // a sheriff's star: six points with ball tips
+  const wlStar = (x, y, r) => {
+    let d = '', balls = '';
+    for (let k = 0; k < 12; k++) {
+      const a = -Math.PI / 2 + k * Math.PI / 6, rr = k % 2 ? r * 0.55 : r;
+      d += `${k ? 'L' : 'M'}${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)} `;
+      if (!(k % 2)) balls += `<circle cx="${(x + Math.cos(a) * r).toFixed(1)}" cy="${(y + Math.sin(a) * r).toFixed(1)}" r="${(r * 0.12).toFixed(1)}"/>`;
+    }
+    return `<path d="${d}Z" fill="${WL}" stroke="${WLD}" stroke-width="2" stroke-linejoin="round"/><g fill="${WL}" stroke="${WLD}" stroke-width="1.5">${balls}</g><circle cx="${x}" cy="${y}" r="${(r * 0.3).toFixed(1)}" fill="none" stroke="${WLD}" stroke-width="2"/>`;
+  };
+
+  const WOOL = [
+    // 0 — hook (pick A): what if wanting to go outside was a crime?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'What if wanting to go *outside*' }, { at: 2.2, text: 'was a *crime?*' }],
+      svg: `
+        ${T(180, 150, 24, 'WHAT IF WANTING', { f: '#c9cdd6', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${T(180, 184, 24, 'TO GO OUTSIDE', { f: '#c9cdd6', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:2.3s">${T(180, 240, 36, 'WAS A CRIME?', { f: WL, w: 800, ls: 2 })}</g>
+        <g class="a" style="--d:.9s"><rect class="glow" x="86" y="304" width="188" height="120" rx="14" fill="#a59d8e" opacity=".07"/>
+          <g transform="translate(100 316) scale(.5333)">${wlScreen(0, 0, 0, true)}</g></g>
+        <g class="a" style="--d:1.2s"><g transform="translate(146 494)">${fig(1.6, '#5d6268')}</g><g transform="translate(214 494)">${fig(1.5, '#5d6268')}</g></g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Hugh Howey’s *Wool.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#2b2f33"/>
+          ${T(180, 206, 30, 'WOOL', { f: '#fff', w: 800, ls: 6 })}
+          <path d="M93 252 H267" stroke="#7d7466" stroke-width="1.5"/><rect x="93" y="253" width="174" height="84" fill="#4a4338"/>
+          ${wlSilo(180, 252, 64, 80, 4)}
+          ${T(180, 356, 8, 'HUGH HOWEY', { f: WL, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — the silo: one building buried 144 levels deep; the dimension line draws down, 144 lands
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Everyone they know lives in a *silo,*' }, { at: 2.2, text: 'buried *144 levels* deep.' }],
+      svg: `
+        ${T(180, 112, 12, 'UNDERGROUND', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 34, 'THE SILO', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${wlGround(210)}</g>
+        <g class="a" style="--d:.5s">${wlSilo(236, 210, 150, 300, 12)}</g>
+        <g class="a" style="--d:.8s"><g transform="translate(282 238)">${fig(.62, WLL)}</g></g>
+        <g stroke="var(--ink)" stroke-width="1.6"><path class="a" style="--d:.9s" d="M132 214 H150"/><path class="a" style="--d:2.2s" d="M132 506 H150"/></g>
+        <path class="draw" pathLength="100" style="--len:100;--d:1s;--t:1.4s" d="M141 214 V506" stroke="var(--ink)" stroke-width="1.6"/>
+        <g class="a pop box" style="--d:2.3s">${T(78, 352, 60, '144', { f: WLD, w: 800, ls: 2 })}</g>
+        ${T(78, 376, 12, 'LEVELS DEEP', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:2.5s' })}`,
+    },
+    // 3 — close-up of the spiral staircase, seen from a little above: wedge treads around the column; a porter carries a load up the front of the turn
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'One staircase, *no elevators.*' }, { at: 2.2, text: 'A walk to the bottom takes *days.*' }],
+      svg: (() => {
+        const sp = wlStair(180, -60, 130, 120, 5, 9, { j0: 1, th: 11, lw: 1.2, light: '#bdb8ab', dim: '#3a3e40', rail: 26 });
+        return `
+        ${T(180, 112, 12, 'NO ELEVATORS', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'ONE STAIRCASE', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <defs><clipPath id="wl-shaft3"><rect x="0" y="176" width="360" height="350"/></clipPath></defs>
+        <g class="a" style="--d:.3s" clip-path="url(#wl-shaft3)">
+          <rect x="0" y="176" width="360" height="350" fill="#1b1f22"/>
+          <rect x="0" y="176" width="26" height="350" fill="#3a3e40"/><rect x="334" y="176" width="26" height="350" fill="#3a3e40"/>
+          ${[[26, 226], [334, 330], [26, 450]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${WLL}" opacity=".18"/><rect x="${x - 3}" y="${y - 3}" width="6" height="6" rx="1" fill="${WL}"/>`).join('')}
+          ${sp.back}
+          <rect x="172" y="176" width="16" height="350" fill="#4a4f52"/><rect x="172" y="176" width="5" height="350" fill="#5d6366"/>
+          ${sp.front}
+          <g class="sunpath" style="offset-path:path('${sp.walk(2, 2, true).split(' L').slice(0, -2).join(' L')}');--d:.7s;--t:2.9s"><g class="a" style="--d:.5s">${fig(1.5, '#c9cdd6')}<rect x="4" y="-36" width="13" height="15" rx="1.5" fill="${WLD}" stroke="#10171a" stroke-width="1"/></g></g>
+          ${sp.rail}
+        </g>
+        ${pill(180, 504, 0, 0, WLD, 'TOP TO BOTTOM: DAYS', { d: 2.5, pop: 1 })}`;
+      })(),
+    },
+    // 4 — the lottery: space is tight, even a child takes a winning ticket
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Space is tight: even a *child*' }, { at: 2.2, text: 'takes *winning the lottery.*' }],
+      svg: `
+        ${T(180, 112, 12, 'SPACE IS TIGHT', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, 'THE LOTTERY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">
+          <rect x="62" y="190" width="236" height="150" rx="6" fill="#f0e6cc" stroke="var(--ink)" stroke-width="1.6"/>
+          <path d="M112 196 V334" stroke="var(--ink-soft)" stroke-width="1.4" stroke-dasharray="3 5"/>
+          ${T(87, 262, 13, '№', { f: 'var(--ink-soft)', w: 800 })}${T(87, 282, 10, '0417', { f: 'var(--ink)', w: 800, ls: 1 })}
+          ${T(204, 226, 15, 'BIRTH LOTTERY', { f: 'var(--ink)', w: 800, ls: 2 })}
+          <path d="M128 238 H282" stroke="var(--ink)" stroke-width="1"/>
+          ${T(204, 256, 10, 'ONE CHILD', { f: 'var(--ink-soft)', w: 800, ls: 2 })}${T(204, 270, 10, 'MAY BE BORN', { f: 'var(--ink-soft)', w: 800, ls: 2 })}
+        </g>
+        <g class="a pop box" style="--d:2.3s"><g transform="rotate(-9 232 307)"><rect x="184" y="288" width="96" height="38" rx="4" fill="none" stroke="var(--red)" stroke-width="3"/>${T(232, 316, 24, 'WON', { f: 'var(--red)', w: 800, ls: 4 })}</g></g>
+        <path class="a" style="--d:.5s" d="M60 470 H300" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.6s"><g transform="translate(130 470)">${fig(3, '#5d6268')}</g><g transform="translate(230 470)">${fig(3, '#5d6268')}</g></g>
+        <g class="a pop box" style="--d:2.8s"><g transform="translate(180 470)">${fig(1.6, WL)}</g></g>`,
+    },
+    // 5 — the only window: a blurred wallscreen in the cafeteria up top
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'Their only view of outside:' }, { at: 2.2, text: 'a *screen,* grey and blurred.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE CAFETERIA, UP TOP', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'THE ONLY VIEW', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">${wlScreen(30, 196, 5, true)}</g>
+        <g class="a" style="--d:.8s">${wlOnlookers(504)}</g>
+        ${pill(180, 412, 0, 0, '#5a4630', 'SMUDGED BY DUST', { d: 2.5, pop: 1 })}`,
+    },
+    // 6 — the one rule: say you want to go out, and your wish is granted
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'Say you want to go *outside,*' }, { at: 2.2, text: 'and they *grant your wish.*' }],
+      svg: `
+        ${T(180, 112, 12, 'SAY THESE WORDS', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 200, 28, '“I WANT TO GO', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.3s' })}
+        ${T(180, 240, 28, 'OUTSIDE.”', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.6s' })}
+        <g class="a pop box" style="--d:2.3s"><g transform="rotate(-7 180 330)"><rect x="76" y="300" width="208" height="58" rx="6" fill="none" stroke="var(--red)" stroke-width="3.5"/>${T(180, 342, 36, 'GRANTED', { f: 'var(--red)', w: 800, ls: 5 })}</g></g>
+        ${T(180, 422, 12, 'THE SENTENCE', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:2.9s' })}
+        ${pill(180, 452, 0, 0, WLD, 'YOU GO OUT TO CLEAN', { d: 3.0, pop: 1 })}`,
+    },
+    // 7 — the cleaning: outside in a suit, scrubbing the sensor lens with a wool pad
+    {
+      dur: 5.0, dark: true, caps: [{ at: 0, text: 'They send you out to *clean,*' }, { at: 2.4, text: 'scrubbing the sensors with *wool.*' }],
+      svg: `
+        ${T(180, 112, 12, 'OUTSIDE', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, 'THE CLEANING', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">
+          <path d="M0 440 V380 Q70 360 150 376 T300 366 T360 372 V440 Z" fill="#35312c"/>
+          <rect x="0" y="440" width="360" height="90" fill="#2a2724"/><path d="M0 440 H360" stroke="#4a443c" stroke-width="2"/>
+          <path d="M220 440 Q290 400 360 404 V440 Z" fill="${WL_CD}"/>
+          <rect x="256" y="342" width="6" height="76" fill="${WL_CD}"/>
+          <rect x="230" y="312" width="44" height="32" rx="3" fill="${WL_C}" stroke="#10171a" stroke-width="1.6"/>
+          <rect x="218" y="316" width="14" height="22" rx="2" fill="#4f6663" stroke="#10171a" stroke-width="1.4"/><ellipse cx="218" cy="327" rx="3.4" ry="9" fill="#9fb6c8" stroke="#10171a" stroke-width="1.2"/>
+        </g>
+        <g class="a" style="--d:.3s"><g class="fadeTo" style="animation-delay:1.4s;animation-duration:2s"><ellipse cx="218" cy="327" rx="4.4" ry="10" fill="#6a5238"/></g></g>
+        ${T(252, 300, 9, 'SENSOR', { f: '#9aa4ad', w: 800, ls: 2, c: 'a', st: '--d:.5s' })}
+        <g class="a" style="--d:.6s"><g transform="translate(150 440)">${wlSuit(2.6)}</g></g>
+        <g class="a" style="--d:.9s"><g class="walk" style="--w:0s"><g transform="translate(150 440) scale(2.6)"><path d="M6 -38 L21 -43" stroke="${WL_SUIT}" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="-43.4" r="2.6" fill="#3a3e40"/></g>${wlPad(212, 327, 8)}</g></g>
+        <path class="a" style="--d:2.6s" d="M212 262 V314" stroke="${WL}" stroke-width="1.4" stroke-dasharray="2 4"/>
+        ${pill(212, 246, 0, 0, WLD, 'A WOOL PAD', { d: 2.5, pop: 1 })}`,
+    },
+    // 8 — signature: the screen is wiped clear; the cleaner walks off over the hill and is gone
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: 'The view comes back *clear.*' }, { at: 2.2, text: 'The cleaner *never comes back.*' }],
+      svg: `
+        <defs><mask id="wl-wipe8"><rect class="grow" style="--d:.5s;--t:1.4s" x="30" y="196" width="300" height="180" fill="#fff"/></mask></defs>
+        ${T(180, 112, 12, 'THE CAFETERIA, UP TOP', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 30, 'EVERYONE WATCHES', { f: '#fff', w: 800, ls: 1.5, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">${wlScreen(30, 196, 8, true)}</g>
+        <g mask="url(#wl-wipe8)"><g transform="translate(30 196)">${wlView('8b')}</g></g>
+        <g class="squad" style="--tx:300px;--ty:0px;animation-delay:.5s;animation-duration:1.4s;animation-timing-function:cubic-bezier(.3,.1,.2,1)"><g class="a" style="--d:.3s"><g class="fadeTo" style="animation-delay:1.9s;animation-duration:.4s"><rect x="24" y="196" width="6" height="180" fill="${WLL}" opacity=".5"/>${wlPad(27, 286, 9)}</g></g></g>
+        <g class="a" style="--d:2.0s"><g class="fadeTo" style="animation-delay:3.2s;animation-duration:.5s"><g class="sunpath" style="offset-path:path('M150 340 Q190 318 222 300 Q244 292 262 298');--d:2.2s;--t:1.3s">${wlSuit(.6)}</g></g></g>
+        <g class="a" style="--d:.4s">${wlOnlookers(504)}</g>`,
+    },
+    // 9 — Holston: three years ago his wife went out; now he asks to go too
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Three years ago, his *wife* went out.' }, { at: 2.2, text: 'Now the sheriff *asks to go* too.' }],
+      svg: `
+        ${T(180, 112, 12, 'THE SHERIFF', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 34, 'HOLSTON', { f: 'var(--ink)', w: 800, ls: 4, c: 'a', st: '--d:.2s' })}
+        <g class="a pop box" style="--d:.3s">${wlStar(180, 220, 34)}</g>
+        ${[[330, '3 YEARS AGO', 'ALLISON, HIS WIFE', WL, .7], [460, 'NOW', 'HOLSTON', 'var(--ink)', 2.3]].map(([y, when, who, c, d]) => `
+          ${T(32, y - 66, 10, when, { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'start', c: 'a', st: `--d:${d}s` })}
+          <g class="a" style="--d:${d}s"><g transform="translate(64 ${y})">${fig(2, c)}</g>${y === 460 ? `<g transform="translate(64 ${y - 32})">${wlStar(0, 0, 4)}</g>` : ''}</g>
+          ${T(64, y + 20, 9, who, { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: `--d:${d + .1}s` })}
+          <path class="draw" pathLength="100" style="--len:100;--d:${d + .3}s;--t:.9s" d="M92 ${y - 24} H262" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>
+          <g class="a" style="--d:${d + 1.1}s"><path d="M0 0 L-11 -6 L-11 6 Z" transform="translate(268 ${y - 24})" fill="${c}"/></g>
+          <g class="a" style="--d:${d}s">${wlDoor(306, y, .56)}</g>`).join('')}
+        ${T(306, 262, 9, 'AIRLOCK', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.7s' })}`,
+    },
+    // 10 — Juliette: the mayor walks all the way down the stairs to find her in Mechanical
+    {
+      dur: 4.8, caps: [{ at: 0, text: 'The mayor *walks to the bottom*' }, { at: 2.4, text: 'to find a new sheriff: *Juliette.*' }],
+      svg: (() => {
+        const cx = 180, gy = 206, w = 150, h = 278, n = 12, lh = (h - 10) / n;
+        const sp = wlStair(cx, gy + 4, (h - 4 - 7 - 3) / n, w * 0.2, n, 6);
+        const d = `M136 228 L${sp.walk(0, n - 1).slice(1)} L140 468`;
+        return `
+        ${T(180, 112, 12, 'TOP TO BOTTOM', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 148, 28, 'A NEW SHERIFF', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s">${wlGround(gy, 510)}${wlSilo(cx, gy, w, h, n)}</g>
+        ${T(92, 222, 9, 'UP TOP:', { f: 'var(--ink-soft)', w: 800, ls: 2, a: 'end', c: 'a', st: '--d:.4s' })}${T(92, 236, 9, 'THE MAYOR', { f: 'var(--ink)', w: 800, ls: 1.5, a: 'end', c: 'a', st: '--d:.5s' })}
+        ${T(92, 474, 9, 'DOWN DEEP', { f: 'var(--ink)', w: 800, ls: 2, a: 'end', c: 'a', st: '--d:.4s' })}
+        <defs><mask id="wl-route10"><path class="draw" pathLength="100" style="--len:100;--d:.7s;--t:1.9s" d="${d}" fill="none" stroke="#fff" stroke-width="8"/></mask></defs>
+        <path d="${d}" mask="url(#wl-route10)" fill="none" stroke="${WL}" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <g class="a" style="--d:.5s"><g transform="translate(126 233)">${fig(.62, WLL)}</g></g>
+        <g class="a pop box" style="--d:2.5s"><circle cx="124" cy="466" r="13" fill="${WLL}" opacity=".35"/><g transform="translate(124 475)">${fig(.8, WL)}</g></g>
+        ${pill(180, 518, 0, 0, WLD, 'JULIETTE · MECHANIC', { d: 2.7, pop: 1 })}`;
+      })(),
+    },
+    // 11 — the open question: what is really out there, and who keeps the secrets in here?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'What is *really* out there?' }, { at: 2.2, text: 'Who *keeps the secrets* in here?' }],
+      svg: `
+        ${T(180, 112, 12, 'THE WAY OUT', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 32, 'THE AIRLOCK', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s"><rect x="0" y="186" width="360" height="276" fill="#24282b"/><rect x="0" y="462" width="360" height="64" fill="#1a1d1f"/><path d="M0 462 H360" stroke="#3a3e40" stroke-width="2"/></g>
+        <g class="a" style="--d:.4s"><circle class="glow" cx="180" cy="232" r="22" fill="${WLL}" opacity=".25"/><rect x="170" y="224" width="20" height="14" rx="3" fill="${WL}"/></g>
+        <g class="a pop box" style="--d:.5s">${wlDoor(180, 462, 2.2)}</g>
+        ${pill(180, 500, 0, 0, 'var(--red)', 'WHAT ARE THEY HIDING?', { d: 2.5, pop: 1 })}`,
+    },
+    // 12 — wrap-up and closing question (Serkan's, version A)
+    {
+      dur: 4.8, cap: 'A novel about *fear,* and the truth kept *underground.*',
+      svg: `
+        ${T(180, 124, 11, 'FIRST SOLD AS A 99-CENT E-BOOK', { f: 'var(--accent)', ls: 2, w: 700, c: 'a' })}
+        ${T(180, 172, 40, 'WOOL', { f: 'var(--ink)', w: 800, ls: 6, c: 'a', st: '--d:.2s' })}
+        ${T(180, 200, 12, 'HUGH HOWEY · 2011', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 280, 19, 'HOW LONG CAN AN ORDER', { f: 'var(--ink)', w: 800, ls: 1, c: 'a', st: '--d:1.1s' })}
+        ${T(180, 310, 19, 'BUILT ON FEAR', { f: 'var(--ink)', w: 800, ls: 1, c: 'a', st: '--d:1.4s' })}
+        ${T(180, 356, 19, 'KEEP THE TRUTH', { f: 'var(--ink)', w: 800, ls: 1, c: 'a', st: '--d:2.0s' })}
+        <g class="a pop box" style="--d:2.5s">${T(180, 396, 25, 'FROM SURFACING?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -3879,7 +4174,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'end-of-eternity': ETERNITY };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'end-of-eternity': ETERNITY, wool: WOOL };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
