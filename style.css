@@ -383,6 +383,7 @@ a:hover { color: var(--accent-hover); }
   font-weight: 500;
   color: var(--chip-fg);
 }
+.project-heading .badge { flex-shrink: 0; white-space: nowrap; }
 
 .divider {
   height: 1px;

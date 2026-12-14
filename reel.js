@@ -4063,6 +4063,321 @@
     },
   ];
 
+  /* ---------- Dirk Gently's Holistic Detective Agency (Douglas Adams, 1987) ---------- */
+  // DG = the mustard "thread" that connects everything; neutrals for the rest. Ghost = pale, calm, translucent person.
+  const DG = '#e2b93b', DGL = '#ffe08a', DGD = '#a07a12', DG_PAPER = '#f0e6cc', DG_INK = '#2b2f33', DG_PINK = '#e7a3c0', DG_PINKD = '#b8668a';
+  const DG_HORSE = '#8a5a3a', DG_MANE = '#4a2e1e', DG_ROBE = '#7a5a3c', DG_SKIN = '#e0c09a', DG_SOFA = '#4f7d8c', DG_SOFAD = '#38606d';
+  const DG_RICH = '#5a86a8', DG_REG = '#8a8378', DG_GORDON = '#7d72a8', DG_GHOST = '#cfe0ec';
+  // push pin seen from the front: round head with a soft highlight, origin at the point it pins
+  const dgPin = (x, y, c = DG) => `<g transform="translate(${x} ${y})"><ellipse cx="1.5" cy="2.5" rx="5" ry="2.4" fill="#000" opacity=".18"/><circle r="5.6" fill="${c}" stroke="${DG_INK}" stroke-width="1.2"/><circle cx="-1.8" cy="-1.8" r="1.7" fill="#fff" opacity=".55"/></g>`;
+  // the thread between two pins: a gently sagging curve that draws on
+  const dgThread = (x1, y1, x2, y2, d = 0, t = .5, sag = 14, c = DG, w = 2.2) => {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
+    return `<path class="draw" pathLength="100" style="--len:100;--d:${d}s;--t:${t}s" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  };
+  // ONE SCALE for every figure: at s = 1 a person is 46 tall, a horse 44 at the withers (~70 to the ears, ~78 long), a bath 45 long × 17 high
+  const dgFig = (s, c) => fig(s * 1.565, c);
+  // horse, side view facing right, hooves at (0,0); far legs shaded, no eye
+  const dgHorse = (s = 1, c = DG_HORSE, m = DG_MANE, cf = '#6b4329') => {
+    const fl = (x) => `<path d="M${x - 3.4} -29 Q${x - 3} -20 ${x - 2.4} -12 L${x - 2.2} -3 H${x + 2.2} L${x + 2.4} -12 Q${x + 3.2} -20 ${x + 3.8} -29 Z"/><rect x="${x - 2.8}" y="-3.4" width="5.6" height="3.4" rx="1" fill="${m}"/>`;
+    const hl = (x) => `<path d="M${x - 5} -32 Q${x - 4} -20 ${x + 1} -15 L${x - 1.6} -3 H${x + 2.6} L${x + 4.4} -15 Q${x + 4} -24 ${x + 5} -32 Z"/><rect x="${x - 2.2}" y="-3.4" width="5.6" height="3.4" rx="1" fill="${m}"/>`;
+    return `<g transform="scale(${s})">
+    <path d="M-25 -41 Q-34 -34 -32 -16" fill="none" stroke="${m}" stroke-width="5" stroke-linecap="round"/>
+    <g fill="${cf}">${hl(-14)}${fl(16)}</g>
+    <g fill="${c}">${hl(-20)}${fl(10)}</g>
+    <path d="M-26 -38 Q-27 -46 -18 -46.5 Q-4 -42.5 10 -46 L26 -63 Q29 -66.5 32.5 -63 L45.5 -49.5 Q47.5 -45 43 -44 L36 -45.5 Q31 -47.5 29 -43 L23 -33 Q21 -26.5 13 -26.5 L-17 -26.5 Q-26 -27.5 -26 -38 Z" fill="${c}"/>
+    <path d="M28.6 -63.5 L30.4 -71 L33.4 -62.5 Z" fill="${c}"/>
+    <path d="M10.5 -46.5 L27.5 -64.5" stroke="${m}" stroke-width="4" stroke-linecap="round"/><path d="M30 -64 L33 -59" stroke="${m}" stroke-width="2.4" stroke-linecap="round"/>
+  </g>`;
+  };
+  // the Electric Monk: a humanoid android in a monk's robe (hood down, hands folded, rope belt), plugged in by a power cord; feet at (0,0), 46 tall at s = 1. No face.
+  // ride = seated astride, origin at the seat, one leg hanging down the horse's side (facing right)
+  const DG_METAL = '#c4ccd3', DG_ROBED = '#5e4430';
+  const dgMonk = (s = 1, robe = DG_ROBE, head = DG_METAL, ride = false, cord = false, robeD = DG_ROBED) => ride ? `<g transform="scale(${s})">
+    <path d="M-5 -1 Q-12 6 -11 14 L-4 6 Z" fill="${robeD}"/>
+    <path d="M-1 -1 L8 9 L7 21" fill="none" stroke="${robe}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.5" cy="23.2" rx="4" ry="1.8" fill="${DG_INK}"/>
+    <path d="M-6.5 1 L-6 -15 Q0 -18 6 -15 L7 1 Z" fill="${robe}"/>
+    <path d="M-5.5 -15 Q-9 -20 -3 -21.5 L3 -16.5 Z" fill="${robeD}"/>
+    <path d="M-6.5 -4 H7" stroke="${DG}" stroke-width="1.6"/>
+    <path d="M2 -13 L9 -6.5" stroke="${robeD}" stroke-width="4" stroke-linecap="round"/><circle cx="10.5" cy="-5.5" r="2.3" fill="${head}"/>
+    <rect x="-1.8" y="-21" width="4" height="4" fill="${head}"/><path d="M-1.8 -19 H2.2" stroke="${DG_INK}" stroke-width=".6"/>
+    <circle cx=".4" cy="-25.6" r="5.2" fill="${head}" stroke="${DG_INK}" stroke-width=".7"/><path d="M-4.6 -24.4 Q.4 -22.6 5.4 -24.4" fill="none" stroke="#7f8a94" stroke-width=".7"/>
+  </g>` : `<g transform="scale(${s})">
+    ${cord ? `<path d="M-9 -3 Q-14 0 -18 0 Q-22 0 -22 -1.6" fill="none" stroke="${DG_INK}" stroke-width="1.3" stroke-linecap="round"/><rect x="-27" y="-4" width="6" height="4" rx="1" fill="${DG_INK}"/><path d="M-27 -3 H-30 M-27 -1 H-30" stroke="${DG_INK}" stroke-width=".9"/>` : ''}
+    <path d="M-7.5 -34 Q-7 -41 0 -41 Q7 -41 7.5 -34 Q0 -31 -7.5 -34 Z" fill="${robeD}"/>
+    <path d="M-8.5 -35 Q0 -38 8.5 -35 Q10.5 -30 10.5 -24 L13 -1 H-13 L-10.5 -24 Q-10.5 -30 -8.5 -35 Z" fill="${robe}"/>
+    <path d="M-8.6 -33 Q-12.4 -24 -4 -20.5 M8.6 -33 Q12.4 -24 4 -20.5" fill="none" stroke="${robeD}" stroke-width="4.2" stroke-linecap="round"/><circle cy="-20.6" r="2.8" fill="${head}"/>
+    <path d="M-10 -15.5 H10" stroke="${DG}" stroke-width="1.6"/><path d="M5 -15.5 L6 -8" stroke="${DG}" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="-5" cy="-.4" rx="3.4" ry="1.5" fill="${DG_INK}"/><ellipse cx="5" cy="-.4" rx="3.4" ry="1.5" fill="${DG_INK}"/>
+    <rect x="-2" y="-39" width="4" height="4" fill="${head}"/><path d="M-2 -37 H2" stroke="${DG_INK}" stroke-width=".6"/>
+    <circle cy="-42.6" r="5.4" fill="${head}" stroke="${DG_INK}" stroke-width=".7"/><path d="M-5.2 -41.4 Q0 -39.6 5.2 -41.4" fill="none" stroke="#7f8a94" stroke-width=".7"/>
+  </g>`;
+  // the stuck sofa, side view, standing on (0,0); ~68 wide, ~28 tall at s = 1; dashed = simulation outline
+  const dgSofa = (s = 1, dashed = false, dc = DG_SOFA) => {
+    const st = dashed ? `fill="none" stroke="${dc}" stroke-width="${1.4 / s}" stroke-dasharray="${3 / s} ${3 / s}"` : `fill="${DG_SOFA}"`;
+    return `<g transform="scale(${s})">
+      <rect x="-30" y="-28" width="60" height="16" rx="4" ${st}/>
+      <rect x="-30" y="-14" width="60" height="10" rx="2" ${dashed ? st : `fill="${DG_SOFAD}"`}/>
+      <rect x="-34" y="-21" width="9" height="18" rx="4" ${st}/><rect x="25" y="-21" width="9" height="18" rx="4" ${st}/>
+      ${dashed ? '' : `<rect x="-29" y="-4" width="3" height="4" fill="${DG_INK}"/><rect x="26" y="-4" width="3" height="4" fill="${DG_INK}"/>`}
+    </g>`;
+  };
+  // a ghost: the same pictogram, pale and translucent, fading out towards the feet (calm, no face)
+  const DG_GHOST_GRAD = `<linearGradient id="dg-ghostfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+  const dgGhost = (id, s = 1) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-80" y="-100" width="160" height="110"><rect x="${-9 * s}" y="${-31 * s}" width="${18 * s}" height="${31 * s}" fill="url(#dg-ghostfade)"/></mask>
+    <g mask="url(#${id})" opacity=".85">${fig(s, DG_GHOST)}</g>`;
+  // a salt cellar (shaker) standing on (0,0)
+  const dgSalt = (s = 1, dashed = false) => `<g transform="scale(${s})"${dashed ? ` fill="none" stroke="${DG_INK}" stroke-width="${1.2 / s}" stroke-dasharray="${2.5 / s} ${2.5 / s}"` : ''}>
+    <path d="M-7 0 L-6 -16 H6 L7 0 Z" ${dashed ? '' : 'fill="#f3f1ea" stroke="#10171a" stroke-width="1"'}/>
+    <path d="M-6 -16 Q-6 -24 0 -24 Q6 -24 6 -16 Z" ${dashed ? '' : 'fill="#b9b2a6" stroke="#10171a" stroke-width="1"'}/>
+    ${dashed ? '' : '<circle cx="-2" cy="-20" r=".9" fill="#10171a"/><circle cx="2" cy="-20" r=".9" fill="#10171a"/><circle cy="-22" r=".9" fill="#10171a"/>'}
+  </g>`;
+  // a sitting cat, side view facing right, on (0,0)
+  const dgCat = (s = 1, c = DG_INK) => `<g transform="scale(${s})" fill="${c}"><path d="M-8 -2 Q-19 -3 -16 -15" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><ellipse cy="-10" rx="8.5" ry="10.5"/><circle cx="3.5" cy="-24" r="6"/><path d="M-1 -27 L0 -34 L4 -29 Z M4.5 -29 L8 -34.5 L9 -26.5 Z"/></g>`;
+  // a dishwasher, door open with plates in the rack, on (0,0)
+  const dgDish = () => `<rect x="-26" y="-58" width="52" height="46" rx="4" fill="#d9dcd6" stroke="${DG_INK}" stroke-width="1.6"/><rect x="-26" y="-58" width="52" height="8" rx="3" fill="#9aa4ad"/>
+    <rect x="-20" y="-46" width="40" height="30" rx="2" fill="#5d666e"/>${[-13, -5, 3, 11].map((x) => `<ellipse cx="${x}" cy="-30" rx="3" ry="10" fill="#f3f1ea"/>`).join('')}<path d="M-20 -19 H20" stroke="#9aa4ad" stroke-width="1.4"/>
+    <path d="M-26 -12 H26 L32 0 H-32 Z" fill="#c4c8c2" stroke="${DG_INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  // a TV on a video recorder, on (0,0)
+  const dgVcr = () => `<rect x="-24" y="-60" width="48" height="36" rx="5" fill="${DG_INK}"/><rect x="-19" y="-55" width="38" height="26" rx="3" fill="#9fb6c8"/><path d="M-6 -60 L-12 -68 M6 -60 L12 -68" stroke="${DG_INK}" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-30" y="-20" width="60" height="18" rx="3" fill="#5d666e" stroke="${DG_INK}" stroke-width="1.6"/><rect x="-22" y="-14" width="26" height="4" rx="1.5" fill="${DG_INK}"/><circle cx="14" cy="-11" r="1.8" fill="#e05a4a"/><circle cx="21" cy="-11" r="1.8" fill="${DGL}"/>`;
+  // a paper card pinned at the top (centre x, y), w × h, slight tilt; content drawn in card-local coords (0,0 = card centre)
+  const dgCard = (x, y, w, h, rot, inner, pinC = DG) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" rx="3" fill="#000" opacity=".2"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="3" fill="${DG_PAPER}"/>${inner}${dgPin(0, -h / 2 + 7, pinC)}</g>`;
+  // tiled bathroom wall with a floor, in a box
+  const dgTiles = (x0, y0, x1, y1, floor) => {
+    let d = '';
+    for (let y = y0 + 16; y < floor; y += 16) d += `M${x0} ${y} H${x1} `;
+    for (let x = x0 + 16; x < x1; x += 16) d += `M${x} ${y0} V${floor} `;
+    return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${floor - y0}" fill="#e3ebec"/><path d="${d}" stroke="#c3d0d4" stroke-width="1"/><rect x="${x0}" y="${floor}" width="${x1 - x0}" height="${y1 - floor}" fill="#b9c4c8"/>`;
+  };
+  // a white clawfoot bath standing on (x, y), 45 long × 17 high at s = 1 (same scale as dgFig / dgHorse)
+  const dgTub = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22.5 -17 H22.5 Q22.5 -3.5 16.5 -3.5 H-16.5 Q-22.5 -3.5 -22.5 -17 Z" fill="#fff" stroke="${DG_INK}" stroke-width="${1.4 / s}" stroke-linejoin="round"/><path d="M-22.5 -17 H22.5" stroke="${DG_INK}" stroke-width="${2 / s}" stroke-linecap="round"/><path d="M-15 -3.5 L-17 0 M15 -3.5 L17 0" stroke="${DG_INK}" stroke-width="${2.2 / s}" stroke-linecap="round"/><path d="M18.5 -17 V-22 H15" fill="none" stroke="#9aa4ad" stroke-width="${2 / s}" stroke-linecap="round"/></g>`;
+
+  const DIRK = [
+    // 0 — hook (A): what does a horse in a bathroom have to do with a murder?
+    {
+      dur: 4.4, dark: true, caps: [{ at: 0, text: 'What does a *horse in a bathroom*' }, { at: 2.2, text: 'have to do with *a murder?*' }],
+      svg: `
+        ${T(180, 108, 12, 'WHAT DOES', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${dgCard(166, 212, 196, 120, -4, `
+          <clipPath id="dg-h0"><rect x="-90" y="-46" width="180" height="98" rx="2"/></clipPath>
+          <g clip-path="url(#dg-h0)">${dgTiles(-90, -46, 90, 52, 34)}${dgTub(52, 34, 1.05)}<g transform="translate(-30 34)">${dgHorse(1.05)}</g></g>`)}</g>
+        ${T(180, 308, 14, 'A HORSE IN A BATHROOM', { f: '#fff', w: 800, ls: 1.2, c: 'a', st: '--d:.6s' })}
+        ${T(180, 352, 12, 'HAVE TO DO WITH', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:2.2s' })}
+        <g class="a pop box" style="--d:2.4s">${dgCard(196, 432, 170, 78, 3, `<g transform="rotate(-7)"><rect x="-58" y="-14" width="116" height="34" rx="5" fill="none" stroke="var(--red)" stroke-width="3"/>${T(0, 12, 22, 'MURDER', { f: 'var(--red)', w: 800, ls: 3 })}</g>`)}</g>
+        <path class="draw" pathLength="100" style="--len:100;--d:2.9s;--t:.7s" d="M162.3 159.1 C360 150 372 380 197.7 400" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="a" style="--d:3.5s">${dgPin(162.3, 159.1)}${dgPin(197.7, 400)}</g>`,
+    },
+    // 1 — cover
+    {
+      dur: 2.2, cap: 'Douglas Adams’s *Dirk Gently.*',
+      svg: `
+        <g class="a pop box" style="--d:.2s">
+          <rect x="82" y="150" width="196" height="226" rx="7" fill="#fff" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="93" y="161" width="174" height="204" rx="3" fill="#1d2433"/>
+          ${T(180, 200, 16, 'DIRK GENTLY’S', { f: '#fff', w: 800, ls: 1.5 })}
+          ${T(180, 222, 10, 'HOLISTIC', { f: DGL, w: 700, ls: 3 })}${T(180, 236, 9, 'DETECTIVE AGENCY', { f: DGL, w: 700, ls: 1.5 })}
+          <path d="M118 300 Q149 318 180 268 M180 268 Q211 300 242 296" fill="none" stroke="${DG}" stroke-width="2"/>
+          ${dgPin(118, 300, '#e05a4a')}${dgPin(180, 268)}${dgPin(242, 296, '#f3f1ea')}
+          ${T(180, 352, 8, 'DOUGLAS ADAMS', { f: DG, ls: 3, w: 700 })}
+        </g>`,
+    },
+    // 2 — the Electric Monk: a labour-saving device that believes things for you
+    {
+      dur: 4.6, caps: [{ at: 0, text: 'Meet the *Electric Monk,*' }, { at: 2.2, text: 'It *believes things* for you.' }],
+      svg: `
+        ${T(180, 112, 12, 'A LABOUR-SAVING DEVICE', { f: 'var(--ink-soft)', w: 700, ls: 3, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'ELECTRIC MONK', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <path class="a" style="--d:.3s" d="M24 340 H336" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <g class="a" style="--d:.5s"><g transform="translate(70 340)">${dgDish()}</g></g>
+        <g class="a" style="--d:.8s"><g transform="translate(180 340)">${dgVcr()}</g></g>
+        ${pill(70, 376, 0, 0, '#6c7880', 'WASHES', { d: .7, sm: 1 })}
+        ${pill(180, 376, 0, 0, '#6c7880', 'WATCHES', { d: 1.0, sm: 1 })}
+        <g class="a pop box" style="--d:1.6s"><g transform="translate(292 340)">${dgMonk(2.1, DG_ROBE, DG_METAL, false, true)}</g></g>
+        ${pill(290, 376, 0, 0, DGD, 'BELIEVES', { d: 2.4, pop: 1, sm: 1 })}
+        ${T(70, 412, 9, 'DISHES', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:.9s' })}
+        ${T(180, 412, 9, 'TELEVISION', { f: 'var(--ink-soft)', w: 800, ls: 2, c: 'a', st: '--d:1.2s' })}
+        ${T(290, 412, 9, 'THINGS', { f: DGD, w: 800, ls: 2, c: 'a', st: '--d:2.6s' })}`,
+    },
+    // 3 — this one is faulty: it believes anything (the whole valley is pink)
+    {
+      dur: 4.2, dark: true, caps: [{ at: 0, text: 'This one is *faulty.*' }, { at: 2.0, text: 'It believes *anything at all.*' }],
+      svg: (() => {
+        const hills = (a, b) => `<path d="M0 404 Q70 352 150 384 T300 366 L360 376 V500 H0 Z" fill="${a}"/><path d="M0 446 Q100 412 200 438 T360 428 V500 H0 Z" fill="${b}"/>`;
+        const rider = (h, m, r, rd, hd) => `<g transform="translate(166 486)">${dgHorse(2, h, m, h === DG_HORSE ? undefined : '#e2aec6')}<g transform="translate(2 -90)">${dgMonk(2, r, hd, true, false, rd)}</g><path d="M23 -101 Q52 -84 84 -90" fill="none" stroke="${DG_INK}" stroke-width="1.4"/></g>`;
+        return `
+        ${T(180, 112, 12, 'THIS ONE IS', { f: '#9aa4ad', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.3s">${T(180, 154, 34, 'FAULTY', { f: '#fff', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.4s">${hills('#3a414b', '#2e333b')}<path d="M0 500 H360" stroke="#59606c" stroke-width="1.4"/>${rider(DG_HORSE, DG_MANE, DG_ROBE, DG_ROBED, DG_METAL)}</g>
+        <g class="a" style="--d:2.2s">${hills('#e7b3c8', '#d996b3')}${rider('#f6d3e2', DG_PINKD, '#9e4f74', '#7a3558', '#fbe6ee')}</g>
+        ${pill(180, 250, 0, 0, DG_PINKD, 'IT BELIEVES ALL IS PINK', { d: 2.6, pop: 1 })}`;
+      })(),
+    },
+    // 4 — Richard MacDuff dines at his old Cambridge college; a reading of Coleridge's Kubla Khan
+    {
+      dur: 4.6, dark: true, caps: [{ at: 0, text: '*Richard,* a programmer, dines at his old college,' }, { at: 2.2, text: 'where they read *Coleridge’s* Kubla Khan.' }],
+      svg: `
+        ${T(180, 112, 12, 'ST CEDD’S COLLEGE, CAMBRIDGE', { f: '#9aa4ad', w: 700, ls: 2, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 26, 'A COLLEGE DINNER', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.4s">${person(126, 376, 1.5, DG_RICH)}${person(234, 376, 1.5, DG_REG)}</g>
+        <g class="a" style="--d:.3s"><rect x="30" y="406" width="300" height="8" fill="#e8e4dc"/><rect x="34" y="414" width="292" height="54" fill="#5a3f2a"/><path d="M34 440 H326" stroke="#4a3322" stroke-width="1.2"/></g>
+        <g class="a" style="--d:.6s">${[90, 180, 270].map((x) => `<path d="M${x - 9} ${406} L${x - 6} ${398} H${x + 6} L${x + 9} 406 Z" fill="#c9a24a"/>${'<g class="glow">'}<circle cx="${x}" cy="${362}" r="12" fill="${DGL}" opacity=".18"/></g><rect x="${x - 2.2}" y="368" width="4.4" height="30" fill="#efe6d2"/><path d="M${x} 352 Q${x + 4} 360 ${x} 366 Q${x - 4} 360 ${x} 352 Z" fill="${DGL}"/>`).join('')}</g>
+        ${pill(126, 494, 0, 0, DG_RICH, 'RICHARD', { d: .8, sm: 1 })}
+        ${pill(234, 494, 0, 0, '#6b655c', 'REG', { d: 1.0, sm: 1 })}
+        <g class="a pop box" style="--d:2.4s">${dgCard(180, 238, 168, 74, -2, `${T(0, 8, 17, 'KUBLA KHAN', { f: DG_INK, w: 800, ls: 2 })}${T(0, 26, 9, 'S. T. COLERIDGE', { f: '#6c7880', w: 800, ls: 2 })}`)}</g>`,
+    },
+    // 5 — Reg's trick: the salt cellar is simply gone
+    {
+      dur: 4.2, caps: [{ at: 0, text: 'His old professor, *Reg,*' }, { at: 2.0, text: 'does a trick that *can’t be done.*' }],
+      svg: `
+        ${T(180, 112, 12, 'AFTER DINNER', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'REG’S TRICK', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">${person(96, 380, 1.6, DG_REG)}</g>
+        <g class="a" style="--d:.3s"><rect x="24" y="410" width="312" height="8" fill="#f3f1ea" stroke="var(--ink-soft)" stroke-width="1"/><path d="M28 418 H332 V470 H28 Z" fill="#7a5a3c"/></g>
+        <g class="a" style="--d:.5s"><g transform="translate(236 410)">${dgSalt(1.8, true)}</g></g>
+        <g class="a" style="--d:.5s"><g class="fadeTo" style="animation-delay:1.5s;animation-duration:.5s"><g transform="translate(236 410)">${dgSalt(1.8)}</g></g></g>
+        <g class="a" style="--d:1.9s">${[[-30, -40], [30, -40], [-36, -14], [36, -14], [0, -58]].map(([dx, dy]) => `<path d="M${236 + dx * .7} ${386 + dy * .7} L${236 + dx} ${386 + dy}" stroke="${DGD}" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>
+        ${pill(236, 320, 0, 0, DGD, 'GONE', { d: 2.1, pop: 1 })}
+        <g class="a pop box" style="--d:2.6s">${T(180, 516, 26, 'IMPOSSIBLE', { f: 'var(--ink)', w: 800, ls: 3 })}</g>`,
+    },
+    // 6 — the signature: a sofa stuck on the stairs; Richard's simulations say it can't move and couldn't have got there
+    {
+      dur: 5.0, caps: [{ at: 0, text: 'A sofa is *stuck* on his stairs.' }, { at: 2.4, text: 'It *could never* have got there.' }],
+      svg: (() => {
+        // lower flight (40,500) → landing (208..336, 409); upper flight from the landing back up-left to the top landing (24..136, 318)
+        let lo = 'M24 500 H40', up = 'M336 409 H304';
+        for (let i = 0; i < 7; i++) lo += ` V${500 - (i + 1) * 13} H${40 + (i + 1) * 24}`;
+        lo += ' H336 V500 Z';
+        for (let i = 0; i < 7; i++) up += ` V${409 - (i + 1) * 13} H${304 - (i + 1) * 24}`;
+        up += ' H24 V332 H136 L304 423 H336 Z';
+        const X = (x, y) => `<path d="M${x - 6} ${y - 6} l12 12 m0 -12 l-12 12" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>`;
+        return `
+        ${T(180, 112, 12, 'ON RICHARD’S STAIRS', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.2s">${T(180, 154, 36, 'STUCK', { f: 'var(--ink)', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.3s"><rect x="24" y="186" width="312" height="314" fill="#e9e2d2"/><path d="${up}" fill="#cfc6b4" stroke="${DG_INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="${lo}" fill="#cfc6b4" stroke="${DG_INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 186 V500 M336 186 V500 M24 500 H336" stroke="${DG_INK}" stroke-width="2"/></g>
+        <g class="a" style="--d:.6s"><g transform="translate(192 424) rotate(-30)">${dgSofa(1.5)}</g></g>
+        <g class="a" style="--d:1.6s"><rect x="188" y="196" width="138" height="104" rx="5" fill="${DG_INK}"/>${T(257, 214, 9, 'SIMULATION', { f: DGL, w: 800, ls: 2 })}
+          <path d="M200 290 L232 272 H262 L316 242" fill="none" stroke="#59606c" stroke-width="1.4"/>
+          <g transform="translate(262 268) rotate(-20)">${dgSofa(.62, true, DGL)}</g></g>
+        <g class="a" style="--d:2.1s"><path d="M244 256 L214 236" stroke="${DGL}" stroke-width="1.4" stroke-dasharray="3 3"/>${X(208, 232)}${T(236, 232, 8, 'UP', { f: '#c9cdd6', w: 800, ls: 1.5 })}</g>
+        <g class="a" style="--d:2.6s"><path d="M246 280 L286 286" stroke="${DGL}" stroke-width="1.4" stroke-dasharray="3 3"/>${X(294, 287)}${T(302, 272, 8, 'DOWN', { f: '#c9cdd6', w: 800, ls: 1.5 })}</g>
+        ${pill(180, 526, 0, 0, DG_SOFAD, 'CAN’T GO UP · CAN’T GO DOWN', { d: 3.2, pop: 1, sm: 1 })}`;
+      })(),
+    },
+    // 7 — that night his boss Gordon Way is killed on a lonely road, and comes back as a ghost
+    {
+      dur: 5.0, dark: true, caps: [{ at: 0, text: 'That night his boss, *Gordon Way,* is killed…' }, { at: 2.4, text: '…and comes back as a *ghost.*' }],
+      svg: `
+        <defs>${DG_GHOST_GRAD}</defs>
+        ${T(180, 112, 12, 'THAT NIGHT', { f: '#9aa4ad', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'GORDON WAY', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          ${[[40, 360, 1.2], [96, 372, .9], [318, 356, 1.3]].map(([x, y, s]) => `<path d="M${x} ${y - 70 * s} L${x + 22 * s} ${y} H${x - 22 * s} Z" fill="#1f262e"/><rect x="${x - 2.5}" y="${y}" width="5" height="${14 * s}" fill="#1f262e"/>`).join('')}
+          <path d="M0 388 H360 V470 H0 Z" fill="#262c34"/><path d="M0 430 H360" stroke="#59606c" stroke-width="2" stroke-dasharray="14 12"/>
+        </g>
+        <g class="a" style="--d:.5s">
+          <path d="M64 406 L8 390 V428 Z" fill="${DGL}" opacity=".16"/>
+          <ellipse cx="158" cy="435" rx="100" ry="4" fill="#000" opacity=".35"/>
+          <path d="M216 397 L232 361 L240 364 L225 398 Z" fill="#737c85" stroke="#10171a" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M62 422 V408 Q63 401 72 400 L118 396 L136 377 Q139 374 145 374 H194 Q200 374 204 378 L218 396 L248 398 Q254 399 254 406 V422 Z" fill="#8d969e" stroke="#10171a" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M219 397 L250 399 V404 L221 402 Z" fill="#10171a"/>
+          <path d="M124 396 L139 380 H166 V396 Z M172 396 V380 H193 Q197 380 199 383 L209 396 Z" fill="#3b4a52"/>
+          <path d="M66 407 H252" stroke="#d5dade" stroke-width="1" opacity=".7"/><path d="M169 380 V418" stroke="#10171a" stroke-width=".9" opacity=".6"/>
+          <rect x="150" y="402" width="9" height="2.4" rx="1" fill="#10171a" opacity=".6"/><rect x="180" y="402" width="9" height="2.4" rx="1" fill="#10171a" opacity=".6"/>
+          <rect x="58" y="414" width="18" height="6" rx="2" fill="#4a525a"/><rect x="242" y="414" width="15" height="6" rx="2" fill="#4a525a"/>
+          <rect x="62" y="402" width="7" height="6" rx="1.5" fill="${DGL}"/><rect x="249" y="403" width="5" height="7" rx="1.5" fill="#e05a4a"/>
+          ${[98, 218].map((x) => `<circle cx="${x}" cy="421" r="16" fill="#1b2026"/><circle cx="${x}" cy="421" r="13" fill="#10171a"/><circle cx="${x}" cy="421" r="6.5" fill="#8a939b"/><circle cx="${x}" cy="421" r="2" fill="#10171a"/>`).join('')}
+        </g>
+        <g class="a" style="--d:.7s"><g class="fadeTo" style="animation-delay:1.7s;animation-duration:.7s"><g transform="translate(294 434)">${fig(2.3, DG_GORDON)}<g transform="scale(2.3)"><path d="M0 -21 V-12" stroke="#c9cdd6" stroke-width=".9"/></g></g></g></g>
+        <g class="a" style="--d:2.4s"><g class="squad" style="--tx:0px;--ty:-18px;animation-delay:2.4s;animation-duration:1.4s"><g transform="translate(294 434)"><circle cy="-36" r="30" fill="${DG_GHOST}" opacity=".1"/>${dgGhost('dg-gh7', 2.3)}</g></g></g>
+        ${pill(294, 488, 0, 0, '#59606c', 'GHOST', { d: 3.0, pop: 1, sm: 1 })}`,
+    },
+    // 8 — there's a horse in Reg's bathroom, and Reg is not surprised
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'There’s a *horse* in Reg’s bathroom.' }, { at: 2.2, text: 'Reg is *not* surprised.' }],
+      svg: `
+        ${T(180, 112, 12, 'IN REG’S BATHROOM', { f: 'var(--ink-soft)', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        <g class="a pop box" style="--d:.2s">${T(180, 154, 36, 'A HORSE', { f: 'var(--ink)', w: 800, ls: 4 })}</g>
+        <g class="a" style="--d:.3s">${dgTiles(24, 196, 336, 490, 456)}${dgTub(282, 458, 2.1)}</g>
+        <g class="a pop box" style="--d:.7s"><g transform="translate(168 458)">${dgHorse(2.1)}</g></g>
+        <g class="a" style="--d:1.4s"><g transform="translate(58 458)">${dgFig(2.1, DG_REG)}<g transform="scale(3.29)"><rect x="5.4" y="-12.6" width="3" height="2.6" rx=".6" fill="#fff" stroke="${DG_INK}" stroke-width=".35"/><path d="M8.4 -12 q1.3 .6 0 1.6" fill="none" stroke="${DG_INK}" stroke-width=".35"/></g></g></g>
+        ${pill(58, 474, 0, 0, '#6b655c', 'REG', { d: 1.6, sm: 1 })}
+        ${pill(110, 316, 0, 0, DGD, 'NOT SURPRISED', { d: 2.4, pop: 1 })}<path class="a" style="--d:2.5s" d="M64 329 L60 352" stroke="${DGD}" stroke-width="1.6" stroke-linecap="round"/>`,
+    },
+    // 9 — enter Dirk Gently, who mostly finds missing cats
+    {
+      dur: 4.4, caps: [{ at: 0, text: 'Enter *Dirk Gently,* private detective,' }, { at: 2.2, text: 'who mostly finds *missing cats.*' }],
+      svg: `
+        ${T(180, 112, 12, 'ENTER', { f: 'var(--ink-soft)', w: 700, ls: 6, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'THE DETECTIVE', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.3s">
+          <rect x="20" y="184" width="320" height="330" fill="#d9cdb6"/><path d="M20 514 H340" stroke="${DG_INK}" stroke-width="1.6"/>
+          <rect x="94" y="196" width="172" height="318" rx="3" fill="#6a4a30" stroke="#10171a" stroke-width="2"/>
+          <rect x="110" y="212" width="140" height="120" rx="2" fill="#cfdbe0" stroke="#10171a" stroke-width="1.4"/>
+          ${T(180, 252, 18, 'DIRK GENTLY', { f: DG_INK, w: 800, ls: 1.5 })}
+          ${T(180, 274, 10, 'HOLISTIC', { f: DG_INK, w: 800, ls: 3 })}
+          ${T(180, 290, 10, 'DETECTIVE AGENCY', { f: DG_INK, w: 800, ls: 2 })}
+          <path d="M130 306 H230" stroke="${DG_INK}" stroke-width="1" opacity=".4"/>
+          <circle cx="244" cy="388" r="6" fill="${DG}" stroke="#10171a" stroke-width="1.2"/>
+        </g>
+        <g class="a pop box" style="--d:2.3s">${dgCard(166, 412, 96, 108, -3, `${T(0, -22, 13, 'MISSING', { f: 'var(--red)', w: 800, ls: 2 })}<g transform="translate(-2 40)">${dgCat(1.6)}</g>`, '#e05a4a')}</g>`,
+    },
+    // 10 — the hero: his method, every oddity on one board, all connected by one thread
+    {
+      dur: 5.2, dark: true, caps: [{ at: 0, text: 'His method:' }, { at: 1.6, text: '*everything is connected.*' }],
+      svg: (() => {
+        const cards = [
+          [96, 236, -4, 'MONK', `<g transform="translate(0 20)">${dgMonk(.74)}</g>`],
+          [264, 228, 3, 'SOFA', `<g transform="translate(0 12) scale(.62)">${dgSofa(1)}</g>`],
+          [96, 356, 2, 'POEM', `<rect x="-14" y="-12" width="28" height="30" rx="2" fill="#fff" stroke="${DG_INK}" stroke-width="1"/><path d="M-9 -5 H9 M-9 1 H9 M-9 7 H5" stroke="#9aa4ad" stroke-width="1.4"/>`],
+          [264, 348, -3, 'TRICK', `<g transform="translate(0 18)">${dgSalt(1.1)}</g>`],
+          [96, 476, 3, 'HORSE', `<g transform="translate(-6 20)">${dgHorse(.48)}</g>`],
+          [264, 468, -2, 'GHOST', `<g transform="translate(0 18)"><rect x="-14" y="-34" width="28" height="36" fill="#3a414b"/>${dgGhost('dg-gh10', 1.1)}</g>`],
+        ];
+        const pins = cards.map(([x, y, r]) => [+(x + 32 * Math.sin(r * Math.PI / 180)).toFixed(1), +(y - 32 * Math.cos(r * Math.PI / 180)).toFixed(1)]);
+        const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 3], [2, 5], [1, 4]];
+        return `
+        <defs>${DG_GHOST_GRAD}</defs>
+        ${T(180, 108, 12, 'DIRK’S METHOD', { f: '#9aa4ad', w: 700, ls: 4, c: 'a', st: '--d:.1s' })}
+        ${T(180, 146, 24, 'ALL CONNECTED', { f: '#fff', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        <g class="a" style="--d:.2s"><rect x="24" y="174" width="312" height="350" rx="6" fill="#6b4f36"/><rect x="24" y="174" width="312" height="350" rx="6" fill="none" stroke="#3e2c1c" stroke-width="5"/></g>
+        ${cards.map(([x, y, r, lab, ic], i) => `<g class="a pop box" style="--d:${(.4 + i * .15).toFixed(2)}s">${dgCard(x, y, 84, 78, r, `${ic}${T(0, 34, 9, lab, { f: DG_INK, w: 800, ls: 2 })}`)}</g>`).join('')}
+        ${links.map(([a, b], k) => dgThread(pins[a][0], pins[a][1], pins[b][0], pins[b][1], (1.5 + k * .22).toFixed(2), .45, 10, DG, 2.2)).join('')}
+        <g class="a" style="--d:1.5s">${pins.map(([x, y]) => dgPin(x, y)).join('')}</g>
+        <g class="a" style="--d:3.6s"><g class="glow">${links.map(([a, b]) => `<path d="M${pins[a][0]} ${pins[a][1]} Q${(pins[a][0] + pins[b][0]) / 2} ${(pins[a][1] + pins[b][1]) / 2 + 10} ${pins[b][0]} ${pins[b][1]}" fill="none" stroke="${DGL}" stroke-width="4" opacity=".35" stroke-linecap="round"/>`).join('')}</g></g>`;
+      })(),
+    },
+    // 11 — open question: who killed Gordon Way, and how does it all connect?
+    {
+      dur: 4.2, caps: [{ at: 0, text: '*Who* killed Gordon Way?' }, { at: 2.0, text: 'And how does it all *connect?*' }],
+      svg: (() => {
+        const ends = [[44, 214], [316, 206], [36, 470], [324, 478], [180, 196]];
+        return `
+        ${T(180, 112, 12, 'THE CASE', { f: 'var(--ink-soft)', w: 700, ls: 5, c: 'a', st: '--d:.1s' })}
+        ${T(180, 150, 28, 'WHO DID IT?', { f: 'var(--ink)', w: 800, ls: 2, c: 'a', st: '--d:.2s' })}
+        ${ends.map(([x, y], k) => dgThread(x, y, 180, 296, (.6 + k * .2).toFixed(1), .5, 8, DGD, 2.2)).join('')}
+        <g class="a" style="--d:.5s">${ends.map(([x, y]) => dgPin(x, y)).join('')}</g>
+        <g class="a pop box" style="--d:.3s">${dgCard(180, 350, 136, 160, 0, `<path d="M-30 52 Q-30 14 0 14 Q30 14 30 52 M0 -2 m-17 0 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0" fill="none" stroke="${DG_INK}" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M-30 52 H30" stroke="${DG_INK}" stroke-width="1.8" stroke-dasharray="4 4"/>`, 'var(--red)')}</g>
+        ${pill(180, 466, 0, 0, 'var(--red)', 'SUSPECT: UNKNOWN', { d: 2.2, pop: 1 })}`;
+      })(),
+    },
+    // 12 — wrap-up and closing question (Serkan's)
+    {
+      dur: 4.6, cap: 'Part whodunnit, part *ghost story.*',
+      svg: `
+        ${T(180, 124, 13, 'A HOLISTIC WHODUNNIT', { f: 'var(--accent)', ls: 4, w: 700, c: 'a' })}
+        ${T(180, 170, 34, 'DIRK GENTLY', { f: 'var(--ink)', w: 800, ls: 3, c: 'a', st: '--d:.2s' })}
+        ${T(180, 198, 12, 'DOUGLAS ADAMS · 1987', { f: 'var(--ink-soft)', ls: 3, c: 'a', st: '--d:.45s' })}
+        ${T(180, 270, 20, 'IF EVERYTHING', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.0s' })}
+        ${T(180, 300, 20, 'IS TRULY CONNECTED,', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.3s' })}
+        ${T(180, 346, 20, 'IS COINCIDENCE', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:1.9s' })}
+        ${T(180, 376, 20, 'JUST A PLAN', { f: 'var(--ink)', w: 800, ls: 1.5, c: 'a', st: '--d:2.2s' })}
+        <g class="a pop box" style="--d:2.7s">${T(180, 414, 24, 'WE CAN’T SEE YET?', { f: 'var(--red)', w: 800, ls: 1.5 })}</g>
+        <path class="draw" pathLength="100" style="--len:100;--d:3.0s;--t:.6s" d="M96 446 Q180 466 264 446" fill="none" stroke="${DG}" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="a" style="--d:3.0s">${dgPin(96, 446)}${dgPin(264, 446)}</g>`,
+    },
+  ];
+
   /* ---------- engine ---------- */
   function initReel(root, SCENES) {
   const stage = root.querySelector('.stage');
@@ -4174,7 +4489,7 @@
   seek(0);
   }
 
-  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'end-of-eternity': ETERNITY, wool: WOOL };
+  const BOOKS = { 'red-rising': RED_RISING, 'status-civilization': STATUS_CIV, 'demolished-man': DEMOLISHED, 'tiger-tiger': TIGER, 'wizard-of-earthsea': EARTHSEA, neuromancer: NEUROMANCER, 'rendezvous-with-rama': RAMA, 'stainless-steel-rat': STEEL_RAT, mistborn: MISTBORN, ubik: UBIK, 'the-dispossessed': DISPOSSESSED, 'three-body-problem': THREEBODY, 'midnight-library': MIDNIGHT, neverwhere: NEVERWHERE, 'end-of-eternity': ETERNITY, wool: WOOL, 'dirk-gently': DIRK };
   document.querySelectorAll('.reel[data-reel]').forEach((root) => {
     if (BOOKS[root.dataset.reel]) initReel(root, BOOKS[root.dataset.reel]);
   });
