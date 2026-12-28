@@ -534,34 +534,61 @@ a:hover { color: var(--accent-hover); }
   position: relative;
   width: 100%;
   height: 140px;
-  background: linear-gradient(180deg, oklch(80% 0.07 240), oklch(90% 0.035 240));
+  background: linear-gradient(180deg, oklch(88% 0.045 235) 0%, oklch(93% 0.04 75) 70%, oklch(94% 0.045 70) 100%);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.game-area > * { position: absolute; }
+
+/* warm sunset tint that fades in as the score climbs */
+.game-dusk {
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, oklch(66% 0.1 20) 0%, oklch(78% 0.12 45) 60%, oklch(86% 0.1 70) 100%);
+  transition: opacity 1.2s linear;
+  pointer-events: none;
 }
 
 .game-sun {
-  position: absolute;
-  left: 14px;
-  top: 12px;
-  width: 22px;
-  height: 22px;
+  left: 18px;
+  top: 14px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: oklch(88% 0.12 85);
+  background: oklch(88% 0.13 85);
+  box-shadow: 0 0 0 6px oklch(92% 0.09 85 / 0.45), 0 0 22px 8px oklch(92% 0.1 80 / 0.5);
+  transition: transform 1.2s linear, background-color 1.2s linear, box-shadow 1.2s linear;
+}
+.game-sun.game-sun-low {
+  background: oklch(80% 0.15 50);
+  box-shadow: 0 0 0 6px oklch(84% 0.12 55 / 0.4), 0 0 22px 8px oklch(84% 0.13 50 / 0.45);
 }
 
 .game-cloud {
-  position: absolute;
+  left: 0;
+  height: 10px;
   border-radius: 10px;
-  background: oklch(99% 0.005 240 / 0.95);
+  background: oklch(99% 0.01 80 / 0.85);
 }
-.game-cloud-1 { top: 18px; width: 34px; height: 16px; left: 40px; }
-.game-cloud-2 { top: 34px; width: 26px; height: 12px; background: oklch(99% 0.005 240 / 0.8); left: 200px; }
+.game-cloud::before {
+  content: '';
+  position: absolute;
+  left: 28%;
+  bottom: 4px;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: inherit;
+}
+.game-cloud-1 { top: 22px; width: 40px; }
+.game-cloud-2 { top: 40px; width: 28px; height: 8px; opacity: 0.75; }
 
 .mesa-layer {
-  position: absolute;
   left: 0;
   right: 0;
   bottom: 12px;
@@ -572,109 +599,129 @@ a:hover { color: var(--accent-hover); }
 
 .mesa-far {
   height: 34px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0,0,220,34'%3E%3Cpath d='M0,34L26,34Q50,10,74,34L220,34Z' fill='rgba(185,145,118,0.4)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 34'%3E%3Cpath d='M0 34H30L41 14Q43 12 46 12H78Q81 12 83 14L93 34H148L156 23H172L180 34H220Z' fill='%23e3c3a9'/%3E%3C/svg%3E");
   background-size: 220px 34px;
 }
 
 .mesa-near {
   height: 50px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0,0,320,50'%3E%3Cpath d='M0,50L18,50Q36,20,54,50L140,50Q168,8,196,50L320,50Z' fill='rgba(158,105,78,0.55)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 50'%3E%3Cpath d='M0 50H22L35 23Q37 20 41 20H92Q96 20 98 23L113 50H196L208 32Q209 30 212 30H232Q235 30 236 32L248 50H320Z' fill='%23cd9a7c'/%3E%3C/svg%3E");
   background-size: 320px 50px;
 }
 
 .game-ground {
-  position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 12px;
-  background: oklch(80% 0.05 85);
-  border-top: 2px solid oklch(55% 0.08 85);
-  background-image: repeating-linear-gradient(90deg, oklch(65% 0.08 85) 0px, oklch(65% 0.08 85) 4px, transparent 4px, transparent 22px);
+  background-color: oklch(86% 0.05 75);
+  border-top: 2px solid oklch(66% 0.07 55);
+  background-image: radial-gradient(circle at 4px 5px, oklch(74% 0.06 60) 1.4px, transparent 1.6px),
+    radial-gradient(circle at 15px 8px, oklch(78% 0.05 65) 1px, transparent 1.2px);
+  background-size: 22px 12px;
 }
 
 .ball-shadow {
-  position: absolute;
-  bottom: 12px;
+  left: 24px;
+  bottom: 9px;
+  width: 22px;
+  height: 5px;
   border-radius: 50%;
-  background: oklch(20% 0.01 90 / 0.2);
+  background: oklch(30% 0.04 50 / 0.25);
   filter: blur(1px);
 }
 
+/* outer layer: position + squash (always along the ground); fixed light on top.
+   inner layer: the spinning pattern. */
 .ball {
-  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, oklch(62% 0.2 25) 0deg 60deg, oklch(97% 0.01 90) 60deg 120deg, oklch(60% 0.18 230) 120deg 180deg, oklch(97% 0.01 90) 180deg 240deg, oklch(75% 0.17 90) 240deg 300deg, oklch(97% 0.01 90) 300deg 360deg);
-  border: 1px solid oklch(30% 0.02 90 / 0.4);
-  box-shadow: inset -3px -3px 5px oklch(20% 0 0 / 0.15);
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 0 1px oklch(35% 0.04 50 / 0.35);
   z-index: 3;
 }
+.ball-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(oklch(62% 0.15 30) 0deg 60deg, oklch(97% 0.012 80) 60deg 120deg, oklch(62% 0.1 220) 120deg 180deg, oklch(97% 0.012 80) 180deg 240deg, oklch(80% 0.13 80) 240deg 300deg, oklch(97% 0.012 80) 300deg 360deg);
+}
+.ball::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, oklch(100% 0 0 / 0.55) 0, oklch(100% 0 0 / 0) 34%),
+    radial-gradient(circle at 50% 50%, transparent 55%, oklch(25% 0.03 50 / 0.22) 100%);
+}
+
+.game-dust .dust {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: oklch(96% 0.025 80);
+  box-shadow: 0 0 0 1px oklch(75% 0.05 60 / 0.5);
+  opacity: 0;
+}
+.game-dust { left: 0; top: 0; z-index: 2; }
+#game-obstacles { left: 0; top: 0; z-index: 2; }
 
 .cactus {
   position: absolute;
-  background: oklch(50% 0.14 145);
-  border: 2px solid oklch(30% 0.1 145);
-  border-radius: 3px;
-  z-index: 3;
+  left: 0;
+  background: oklch(58% 0.1 150);
+  border-radius: 999px 999px 2px 2px;
+  box-shadow: inset 3px 0 0 oklch(66% 0.1 150), inset -3px 0 0 oklch(52% 0.1 150);
 }
-
-.arrow-tail {
+.cactus-arm {
   position: absolute;
-  height: 3px;
-  background: oklch(45% 0.03 250);
-  border-radius: 2px;
-  z-index: 3;
+  border: 0 solid oklch(58% 0.1 150);
 }
+.cactus-arm-right { border-right-style: solid; border-bottom-style: solid; border-left-width: 0 !important; border-top-width: 0 !important; border-radius: 0 999px 6px 0; }
+.cactus-arm-left { border-left-style: solid; border-bottom-style: solid; border-right-width: 0 !important; border-top-width: 0 !important; border-radius: 999px 0 0 6px; }
 
-.arrow-head {
+.arrow {
   position: absolute;
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-right: 10px solid oklch(45% 0.03 250);
-  z-index: 3;
+  left: 0;
+  width: 30px;
+  height: 10px;
 }
+.arrow > span { position: absolute; background: oklch(42% 0.05 40); }
+.arrow-head { left: 0; top: 0; width: 10px; height: 10px; clip-path: polygon(0 50%, 100% 0, 75% 50%, 100% 100%); }
+.arrow-tail { left: 7px; top: 4px; width: 23px; height: 2px; border-radius: 1px; }
 
 .game-hud {
-  position: absolute;
   top: 8px;
-  right: 8px;
+  right: 12px;
   z-index: 4;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: oklch(98% 0.006 75 / 0.85);
-  box-shadow: 0 1px 2px oklch(20% 0.02 85 / 0.15);
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  color: oklch(28% 0.03 50);
 }
-
-.game-score {
-  font-size: 14px;
-  font-weight: 700;
-  color: oklch(22% 0.01 75);
-  font-family: monospace;
-  line-height: 1.3;
-}
-
-.game-best {
-  font-size: 11px;
-  font-weight: 600;
-  color: oklch(48% 0.012 75);
-  font-family: monospace;
-  line-height: 1.3;
-  min-height: 1.3em;
-}
+.game-score { font-size: 16px; font-weight: 700; line-height: 1; }
+.game-best { font-size: 11px; font-weight: 500; line-height: 1; opacity: 0.7; }
 
 .game-overlay {
-  position: absolute;
   inset: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: oklch(98% 0.006 75 / 0.85);
+  background: oklch(98% 0.01 75 / 0.72);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
 }
+.game-overlay[hidden] { display: none; }
 
 .game-hint {
   font-size: 12px;

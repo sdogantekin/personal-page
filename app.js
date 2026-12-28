@@ -389,25 +389,37 @@
 
   /* ---------- Footer game ---------- */
 
-  const AREA_H = 140, GROUND_H = 12, BALL_D = 26, BALL_LEFT = 22;
-  const GRAVITY = 0.75, OBS_SPEED = 2.8;
-  const MESA_FAR_SPEED = 0.12, MESA_FAR_TILE = 220;
-  const MESA_NEAR_SPEED = 0.3, MESA_NEAR_TILE = 320;
+  // The simulation runs in fixed 1/120 s substeps, driven by requestAnimationFrame
+  // timestamps, so it plays the same at 60, 120 or 144 Hz.
+  // Speeds are px/s, accelerations px/s², times ms unless noted.
+  const AREA_H = 140, GROUND_H = 12, BALL_D = 26, BALL_R = BALL_D / 2, BALL_LEFT = 22;
+  const GROUND_Y = AREA_H - GROUND_H;
+  const STEP_MS = 1000 / 120, MAX_FRAME_MS = 100;
+  const BASE_SPEED = 93, SPEED_PER_POINT = 0.018, MAX_SPEED_MULT = 1.75, ARROW_SPEED_MULT = 1.8;
+  const GRAVITY_UP = 830, GRAVITY_DOWN = 1050, HOLD_GRAVITY_MULT = 0.5;
+  const JUMP_VEL = 367, MAX_HOLD = 130; // a full hold peaks just under the top edge
+  const HIT_FORGIVE = 2;
+  const CLOUD1_SPEED = 11.7, CLOUD2_SPEED = 7.3;
+  const MESA_FAR_SPEED = 4, MESA_FAR_TILE = 220, MESA_NEAR_SPEED = 10, MESA_NEAR_TILE = 320, GROUND_TILE = 22;
   const ARROW_HEAD_W = 10, ARROW_TAIL_W = 20, ARROW_W = ARROW_HEAD_W + ARROW_TAIL_W, ARROW_H = 10;
   const ARROW_LOW_LIFT = 52, ARROW_HIGH_LIFT = 92;
-  const MIN_JUMP = 11, MAX_HOLD = 320;
   const CACTUS_SIZES = [{ w: 12, h: 22 }, { w: 14, h: 30 }, { w: 18, h: 40 }];
   const MAX_OBS = 3, MIN_GAP = 130, GAP_JITTER = 90;
-  const GROUND_Y = AREA_H - GROUND_H;
+  const DUSK_FULL_SCORE = 60, LAND_SQUASH_MS = 120, SQUASH_RATE = 14;
+  const DUST_POOL = 8, DUST_LIFE = 450;
 
   const gameEls = {
     wrap: document.getElementById('game-wrap'),
     toggle: document.getElementById('game-toggle'),
     area: document.getElementById('game-area'),
+    dusk: document.getElementById('game-dusk'),
+    sun: document.getElementById('game-sun'),
     obstacles: document.getElementById('game-obstacles'),
     ground: document.getElementById('game-ground'),
     ballShadow: document.getElementById('ball-shadow'),
     ball: document.getElementById('ball'),
+    ballSpin: document.getElementById('ball-spin'),
+    dust: document.getElementById('game-dust'),
     score: document.getElementById('game-score'),
     best: document.getElementById('game-best'),
     overlay: document.getElementById('game-overlay'),
@@ -433,72 +445,234 @@
     try {
       window.localStorage.setItem(HIGH_SCORE_KEY, String(value));
     } catch (e) {
-      /* localStorage unavailable (private mode, disabled storage, etc.) — ignore */
+      /* localStorage unavailable (private mode, disabled storage, etc.): ignore */
     }
   }
 
+  const dustEls = Array.from({ length: DUST_POOL }, () => {
+    const el = document.createElement('div');
+    el.className = 'dust';
+    gameEls.dust.appendChild(el);
+    return el;
+  });
+
   const game = {
     showing: false, playing: false, gameOver: false, charging: false,
-    timer: null, chargeStart: 0,
-    lift: 0, liftVel: 0, score: 0, ticks: 0,
+    raf: 0, lastTs: null, acc: 0, time: 0, chargeStart: 0, areaW: 320,
+    lift: 0, liftVel: 0, score: 0, landTimer: 0,
     highScore: loadHighScore(), isNewHighScore: false,
-    cloud1X: 40, cloud2X: 200, groundOffset: 0,
-    mesaFarX: 0, mesaNearX: 0,
+    cloud1X: 40, cloud2X: 200, groundOffset: 0, mesaFarX: 0, mesaNearX: 0,
     squashX: 1, squashY: 1, spin: 0,
-    obstacles: [],
+    obstacles: [], dust: [],
   };
+
+  function speedMult() {
+    return Math.min(MAX_SPEED_MULT, 1 + game.score * SPEED_PER_POINT);
+  }
 
   function randomBranches() {
     const sides = Math.random() < 0.5 ? ['left', 'right'] : ['right', 'left'];
-    const yFrac1 = 0.12 + Math.random() * 0.25;
-    const yFrac2 = 0.5 + Math.random() * 0.3;
+    const yFrac1 = 0.18 + Math.random() * 0.2;
+    const yFrac2 = 0.5 + Math.random() * 0.2;
     return [{ side: sides[0], yFrac: yFrac1 }, { side: sides[1], yFrac: yFrac2 }];
+  }
+
+  function buildObstacleEl(o) {
+    const el = document.createElement('div');
+    if (o.type === 'cactus') {
+      el.className = 'cactus';
+      el.style.width = o.w + 'px';
+      el.style.height = o.h + 'px';
+      el.style.top = (GROUND_Y - o.h) + 'px';
+      const t = Math.max(4, Math.round(o.w * 0.34));
+      o.branches.forEach((b) => {
+        const arm = document.createElement('div');
+        arm.className = `cactus-arm cactus-arm-${b.side}`;
+        const armW = Math.round(o.w * 0.45) + t;
+        const armH = Math.round(o.h * 0.28) + t;
+        arm.style.width = armW + 'px';
+        arm.style.height = armH + 'px';
+        arm.style.borderWidth = t + 'px';
+        arm.style.top = Math.max(2, Math.round(o.h * b.yFrac - armH + t * 2)) + 'px';
+        arm.style[b.side === 'left' ? 'right' : 'left'] = (o.w - 1) + 'px';
+        el.appendChild(arm);
+      });
+    } else {
+      el.className = 'arrow';
+      el.style.top = (GROUND_Y - o.lift - ARROW_H) + 'px';
+      el.innerHTML = '<span class="arrow-head"></span><span class="arrow-tail"></span>';
+    }
+    gameEls.obstacles.appendChild(el);
+    return el;
   }
 
   function spawnObstacle(x) {
     const type = Math.random() < 0.3 ? 'arrow' : 'cactus';
     const size = CACTUS_SIZES[Math.floor(Math.random() * CACTUS_SIZES.length)];
-    const arrowLift = Math.random() < 0.5 ? ARROW_LOW_LIFT : ARROW_HIGH_LIFT;
-    return {
+    const o = {
       x, type,
       w: type === 'arrow' ? ARROW_W : size.w,
       h: type === 'arrow' ? ARROW_H : size.h,
       branches: type === 'cactus' ? randomBranches() : [],
-      lift: type === 'arrow' ? arrowLift : 0,
+      lift: type === 'arrow' ? (Math.random() < 0.5 ? ARROW_LOW_LIFT : ARROW_HIGH_LIFT) : 0,
+      phase: Math.random() * Math.PI * 2,
     };
+    o.el = buildObstacleEl(o);
+    return o;
+  }
+
+  function clearObstacles() {
+    game.obstacles.forEach((o) => o.el.remove());
+    game.obstacles = [];
   }
 
   function resetGameState() {
     game.playing = false;
     game.gameOver = false;
+    game.charging = false;
     game.score = 0;
     game.isNewHighScore = false;
     game.lift = 0;
     game.liftVel = 0;
-    game.obstacles = [{ x: 300, type: 'cactus', w: 14, h: 30, branches: randomBranches() }];
-    game.ticks = 0;
+    game.landTimer = 0;
     game.squashX = 1;
     game.squashY = 1;
+    game.time = 0;
+    game.acc = 0;
+    game.lastTs = null;
+    game.dust = [];
+    clearObstacles();
+    // Always open with one mid-size cactus so the first jump is a gentle one.
+    const first = { x: 300, type: 'cactus', w: 14, h: 30, branches: randomBranches(), lift: 0, phase: 0 };
+    first.el = buildObstacleEl(first);
+    game.obstacles.push(first);
   }
 
-  function renderGame() {
+  function measureArea() {
+    game.areaW = gameEls.area.clientWidth || 320;
+  }
+
+  function spawnDust() {
+    const baseX = BALL_LEFT + BALL_R;
+    for (let i = 0; i < 4; i += 1) {
+      const dir = i < 2 ? -1 : 1;
+      game.dust.push({
+        x: baseX + dir * (10 + Math.random() * 4),
+        y: 0,
+        vx: dir * (18 + Math.random() * 22) - BASE_SPEED * speedMult() * 0.35,
+        vy: 14 + Math.random() * 18,
+        age: 0,
+      });
+    }
+    if (game.dust.length > DUST_POOL) game.dust.splice(0, game.dust.length - DUST_POOL);
+  }
+
+  /* Distance from the ball's centre to the obstacle box, in "lift" coordinates
+     (y measured up from the ground). Ball counts as hit when closer than its radius. */
+  function ballHits(left, right, bottom, top) {
+    const cx = BALL_LEFT + BALL_R;
+    const cy = game.lift + BALL_R;
+    const nx = Math.max(left, Math.min(cx, right));
+    const ny = Math.max(bottom, Math.min(cy, top));
+    const dx = cx - nx, dy = cy - ny;
+    const r = BALL_R - HIT_FORGIVE;
+    return dx * dx + dy * dy < r * r;
+  }
+
+  function step(dt) {
+    const ms = dt * 1000;
+    game.time += ms;
+    const speed = BASE_SPEED * speedMult();
+
+    const wasGrounded = game.lift === 0;
+    const charging = game.charging && (game.time - game.chargeStart) < MAX_HOLD;
+    const gravity = game.liftVel > 0 ? GRAVITY_UP * (charging ? HOLD_GRAVITY_MULT : 1) : GRAVITY_DOWN;
+    game.liftVel -= gravity * dt;
+    game.lift = Math.max(0, game.lift + game.liftVel * dt);
+    if (game.lift === 0) game.liftVel = 0;
+    if (!wasGrounded && game.lift === 0) {
+      game.landTimer = LAND_SQUASH_MS;
+      spawnDust();
+    }
+
+    const areaW = game.areaW;
+    game.cloud1X -= CLOUD1_SPEED * dt; if (game.cloud1X < -50) game.cloud1X = areaW + 20;
+    game.cloud2X -= CLOUD2_SPEED * dt; if (game.cloud2X < -50) game.cloud2X = areaW + 50;
+    game.groundOffset = (game.groundOffset - speed * dt) % GROUND_TILE;
+    game.mesaFarX = (game.mesaFarX - MESA_FAR_SPEED * speedMult() * dt) % MESA_FAR_TILE;
+    game.mesaNearX = (game.mesaNearX - MESA_NEAR_SPEED * speedMult() * dt) % MESA_NEAR_TILE;
+    // Roll without slipping: the ball turns by the distance the ground moves.
+    game.spin = (game.spin + (speed * dt) / (Math.PI * BALL_D) * 360) % 360;
+
+    let targetSX = 1, targetSY = 1;
+    if (game.landTimer > 0) { game.landTimer -= ms; targetSX = 1.28; targetSY = 0.76; }
+    else if (game.liftVel > 150) { targetSX = 0.9; targetSY = 1.12; }
+    else if (game.liftVel < -150) { targetSX = 0.94; targetSY = 1.07; }
+    const k = 1 - Math.exp(-SQUASH_RATE * (game.landTimer > 0 ? 2 : 1) * dt);
+    game.squashX += (targetSX - game.squashX) * k;
+    game.squashY += (targetSY - game.squashY) * k;
+
+    game.dust.forEach((p) => {
+      p.age += ms;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy -= 30 * dt;
+    });
+    game.dust = game.dust.filter((p) => p.age < DUST_LIFE);
+
+    let passedCount = 0;
+    game.obstacles.forEach((o) => { o.x -= (o.type === 'arrow' ? speed * ARROW_SPEED_MULT : speed) * dt; });
+    game.obstacles = game.obstacles.filter((o) => {
+      if (o.x < -o.w - 30) { passedCount += 1; o.el.remove(); return false; }
+      return true;
+    });
+    const last = game.obstacles[game.obstacles.length - 1];
+    // Wider gaps at higher speed keep every gap jumpable.
+    const gap = MIN_GAP * speedMult();
+    if (game.obstacles.length < MAX_OBS && (!last || last.x < areaW - gap - Math.random() * GAP_JITTER)) {
+      game.obstacles.push(spawnObstacle(areaW + 10));
+    }
+    if (passedCount) {
+      game.score += passedCount;
+      renderHud();
+    }
+
+    const hit = game.obstacles.some((o) => (o.type === 'arrow'
+      ? ballHits(o.x, o.x + o.w, o.lift, o.lift + o.h)
+      : ballHits(o.x, o.x + o.w, 0, o.h)));
+    if (hit) endGame();
+  }
+
+  function endGame() {
+    stopLoop();
+    game.playing = false;
+    game.gameOver = true;
+    game.charging = false;
+    if (game.score > game.highScore) {
+      game.highScore = game.score;
+      game.isNewHighScore = true;
+      saveHighScore(game.highScore);
+      gaEvent('footer_game_high_score', { value: game.highScore });
+    }
+    renderHud();
+    renderFrame();
+  }
+
+  /* HUD, overlay, hint and sky tint: only when the state or score changes. */
+  function renderHud() {
     gameEls.score.textContent = game.score;
     gameEls.best.textContent = game.highScore > 0 ? `best ${game.highScore}` : '';
     gameEls.overlay.hidden = !game.gameOver;
     if (game.gameOver) {
-      const status = game.isNewHighScore
-        ? 'new high score!'
-        : game.highScore > 0
-          ? `best: ${game.highScore}`
-          : '';
-      gameEls.overlay.textContent = `Score: ${game.score}${status ? ' — ' + status : ''} — tap to retry`;
+      const status = game.isNewHighScore ? 'new high score!' : (game.highScore > 0 ? `best ${game.highScore}` : '');
+      gameEls.overlay.textContent = [`Score ${game.score}`, status, 'tap to retry'].filter(Boolean).join(' · ');
     } else {
       gameEls.overlay.textContent = '';
     }
 
     gameEls.hint.innerHTML = '';
     if (game.playing) {
-      gameEls.hint.textContent = 'space or enter to jump';
+      gameEls.hint.textContent = 'tap or press space to jump, hold to jump higher';
     } else if (game.gameOver) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -507,141 +681,84 @@
       btn.addEventListener('click', startGame);
       gameEls.hint.appendChild(btn);
     } else {
-      gameEls.hint.textContent = 'tap to start';
+      gameEls.hint.textContent = 'tap or press space to start';
     }
 
-    gameEls.cloud1.style.left = game.cloud1X + 'px';
-    gameEls.cloud2.style.left = game.cloud2X + 'px';
-    gameEls.mesaFar.style.backgroundPositionX = game.mesaFarX + 'px';
-    gameEls.mesaNear.style.backgroundPositionX = game.mesaNearX + 'px';
-    gameEls.ground.style.backgroundPositionX = game.groundOffset + 'px';
+    const dusk = Math.min(1, game.score / DUSK_FULL_SCORE);
+    gameEls.dusk.style.opacity = (dusk * 0.9).toFixed(3);
+    gameEls.sun.style.transform = `translate3d(0, ${(dusk * 22).toFixed(1)}px, 0)`;
+    gameEls.sun.classList.toggle('game-sun-low', dusk > 0.5);
+  }
 
-    const ballTop = GROUND_Y - BALL_D * game.squashY - game.lift;
-    gameEls.ball.style.left = BALL_LEFT + 'px';
-    gameEls.ball.style.top = ballTop + 'px';
-    gameEls.ball.style.width = (BALL_D * game.squashX) + 'px';
-    gameEls.ball.style.height = (BALL_D * game.squashY) + 'px';
-    gameEls.ball.style.transform = `rotate(${game.spin}deg)`;
+  /* Everything that moves: every animation frame while playing. */
+  function renderFrame() {
+    gameEls.cloud1.style.transform = `translate3d(${game.cloud1X.toFixed(1)}px, 0, 0)`;
+    gameEls.cloud2.style.transform = `translate3d(${game.cloud2X.toFixed(1)}px, 0, 0)`;
+    gameEls.mesaFar.style.backgroundPositionX = game.mesaFarX.toFixed(1) + 'px';
+    gameEls.mesaNear.style.backgroundPositionX = game.mesaNearX.toFixed(1) + 'px';
+    gameEls.ground.style.backgroundPositionX = game.groundOffset.toFixed(1) + 'px';
 
-    const shadowW = Math.max(0, BALL_D - 4 - Math.max(0, game.lift * 0.3));
-    gameEls.ballShadow.style.left = (BALL_LEFT + 2) + 'px';
-    gameEls.ballShadow.style.width = shadowW + 'px';
+    const ballY = GROUND_Y - BALL_D - game.lift;
+    gameEls.ball.style.transform =
+      `translate3d(${BALL_LEFT}px, ${ballY.toFixed(1)}px, 0) scale(${game.squashX.toFixed(3)}, ${game.squashY.toFixed(3)})`;
+    gameEls.ballSpin.style.transform = `rotate(${game.spin.toFixed(1)}deg)`;
 
-    gameEls.obstacles.innerHTML = '';
-    const bob = game.ticks % 12 < 6 ? 0 : 3;
+    const h = Math.min(1, game.lift / 110);
+    gameEls.ballShadow.style.transform = `scaleX(${(1 - h * 0.55).toFixed(3)})`;
+    gameEls.ballShadow.style.opacity = (1 - h * 0.6).toFixed(3);
+
+    const bobT = game.time / 1000;
     game.obstacles.forEach((o) => {
-      if (o.type === 'cactus') {
-        const cactus = document.createElement('div');
-        cactus.className = 'cactus';
-        cactus.style.left = o.x + 'px';
-        cactus.style.top = (GROUND_Y - o.h) + 'px';
-        cactus.style.width = o.w + 'px';
-        cactus.style.height = o.h + 'px';
-        gameEls.obstacles.appendChild(cactus);
-        (o.branches || []).forEach((b) => {
-          const branch = document.createElement('div');
-          branch.className = 'cactus';
-          branch.style.left = (b.side === 'left' ? o.x - o.w * 0.55 : o.x + o.w * 0.95) + 'px';
-          branch.style.top = (GROUND_Y - o.h + o.h * b.yFrac) + 'px';
-          branch.style.width = (o.w * 0.6) + 'px';
-          branch.style.height = '5px';
-          gameEls.obstacles.appendChild(branch);
-        });
-      } else {
-        const tail = document.createElement('div');
-        tail.className = 'arrow-tail';
-        tail.style.left = (o.x + ARROW_HEAD_W) + 'px';
-        tail.style.top = (GROUND_Y - o.lift - ARROW_H / 2 - 1.5 + bob) + 'px';
-        tail.style.width = ARROW_TAIL_W + 'px';
-        gameEls.obstacles.appendChild(tail);
+      const bob = o.type === 'arrow' ? Math.sin(bobT * 14 + o.phase) * 1.5 : 0;
+      o.el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${bob.toFixed(1)}px, 0)`;
+    });
 
-        const head = document.createElement('div');
-        head.className = 'arrow-head';
-        head.style.left = o.x + 'px';
-        head.style.top = (GROUND_Y - o.lift - ARROW_H + bob) + 'px';
-        gameEls.obstacles.appendChild(head);
-      }
+    dustEls.forEach((el, i) => {
+      const p = game.dust[i];
+      if (!p) { el.style.opacity = '0'; return; }
+      const t = p.age / DUST_LIFE;
+      el.style.opacity = (0.9 * (1 - t * t)).toFixed(3);
+      el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(GROUND_Y - 4 - p.y).toFixed(1)}px, 0) scale(${(0.6 + t * 0.9).toFixed(3)})`;
     });
   }
 
-  function step() {
-    game.ticks += 1;
-    const areaW = gameEls.area.clientWidth || 320;
-    const wasGrounded = game.lift === 0;
-    const charging = game.charging && (performance.now() - game.chargeStart) < MAX_HOLD;
-    game.liftVel -= charging ? GRAVITY * 0.32 : GRAVITY;
-    game.lift = Math.max(0, game.lift + game.liftVel);
-    const justLanded = !wasGrounded && game.lift === 0;
-    if (game.lift === 0) game.liftVel = 0;
-
-    game.cloud1X -= 0.35; if (game.cloud1X < -40) game.cloud1X = areaW + 20;
-    game.cloud2X -= 0.22; if (game.cloud2X < -40) game.cloud2X = areaW + 50;
-    game.groundOffset = (game.groundOffset - OBS_SPEED) % 22;
-    game.mesaFarX = (game.mesaFarX - MESA_FAR_SPEED) % MESA_FAR_TILE;
-    game.mesaNearX = (game.mesaNearX - MESA_NEAR_SPEED) % MESA_NEAR_TILE;
-    game.spin = (game.spin + (game.lift === 0 ? OBS_SPEED * 6 : OBS_SPEED * 3)) % 360;
-
-    let targetSX = 1, targetSY = 1;
-    if (justLanded) { targetSX = 1.45; targetSY = 0.5; }
-    else if (game.liftVel > 5) { targetSX = 0.8; targetSY = 1.25; }
-    else if (game.liftVel < -5) { targetSX = 0.88; targetSY = 1.15; }
-    game.squashX += (targetSX - game.squashX) * 0.2;
-    game.squashY += (targetSY - game.squashY) * 0.2;
-
-    game.obstacles = game.obstacles.map((o) => ({ ...o, x: o.x - (o.type === 'arrow' ? OBS_SPEED * 1.8 : OBS_SPEED) }));
-    let passedCount = 0;
-    game.obstacles = game.obstacles.filter((o) => {
-      if (o.x < -o.w - 20) { passedCount += 1; return false; }
-      return true;
-    });
-    const last = game.obstacles[game.obstacles.length - 1];
-    if (game.obstacles.length < MAX_OBS && (!last || last.x < areaW - MIN_GAP - Math.random() * GAP_JITTER)) {
-      game.obstacles.push(spawnObstacle(areaW + 10));
+  function frame(ts) {
+    game.raf = 0;
+    if (!game.playing) return;
+    if (game.lastTs === null) game.lastTs = ts;
+    game.acc += Math.min(MAX_FRAME_MS, Math.max(0, ts - game.lastTs));
+    game.lastTs = ts;
+    while (game.acc >= STEP_MS && game.playing) {
+      step(STEP_MS / 1000);
+      game.acc -= STEP_MS;
     }
-    game.score += passedCount;
+    renderFrame();
+    if (game.playing) game.raf = requestAnimationFrame(frame);
+  }
 
-    const hitsObs = game.obstacles.some((o) => {
-      const overlapsX = o.x < BALL_LEFT + BALL_D && o.x + o.w > BALL_LEFT;
-      if (!overlapsX) return false;
-      if (o.type === 'arrow') return game.lift < o.lift + o.h && game.lift + BALL_D > o.lift;
-      return game.lift < o.h;
-    });
-
-    if (hitsObs) {
-      clearInterval(game.timer);
-      game.timer = null;
-      game.playing = false;
-      game.gameOver = true;
-      game.lift = 0;
-      game.liftVel = 0;
-      if (game.score > game.highScore) {
-        game.highScore = game.score;
-        game.isNewHighScore = true;
-        saveHighScore(game.highScore);
-        gaEvent('footer_game_high_score', { value: game.highScore });
-      }
-      renderGame();
-      return;
-    }
-    renderGame();
+  function stopLoop() {
+    if (game.raf) { cancelAnimationFrame(game.raf); game.raf = 0; }
   }
 
   function startGame() {
-    if (game.timer) clearInterval(game.timer);
+    stopLoop();
     resetGameState();
+    measureArea();
     game.playing = true;
-    renderGame();
-    game.timer = setInterval(step, 30);
+    renderHud();
+    renderFrame();
+    game.raf = requestAnimationFrame(frame);
     gaEvent('footer_game_start');
   }
 
   function pressJump() {
     if (game.playing && game.lift === 0 && !game.charging) {
       game.charging = true;
-      game.chargeStart = performance.now();
-      game.liftVel = MIN_JUMP;
-      game.squashX = 0.85;
-      game.squashY = 1.2;
+      game.chargeStart = game.time;
+      game.liftVel = JUMP_VEL;
+      game.landTimer = 0;
+      game.squashX = 0.86;
+      game.squashY = 1.16;
     }
   }
 
@@ -650,19 +767,21 @@
   }
 
   function closeGame() {
-    if (game.timer) { clearInterval(game.timer); game.timer = null; }
-    game.charging = false;
+    stopLoop();
     game.showing = false;
     resetGameState();
     gameEls.wrap.hidden = true;
-    renderGame();
+    renderHud();
+    renderFrame();
   }
 
   function openGame() {
     game.showing = true;
     resetGameState();
     gameEls.wrap.hidden = false;
-    renderGame();
+    measureArea();
+    renderHud();
+    renderFrame();
     gaEvent('footer_game_open');
   }
 
@@ -671,35 +790,33 @@
     else openGame();
   });
 
-  gameEls.area.addEventListener('mousedown', onPressStart);
-  gameEls.area.addEventListener('mouseup', onPressEnd);
-  gameEls.area.addEventListener('mouseleave', onPressEnd);
-  gameEls.area.addEventListener('touchstart', onPressStart, { passive: true });
-  gameEls.area.addEventListener('touchend', onPressEnd);
-
-  function onPressStart() {
+  // Pointer events cover mouse, touch and pen without the duplicate
+  // touch-then-mouse events that used to make the ball jump on start.
+  gameEls.area.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    e.preventDefault();
     if (game.playing) pressJump();
     else startGame();
-  }
-  function onPressEnd() {
-    releaseJump();
-  }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => {
+    gameEls.area.addEventListener(type, releaseJump);
+  });
 
+  const isJumpKey = (e) => e.code === 'Space' || e.key === ' ';
   window.addEventListener('keydown', (e) => {
-    if ((e.code === 'Space' || e.code === 'Enter' || e.key === ' ' || e.key === 'Enter') && game.showing) {
-      e.preventDefault();
-      if (e.repeat) return;
-      if (game.playing) pressJump();
-      else startGame();
-    }
+    if (!game.showing || !isJumpKey(e)) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (game.playing) pressJump();
+    else startGame();
   });
   window.addEventListener('keyup', (e) => {
-    if ((e.code === 'Space' || e.code === 'Enter' || e.key === ' ' || e.key === 'Enter') && game.showing) {
-      e.preventDefault();
-      releaseJump();
-    }
+    if (!game.showing || !isJumpKey(e)) return;
+    e.preventDefault();
+    releaseJump();
   });
 
+  window.addEventListener('resize', () => { if (game.showing) measureArea(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && (game.playing || game.showing)) closeGame();
   });
@@ -713,6 +830,7 @@
   renderSkillGroups();
   renderEducation();
   resetGameState();
-  renderGame();
+  renderHud();
+  renderFrame();
   applyRoute();
 })();
