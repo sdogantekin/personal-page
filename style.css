@@ -598,15 +598,15 @@ a:hover { color: var(--accent-hover); }
 }
 
 .mesa-far {
-  height: 34px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 34'%3E%3Cpath d='M0 34H30L41 14Q43 12 46 12H78Q81 12 83 14L93 34H148L156 23H172L180 34H220Z' fill='%23e3c3a9'/%3E%3C/svg%3E");
-  background-size: 220px 34px;
+  height: 72px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 72'%3E%3Cpath d='M6 72Q24 66 30 52L32 26Q32 22 36 22L76 22Q80 22 80 26L82 52Q84 58 86 60L88 34Q90 30 93 30Q96 30 97 34L99 60Q101 68 110 72ZM150 72Q164 66 166 50L168 18Q170 12 173 12Q176 12 177 18L179 50Q181 66 196 72ZM214 72Q232 68 236 54L238 40Q238 36 242 36L320 36Q324 36 324 40L326 54Q330 68 350 72Z' fill='%23ebb895'/%3E%3Cpath d='M70 22L76 22Q80 22 80 26L82 52Q84 60 88 64L86 72L80 72Q75 62 74 52ZM93 30Q96 30 97 34L99 60Q101 68 110 72L100 72Q96 66 95 58ZM173 12Q176 12 177 18L179 50Q181 66 196 72L180 72Q175 64 175 50L174 18ZM312 36L320 36Q324 36 324 40L326 54Q330 68 350 72L330 72Q320 64 318 54Z' fill='%23da9a74'/%3E%3Cpath d='M33 33H71M33 43H72M239 46H316' stroke='%23f3cdb0' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-size: 360px 72px;
 }
 
 .mesa-near {
-  height: 50px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 50'%3E%3Cpath d='M0 50H22L35 23Q37 20 41 20H92Q96 20 98 23L113 50H196L208 32Q209 30 212 30H232Q235 30 236 32L248 50H320Z' fill='%23cd9a7c'/%3E%3C/svg%3E");
-  background-size: 320px 50px;
+  height: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 48'%3E%3Cpath d='M4 48Q22 44 26 32L28 12Q28 8 32 8L140 8Q144 8 144 12L146 32Q150 44 170 48ZM226 48Q240 44 243 34L245 18Q245 14 249 14L284 14Q288 14 288 18L290 34Q293 44 306 48ZM310 48Q318 44 319 36L321 22Q323 17 325 17Q327 17 328 22L330 36Q331 44 340 48ZM352 48Q364 46 366 38Q367 32 372 32L386 32Q391 32 392 38Q394 46 404 48Z' fill='%23c8724c'/%3E%3Cpath d='M132 8L140 8Q144 8 144 12L146 32Q150 44 170 48L148 48Q138 40 136 30ZM278 14L284 14Q288 14 288 18L290 34Q293 44 306 48L292 48Q283 42 282 32ZM325 17Q327 17 328 22L330 36Q331 44 340 48L331 48Q327 42 327 34ZM384 32L386 32Q391 32 392 38Q394 46 404 48L394 48Q388 44 388 38Z' fill='%23a65a3b'/%3E%3Cpath d='M29 17H134M28 25H135M246 23H280' stroke='%23d98b63' stroke-width='2.4'/%3E%3C/svg%3E");
+  background-size: 420px 48px;
 }
 
 .game-ground {
@@ -674,16 +674,12 @@ a:hover { color: var(--accent-hover); }
 .cactus {
   position: absolute;
   left: 0;
-  background: oklch(58% 0.1 150);
-  border-radius: 999px 999px 2px 2px;
-  box-shadow: inset 3px 0 0 oklch(66% 0.1 150), inset -3px 0 0 oklch(52% 0.1 150);
 }
-.cactus-arm {
-  position: absolute;
-  border: 0 solid oklch(58% 0.1 150);
-}
-.cactus-arm-right { border-right-style: solid; border-bottom-style: solid; border-left-width: 0 !important; border-top-width: 0 !important; border-radius: 0 999px 6px 0; }
-.cactus-arm-left { border-left-style: solid; border-bottom-style: solid; border-right-width: 0 !important; border-top-width: 0 !important; border-radius: 999px 0 0 6px; }
+.cactus-svg { position: absolute; top: 0; overflow: visible; }
+.cactus-svg .ct { fill: oklch(58% 0.1 150); }
+.cactus-svg .ca { fill: none; stroke: oklch(58% 0.1 150); stroke-linecap: round; stroke-linejoin: round; }
+.cactus-svg .cr { fill: none; stroke: oklch(48% 0.09 150); stroke-width: 1; stroke-linecap: round; opacity: 0.55; }
+.cactus-svg .ch { fill: none; stroke: oklch(70% 0.1 150); stroke-width: 1.5; stroke-linecap: round; opacity: 0.7; }
 
 .arrow {
   position: absolute;

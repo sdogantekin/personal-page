@@ -400,7 +400,7 @@
   const JUMP_VEL = 367, MAX_HOLD = 130; // a full hold peaks just under the top edge
   const HIT_FORGIVE = 2;
   const CLOUD1_SPEED = 11.7, CLOUD2_SPEED = 7.3;
-  const MESA_FAR_SPEED = 4, MESA_FAR_TILE = 220, MESA_NEAR_SPEED = 10, MESA_NEAR_TILE = 320, GROUND_TILE = 22;
+  const MESA_FAR_SPEED = 4, MESA_FAR_TILE = 360, MESA_NEAR_SPEED = 10, MESA_NEAR_TILE = 420, GROUND_TILE = 22;
   const ARROW_HEAD_W = 10, ARROW_TAIL_W = 20, ARROW_W = ARROW_HEAD_W + ARROW_TAIL_W, ARROW_H = 10;
   const ARROW_LOW_LIFT = 52, ARROW_HIGH_LIFT = 92;
   const CACTUS_SIZES = [{ w: 12, h: 22 }, { w: 14, h: 30 }, { w: 18, h: 40 }];
@@ -477,6 +477,35 @@
     return [{ side: sides[0], yFrac: yFrac1 }, { side: sides[1], yFrac: yFrac2 }];
   }
 
+  /* A saguaro: rounded trunk with ribs, and arms that bend up with a curved
+     elbow and a domed tip. Only the trunk counts for collisions; the arms
+     reach outside the element's box. */
+  function cactusSvg(o) {
+    const w = o.w, h = o.h;
+    const t = Math.max(5, Math.round(w * 0.45));
+    const reach = Math.round(w * 0.45) + t;
+    const vw = w + reach * 2;
+    const cx = reach + w / 2;
+    const armUp = Math.round(h * 0.3);
+    const arms = o.branches.map((b) => {
+      const dir = b.side === 'left' ? -1 : 1;
+      const yb = Math.min(h - t, Math.round(h * b.yFrac + armUp * 0.9));
+      const ytop = Math.max(t / 2 + 1, yb - armUp);
+      const xo = cx + dir * (w / 2 + reach - t / 2 - 1);
+      const r = Math.min(t * 0.9, (yb - ytop) * 0.6);
+      const d = `M${cx} ${yb}H${xo - dir * r}Q${xo} ${yb} ${xo} ${yb - r}V${ytop}`;
+      return `<path class="ca" d="${d}" stroke-width="${t}"/><path class="cr" d="${d}"/>`;
+    }).join('');
+    const ribX = w * 0.22;
+    return `<svg class="cactus-svg" width="${vw}" height="${h}" viewBox="0 0 ${vw} ${h}" style="left:${-reach}px" aria-hidden="true">`
+      + arms
+      + `<rect class="ct" x="${reach}" y="${w / 2}" width="${w}" height="${h - w / 2}"/>`
+      + `<circle class="ct" cx="${cx}" cy="${w / 2}" r="${w / 2}"/>`
+      + `<path class="cr" d="M${cx - ribX} ${w * 0.55}V${h}M${cx + ribX} ${w * 0.55}V${h}"/>`
+      + `<path class="ch" d="M${reach + 2} ${w * 0.7}V${h}"/>`
+      + '</svg>';
+  }
+
   function buildObstacleEl(o) {
     const el = document.createElement('div');
     if (o.type === 'cactus') {
@@ -484,19 +513,7 @@
       el.style.width = o.w + 'px';
       el.style.height = o.h + 'px';
       el.style.top = (GROUND_Y - o.h) + 'px';
-      const t = Math.max(4, Math.round(o.w * 0.34));
-      o.branches.forEach((b) => {
-        const arm = document.createElement('div');
-        arm.className = `cactus-arm cactus-arm-${b.side}`;
-        const armW = Math.round(o.w * 0.45) + t;
-        const armH = Math.round(o.h * 0.28) + t;
-        arm.style.width = armW + 'px';
-        arm.style.height = armH + 'px';
-        arm.style.borderWidth = t + 'px';
-        arm.style.top = Math.max(2, Math.round(o.h * b.yFrac - armH + t * 2)) + 'px';
-        arm.style[b.side === 'left' ? 'right' : 'left'] = (o.w - 1) + 'px';
-        el.appendChild(arm);
-      });
+      el.innerHTML = cactusSvg(o);
     } else {
       el.className = 'arrow';
       el.style.top = (GROUND_Y - o.lift - ARROW_H) + 'px';
