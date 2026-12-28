@@ -398,7 +398,7 @@
   const BASE_SPEED = 93, SPEED_PER_POINT = 0.018, MAX_SPEED_MULT = 1.75, ARROW_SPEED_MULT = 1.8;
   const GRAVITY_UP = 830, GRAVITY_DOWN = 1050, HOLD_GRAVITY_MULT = 0.5;
   const JUMP_VEL = 367, MAX_HOLD = 130; // a full hold peaks just under the top edge
-  const HIT_FORGIVE = 2;
+  const HIT_FORGIVE = 2, ARM_FORGIVE = 1.5; // px of slack: ball radius / each side of an arm
   const CLOUD1_SPEED = 11.7, CLOUD2_SPEED = 7.3;
   const MESA_FAR_SPEED = 4, MESA_FAR_TILE = 360, MESA_NEAR_SPEED = 10, MESA_NEAR_TILE = 420, GROUND_TILE = 22;
   const ARROW_HEAD_W = 10, ARROW_TAIL_W = 20, ARROW_W = ARROW_HEAD_W + ARROW_TAIL_W, ARROW_H = 10;
@@ -478,15 +478,18 @@
   }
 
   /* A saguaro: rounded trunk with ribs, and arms that bend up with a curved
-     elbow and a domed tip. Only the trunk counts for collisions; the arms
-     reach outside the element's box. */
+     elbow and a domed tip. The arms reach outside the element's box; their
+     hit boxes (relative to o.x, y measured up from the ground) are stored on
+     the obstacle so drawing and collisions use the same geometry. */
   function cactusSvg(o) {
     const w = o.w, h = o.h;
     const t = Math.max(5, Math.round(w * 0.45));
-    const reach = Math.round(w * 0.45) + t;
+    const reach = Math.round(w * 0.2) + t;
     const vw = w + reach * 2;
     const cx = reach + w / 2;
     const armUp = Math.round(h * 0.3);
+    const s = ARM_FORGIVE;
+    o.armBoxes = [];
     const arms = o.branches.map((b) => {
       const dir = b.side === 'left' ? -1 : 1;
       const yb = Math.min(h - t, Math.round(h * b.yFrac + armUp * 0.9));
@@ -494,6 +497,16 @@
       const xo = cx + dir * (w / 2 + reach - t / 2 - 1);
       const r = Math.min(t * 0.9, (yb - ytop) * 0.6);
       const d = `M${cx} ${yb}H${xo - dir * r}Q${xo} ${yb} ${xo} ${yb - r}V${ytop}`;
+      // svg x -> obstacle x: subtract reach; svg y -> lift: h - y
+      const outer = xo + dir * t / 2 - reach;
+      const inner = xo - dir * t / 2 - reach;
+      const edge = dir < 0 ? 0 : w;
+      o.armBoxes.push(
+        // upright part, domed tip included
+        { l: Math.min(inner, outer) + s, r: Math.max(inner, outer) - s, b: h - yb + s, t: h - ytop + t / 2 - s },
+        // elbow / horizontal part out from the trunk
+        { l: Math.min(edge, outer) + s, r: Math.max(edge, outer) - s, b: h - yb - t / 2 + s, t: h - yb + t / 2 - s },
+      );
       return `<path class="ca" d="${d}" stroke-width="${t}"/><path class="cr" d="${d}"/>`;
     }).join('');
     const ribX = w * 0.22;
@@ -656,7 +669,8 @@
 
     const hit = game.obstacles.some((o) => (o.type === 'arrow'
       ? ballHits(o.x, o.x + o.w, o.lift, o.lift + o.h)
-      : ballHits(o.x, o.x + o.w, 0, o.h)));
+      : ballHits(o.x, o.x + o.w, 0, o.h)
+        || o.armBoxes.some((a) => ballHits(o.x + a.l, o.x + a.r, a.b, a.t))));
     if (hit) endGame();
   }
 
